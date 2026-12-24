@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>動畫播放</title>
+<style>html,body{margin:0;height:100%;background:#000;color:#fff;font:17px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif}ruffle-player{width:100%;height:100%;display:block}#w{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:20px}</style>
+</head><body><p id="w">動畫載入中，第一次開啟需要多等幾秒…</p>
+<script>
+window.RufflePlayer={config:{publicPath:'../ruffle/',autoplay:'on',unmuteOverlay:'hidden',splashScreen:false,letterbox:'on',logLevel:'error',contextMenu:'off',allowNetworking:'none',openUrlMode:'deny',deviceFontRenderer:'canvas',defaultFonts:{sans:['Microsoft JhengHei','PingFang TC','Noto Sans TC','sans-serif'],serif:['PMingLiU','Songti TC','Noto Serif TC','serif'],typewriter:['monospace']}}};
+</script><script src="../ruffle/ruffle.js"></script><script>
+{
+const w=document.getElementById('w'),f=location.hash.slice(1);
+const fail=()=>{w.hidden=false;w.textContent='這台電腦的瀏覽器無法播放這個動畫，請換用新版的 Chrome 或 Edge。'};
+if(!/^[\w-]+\.swf$/.test(f))fail();else try{const p=RufflePlayer.newest().createPlayer();document.body.append(p);p.addEventListener('loadedmetadata',()=>w.remove());
+fetch('swf/'+f.replace('.swf','.json')).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>p.load({data:Uint8Array.from(atob(j.swf),c=>c.charCodeAt(0)),swfFileName:f})).catch(fail)}catch{fail()}
+}
+</script></body></html>

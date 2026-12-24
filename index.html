@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ckphy</title><meta name="description" content="高中物理互動動畫與影片，依單元整理，電腦和手機的瀏覽器可以直接開啟。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--board:#1d2c25;--deep:#142019;--chalk:#f4f0e4;--dim:#b9cac1;--gold:#f0c96f;--wood:#795a3d;
+--bg:light-dark(#fff,#101613);--card:light-dark(#f1f4f0,#1b2520);--ink:light-dark(#17251f,#eef2ec);--mut:light-dark(#52635b,#a9bab1);--line:light-dark(#d3dbd5,#34443c);--act:light-dark(#0f665f,#7fd0c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{font-size:17px;scroll-padding-top:76px}html.big{font-size:23px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","PMingLiU",serif;line-height:1.25;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-inline:20px}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--chalk);border-bottom:5px solid var(--wood)}
+header .in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:9px}
+header a.home{color:var(--gold);font-weight:700;text-decoration:none;font-size:1.05rem;padding:8px 0}
+.hb{min-height:44px;background:none;border:1px solid #54695e;border-radius:6px;padding:4px 14px;color:var(--chalk);text-decoration:none;display:inline-flex;align-items:center}
+.hb[aria-pressed=true]{background:var(--gold);color:var(--deep)}
+.hero{background:var(--board);color:var(--chalk);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:center;padding-block:34px}
+.hero h1{font-size:clamp(2rem,4.4vw,3rem)}.hero p{color:var(--dim);margin:.7em 0 0;max-width:34em}
+.hero svg{width:100%;display:block}
+section{padding-block:34px}section>h2,.in>h2{font-size:1.55rem;margin-bottom:14px}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.unit{background:var(--board);color:var(--chalk);border-radius:8px;padding:22px;text-decoration:none;display:block}
+.unit h3{font-size:1.45rem}.unit p{color:var(--dim);margin:.5em 0}.unit b{color:var(--gold);font-weight:500}
+.unit:hover{background:#273b32}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{display:inline-flex;align-items:center;min-height:46px;padding:6px 16px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--card)}
+.chips a:hover{border-color:var(--act)}.chips small{color:var(--mut);margin-left:8px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:10px;list-style:none;margin:0;padding:0}
+.list li{background:var(--card);border-radius:7px;padding:12px 15px;display:flex;flex-direction:column;gap:9px}
+.list .n{font-weight:500;overflow-wrap:anywhere;line-height:1.45}
+.list .p{color:var(--mut);font-size:.82rem;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.acts a,.acts button,.go{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:6px;border:1px solid var(--act);color:var(--act);background:none;text-decoration:none;font-weight:500}
+.acts a:hover{background:color-mix(in srgb,var(--act) 14%,transparent)}
+.acts button,.go{background:var(--act);color:light-dark(#fff,#0d1512)}
+.tag{font-size:.82rem;color:var(--mut)}
+.top{background:var(--board);color:var(--chalk)}.top .in{padding-block:26px}.top h1{font-size:clamp(1.7rem,3.6vw,2.4rem)}.top p{color:var(--dim);margin:.5em 0 0}
+.top .go{margin-top:16px;background:var(--gold);border-color:var(--gold);color:var(--deep)}
+nav.sec{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}nav.sec button{min-height:44px;border:1px solid #54695e;background:none;color:var(--chalk);border-radius:6px;padding:4px 14px}
+nav.sec button:hover{border-color:var(--gold);color:var(--gold)}
+.block{padding-block:26px 6px}.block h2{scroll-margin-top:90px;margin-bottom:12px}
+.crumb{margin:22px 0 14px;overflow-wrap:anywhere}.crumb a{color:var(--act)}
+.note{color:var(--mut);max-width:46em}.more{margin:18px 0}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--deep);color:var(--chalk)}
+dialog[open]{display:flex;flex-direction:column}dialog div{display:flex;gap:10px;align-items:center;padding:8px 14px}dialog strong{flex:1;overflow-wrap:anywhere}
+dialog iframe,dialog img,dialog video{flex:1;width:100%;min-height:0;border:0;background:#fff;object-fit:contain}dialog video{background:#000}
+footer{color:var(--mut);padding-block:20px 40px;font-size:.88rem}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:24px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;list-style:none;margin:0;padding:0}
+.cards a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;color:var(--ink);text-decoration:none}.cards a:hover{border-color:var(--act)}
+.cards img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#000;display:block}.cards b{display:block;padding:10px 14px 0;font-weight:500;line-height:1.4}.cards small{display:block;padding:2px 14px 12px;color:var(--mut)}
+header .home{margin-right:auto}
+@media(max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:10px}.cards b{padding:8px 10px 0;font-size:.94rem}.cards small{padding:2px 10px 10px}}
+</style></head><body>
+<header><div class="in"><a class="home" href="#home">ckphy</a><button class="hb" id="big" aria-pressed="false">放大字</button></div></header>
+<main id="m"></main>
+<footer class="in">動畫來源依畫面上的標示註明，權利屬原作者或出版社，僅供教學使用。</footer>
+<dialog id="dlg" aria-label="播放教材"><div><strong id="dt"></strong><button class="hb" id="fs">全螢幕</button><button class="hb" id="dx">關閉</button></div></dialog>
+<script>
+{
+const UNITS=[["wave","波動、聲波與都卜勒效應","從繩波、水波到聲波與都卜勒效應。",[["操作模擬",[["interf","水波干涉：腹線與節線","play/interference.html","本站重做"],["dop-sim","都卜勒波前模擬","play/dop-l01.html","都卜勒效應多模態教材"]]],["繩波",[["w-super","波的疊加原理","play/swf.html#24.swf","來源未標示"],["w-trans","橫波","play/swf.html#25.swf","來源未標示"],["w-long","縱波","play/swf.html#27.swf","來源未標示"],["w-period","波的週期","play/swf.html#26.swf","來源未標示"],["w-cont","連續週期波","play/swf.html#30.swf","來源未標示"],["w-reflect","繩波的反射與透射","play/swf.html#28.swf","龍騰文化"],["g1","行進橫波 1","play/wave-1.gif","來源未標示"],["g2","行進橫波 2","play/wave-2.gif","來源未標示"],["g3","三角波的合成 1","play/wave-3.gif","e-physics.net"],["g4","三角波的合成 2","play/wave-4.gif","e-physics.net"],["g5","駐波 1","play/wave-5.gif","e-physics.net"],["g6","駐波 2","play/wave-6.gif","e-physics.net"],["g8","脈波遇自由端的反射","play/wave-8.gif","e-physics.net"],["v-spring","固定端與自由端的反射（影片）","play/vid-3.mp4","UCLA 物理與天文系"]]],["水波",[["r-water","水波","play/swf.html#18.swf","來源未標示"],["r-src","點波與線波介紹","play/swf.html#23.swf","來源未標示"],["r-tank","水波槽實驗示意圖","play/swf.html#20.swf","來源未標示"],["g7","圓形水波","play/wave-7.gif","來源未標示"],["v-tank","平行波的反射（影片）","play/vid-2.mp4","來源未標示"]]],["聲波與都卜勒",[["s-intro","聲波介紹","play/swf.html#33.swf","龍騰文化"],["s-form","聲波的波形","play/swf.html#34.swf","龍騰文化"],["s-diff","聲波的繞射","play/swf.html#35.swf","來源未標示"],["g9","行進聲波","play/wave-9.gif","來源未標示"],["s-dop1","都卜勒效應動畫","play/swf.html#31.swf","康熹文化"],["v-horn","車子喇叭的都卜勒效應（影片）","play/vid-1.mp4","來源未標示"]]]]],["interference","光的干涉與繞射","從水波的干涉與繞射，接到光的雙狹縫。",[["水波",[["interf-2","水波干涉：腹線與節線","play/interference.html","本站重做"],["i-circle","圓形波的干涉（腹線與節線）","play/swf.html#19.swf","龍騰文化"],["i-slit","水波遇狹縫的繞射","play/swf.html#21.swf","來源未標示"],["i-obst","水波遇障礙物的繞射","play/swf.html#22.swf","來源未標示"]]],["光波",[["i-double","雙狹縫干涉","play/swf.html#15.swf","龍騰文化"],["i-path","干涉與繞射的光程差（3D）","play/swf.html#12.swf","康熹文化"]]]]],["mechanics","運動與力學","直線運動、拋體、圓周、碰撞和簡諧運動。",[["運動學",[["m-xt","一維運動：x-t 圖","play/swf.html#01.swf","來源未標示"],["m-tick","一維運動：打點計時器","play/swf.html#02.swf","來源未標示"],["m-va","一維運動：速度與加速度","play/swf.html#03.swf","康熹文化"],["m-proj","拋體與斜拋","play/swf.html#04.swf","康熹文化"]]],["力學",[["m-circ","圓周運動分析","play/swf.html#05.swf","康熹文化"],["m-coll","一維碰撞","play/swf.html#06.swf","來源未標示"],["m-shm","簡諧運動","play/swf.html#08.swf","康熹文化"],["m-shm3","簡諧運動（3D）","play/swf.html#07.swf","來源未標示"]]]]],["optics","幾何光學","折射、透鏡和面鏡成像。",[["折射與成像",[["o-refr","光的折射","play/swf.html#09.swf","康熹文化"],["o-chop","筷子在水中的折射","play/swf.html#13.swf","來源未標示"],["o-lens","透鏡成像","play/swf.html#14.swf","龍騰文化"],["o-convex","凸透鏡成像示意圖","play/swf.html#10.swf","來源未標示"],["o-concave","凹面鏡成像示意圖","play/swf.html#11.swf","來源未標示"],["o-lens2","透鏡成像（卡通版）","play/swf.html#17.swf","畫面有個人署名"]]]]],["modern","電磁與近代物理","電動機、電磁波譜、光電效應與油滴實驗。",[["電磁",[["e-motor","馬達（3D）","play/swf.html#36.swf","來源未標示"],["e-dc","直流電動機","play/swf.html#37.swf","來源未標示"],["e-spec","電磁波譜","play/swf.html#16.swf","來源未標示"]]],["近代物理",[["n-photo","光電效應","play/swf.html#38.swf","來源未標示"],["n-atom","原子模型","play/swf.html#39.swf","來源未標示"],["n-oil","油滴實驗步驟","play/swf.html#40.swf","龍騰文化"]]]]]];
+const $=i=>document.getElementById(i),M=$('m'),dlg=$('dlg');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const items=new Map;UNITS.forEach(u=>u[3].forEach(g=>g[1].forEach(i=>items.set(i[0],[i,u]))));
+const WAVE=(()=>{let s='';for(let k=1;k<15;k++)s+=`<circle cx="${400-k*13}" cy="150" r="${k*27}" opacity="${1-k*.055}"/>`;return `<svg viewBox="0 0 640 300" role="img" aria-label="聲源向右移動時，前方波前較密、後方較疏"><g fill="none" stroke="#f0c96f" stroke-width="2">${s}</g><path d="M400 150h62m-12-8l13 8-13 8" stroke="#ff8a6b" stroke-width="4" fill="none"/><circle cx="400" cy="150" r="9" fill="#ff8a6b"/></svg>`})();
+const count=u=>u[3].reduce((s,g)=>s+g[1].length,0);
+const card=i=>`<li><a href="#p-${i[0]}"><img src="thumb/${i[0].replace(/-2$/,'')}.jpg" alt="" loading="lazy" width="400" height="300"><b>${esc(i[1])}</b><small>${esc(i[3])}</small></a></li>`;
+function home(){M.innerHTML=`<div class="hero"><div class="in"><div><h1>選一個單元開始</h1><p>點開動畫就能操作或播放，不用安裝程式，電腦和手機都可以用。</p></div>${WAVE}</div></div>
+  <div class="in"><section><h2>單元模組</h2><div class="units">${UNITS.map(u=>`<a class="unit" href="#u-${u[0]}"><h3>${esc(u[1])}</h3><p>${esc(u[2])}</p><b>${count(u)} 個動畫與影片</b></a>`).join('')}</div></section></div>`}
+function unit(u){M.innerHTML=`<div class="top"><div class="in"><h1>${esc(u[1])}</h1><p>${esc(u[2])}</p>${u[0]==='wave'?'<a class="go" href="https://ckboy7788.github.io/doppler-multimodal-course/" target="_blank" rel="noopener">開啟都卜勒效應多模態教材</a>':''}</div></div>
+  <div class="in">${u[3].map(g=>`<div class="block"><h2>${esc(g[0])}</h2><ul class="cards">${g[1].map(card).join('')}</ul></div>`).join('')}</div>`}
+let at=null,inside=false;
+const clear=()=>dlg.querySelector('iframe,img,video')?.remove();
+function open(i){clear();const src=i[2],e=document.createElement(src.endsWith('.gif')?'img':src.endsWith('.mp4')?'video':'iframe');
+  e.src=src;if(e.tagName==='IMG')e.alt=i[1];else if(e.tagName==='VIDEO'){e.controls=e.autoplay=e.playsInline=true}else{e.title=i[1];e.allow='fullscreen'}
+  $('dt').textContent=i[1];document.title=i[1]+'｜ckphy';dlg.append(e);if(!dlg.open)dlg.showModal()}
+function route(){const h=location.hash.slice(1),p=h.startsWith('p-')&&items.get(h.slice(2)),u=p?p[1]:UNITS.find(x=>'u-'+x[0]===h),k=u?u[0]:'home';
+  if(at!==k){at=k;u?unit(u):home();scrollTo(0,0)}
+  if(p)open(p[0]);else{document.title=(u?u[1]+'｜':'')+'ckphy';clear();if(dlg.open)dlg.close()}}
+// 關閉時回到單元頁。從單元頁點進來就退一步，直接用連結開啟則改網址。
+function shut(){if(document.fullscreenElement)document.exitFullscreen();if(inside)history.back();else location.replace('#u-'+at)}
+dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});$('dx').onclick=shut;
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():dlg.requestFullscreen?.().catch(()=>{});
+M.addEventListener('click',e=>{if(e.target.closest('a[href^="#p-"]'))inside=true});
+addEventListener('hashchange',()=>{if(!location.hash.startsWith('#p-'))inside=false;route()});
+const big=on=>{document.documentElement.classList.toggle('big',on);$('big').setAttribute('aria-pressed',on);try{localStorage.ckbig=on?1:''}catch{}};
+$('big').onclick=()=>big($('big').getAttribute('aria-pressed')!=='true');try{big(!!localStorage.ckbig)}catch{}
+route();
+}
+</script></body></html>

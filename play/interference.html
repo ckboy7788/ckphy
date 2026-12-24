@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水波干涉：腹線與節線</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#142019;color:#f4f0e4;font:17px/1.5 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:14px;max-width:1500px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 8px}canvas{width:100%;display:block;border-radius:6px;touch-action:none;cursor:crosshair;max-height:calc(100dvh - 90px);object-fit:contain;object-position:left top}
+label{display:block;margin-bottom:9px}label b{float:right;color:#f0c96f;font-variant-numeric:tabular-nums}input[type=range]{width:100%;height:28px;accent-color:#f0c96f;margin:0}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}button{min-height:44px;padding:4px 14px;font:inherit;color:#f4f0e4;background:#22332b;border:1px solid #5c7267;border-radius:6px;cursor:pointer}
+#pp{background:#f0c96f;color:#142019;font-weight:700}:focus-visible{outline:3px solid #fff}
+.c label{display:flex;gap:9px;align-items:center;min-height:36px;margin:0}.c input{width:20px;height:20px;accent-color:#f0c96f}
+.r{border-top:1px solid #4a6055;margin-top:10px;padding-top:10px}.r p{margin:0 0 5px;font-variant-numeric:tabular-nums}.r strong{color:#f0c96f}small{color:#b9cac1;display:block;margin-top:8px;font-size:.85rem}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}canvas{max-height:none}}
+</style></head><body><main>
+<div><h1>水波干涉：腹線與節線</h1><canvas id="c" width="1000" height="650" aria-label="兩個點波源的干涉俯視圖，可拖曳觀察點 P"></canvas></div>
+<div><div class="b"><button id="pp">暫停</button><button id="st">逐格</button><button id="rs">重設</button></div>
+<label>波長 λ <b id="ol"></b><input type="range" id="l" min="1" max="6" step="0.5"></label>
+<label>波源間距 d <b id="od"></b><input type="range" id="d" min="2" max="20" step="0.5"></label>
+<label>S₂ 領先 S₁ 的相位 <b id="of"></b><input type="range" id="f" min="0" max="345" step="15"></label>
+<label>播放速度 <b id="os"></b><input type="range" id="s" min="0.1" max="1.5" step="0.1"></label>
+<div class="b"><button data-f="0">同相</button><button data-f="180">反相</button></div>
+<div class="c"><label><input type="checkbox" id="a">顯示腹線（實線）</label><label><input type="checkbox" id="n">顯示節線（虛線）</label><label><input type="checkbox" id="w">顯示波峰</label></div>
+<div class="r"><p id="cnt"></p><p id="r1"></p><p id="r2"></p><p id="df"></p><p><strong id="res"></strong></p></div>
+<small>拖曳圖上的 P 點可讀波程差。模型假設兩波源頻率與振幅相同，並忽略波隨距離的衰減。亮處為波峰，暗處為波谷。</small></div></main>
+<script>
+{
+const $=i=>document.getElementById(i),C=$('c'),g=C.getContext('2d'),W=1000,H=650,S=25; // 25 px = 1 cm，畫面 40 cm × 26 cm
+const DEF={l:3,d:9,f:0,s:.5,a:true,n:true,w:false};let v={...DEF},P={x:6,y:-7},t=0,run=true,last=0,dirty=true;
+const Q=4,bw=W/Q,bh=Math.ceil(H/Q),B=document.createElement('canvas');B.width=bw;B.height=bh;const bg=B.getContext('2d'),im=bg.createImageData(bw,bh);
+let R1=new Float32Array(bw*bh),R2=new Float32Array(bw*bh);
+const X=x=>W/2+x*S,Y=y=>H/2+y*S;
+const orders=half=>{const o=[],ph=v.f/360;for(let k=-60;k<=60;k++){const D=(k+(half?.5:0)+ph)*v.l;if(Math.abs(D)<v.d-1e-9)o.push([k,D])}return o};
+function geo(){for(let j=0,i=0;j<bh;j++)for(let k=0;k<bw;k++,i++){const x=((k+.5)*Q-W/2)/S,y=((j+.5)*Q-H/2)/S;R1[i]=Math.hypot(x+v.d/2,y);R2[i]=Math.hypot(x-v.d/2,y)}}
+function curve(D,col,dash,txt){const a=-D/2,b=Math.sqrt(v.d*v.d-D*D)/2,um=Math.asinh(15/b);g.beginPath();for(let i=-80;i<=80;i++){const u=um*i/80;g.lineTo(X(a*Math.cosh(u)),Y(b*Math.sinh(u)))}
+  g.setLineDash(dash);g.strokeStyle='#0b1a22';g.lineWidth=6;g.stroke();g.strokeStyle=col;g.lineWidth=3;g.stroke();g.setLineDash([]);
+  const y=-11.9,x=a*Math.sqrt(1+(y/b)**2);if(Math.abs(x)<19.2)tag(txt,X(x),Y(y),col)}
+function tag(s,x,y,col){g.font='600 17px "Noto Sans TC","Microsoft JhengHei",sans-serif';g.textAlign='center';g.textBaseline='middle';const w=g.measureText(s).width+10;g.fillStyle='#0b1a22d9';g.fillRect(x-w/2,y-13,w,26);g.fillStyle=col;g.fillText(s,x,y+1)}
+function dot(x,y,s,c){g.beginPath();g.arc(X(x),Y(y),9,0,7);g.fillStyle=c;g.fill();g.lineWidth=2;g.strokeStyle='#0b1a22';g.stroke();tag(s,X(x),Y(y)+26,c)}
+function draw(){const k=2*Math.PI/v.l,w=2*Math.PI*t,f=v.f*Math.PI/180,p=im.data;
+  for(let i=0,o=0;i<R1.length;i++,o+=4){const z=(Math.cos(w-k*R1[i])+Math.cos(w-k*R2[i]+f))/4+.5;p[o]=12+z*150;p[o+1]=52+z*180;p[o+2]=78+z*170;p[o+3]=255}
+  bg.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.drawImage(B,0,0,W,H);
+  if(v.w){g.lineWidth=1.5;for(const [sx,ph,c] of[[-v.d/2,0,'#fff'],[v.d/2,v.f/360,'#ffd9cc']]){g.strokeStyle=c;for(let r=((t+ph)%1)*v.l;r<26;r+=v.l){g.beginPath();g.arc(X(sx),Y(0),r*S,0,7);g.stroke()}}}
+  if(v.a)for(const [,D] of orders(0))curve(D,'#ff8f73',[],num(Math.abs(D)/v.l)+'λ');
+  if(v.n)for(const [,D] of orders(1))curve(D,'#ffe08a',[12,9],num(Math.abs(D)/v.l)+'λ');
+  g.lineWidth=2.5;g.strokeStyle='#fff';g.beginPath();g.moveTo(X(-v.d/2),Y(0));g.lineTo(X(P.x),Y(P.y));g.lineTo(X(v.d/2),Y(0));g.stroke();
+  dot(-v.d/2,0,'S₁','#fff');dot(v.d/2,0,'S₂','#fff');dot(P.x,P.y,'P','#9ff0e2')}
+const num=x=>String(+x.toFixed(2));
+function read(){for(const k of['l','d','f','s'])$(k).value=v[k];for(const k of['a','n','w'])$(k).checked=v[k];
+  $('ol').textContent=v.l.toFixed(1)+' cm';$('od').textContent=v.d.toFixed(1)+' cm';$('of').textContent=v.f+'°';$('os').textContent=v.s.toFixed(1)+' 週期／秒';
+  $('cnt').textContent=`腹線 ${orders(0).length} 條，節線 ${orders(1).length} 條`;
+  const r1=Math.hypot(P.x+v.d/2,P.y),r2=Math.hypot(P.x-v.d/2,P.y),D=r2-r1,A=Math.abs(Math.cos(Math.PI*D/v.l-v.f*Math.PI/360));
+  $('r1').textContent=`PS₁ = ${r1.toFixed(1)} cm = ${(r1/v.l).toFixed(2)} λ`;$('r2').textContent=`PS₂ = ${r2.toFixed(1)} cm = ${(r2/v.l).toFixed(2)} λ`;
+  $('df').textContent=`波程差 = ${Math.abs(D).toFixed(1)} cm = ${(Math.abs(D)/v.l).toFixed(2)} λ`;
+  $('res').textContent=`P 點合振幅為單一波的 ${(2*A).toFixed(2)} 倍，${A>.97?'相長干涉':A<.1?'相消干涉':'介於兩者之間'}`}
+const upd=()=>{geo();read();dirty=true};
+for(const k of['l','d','f','s'])$(k).oninput=e=>{v[k]=+e.target.value;upd()};for(const k of['a','n','w'])$(k).onchange=e=>{v[k]=e.target.checked;dirty=true};
+for(const b of document.querySelectorAll('[data-f]'))b.onclick=()=>{v.f=+b.dataset.f;upd()};
+const setRun=x=>{run=x;$('pp').textContent=x?'暫停':'播放'};$('pp').onclick=()=>setRun(!run);$('st').onclick=()=>{setRun(false);t+=1/16;dirty=true};
+$('rs').onclick=()=>{v={...DEF};P={x:6,y:-7};t=0;setRun(true);upd()};
+const mv=e=>{const r=C.getBoundingClientRect(),z=Math.min(r.width/W,r.height/H);P={x:Math.max(-19.5,Math.min(19.5,((e.clientX-r.left)/z-W/2)/S)),y:Math.max(-12.5,Math.min(12.5,((e.clientY-r.top)/z-H/2)/S))};read();dirty=true};
+C.onpointerdown=e=>{C.setPointerCapture(e.pointerId);mv(e)};C.onpointermove=e=>{if(e.buttons)mv(e)};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)setRun(false);
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(run)t+=dt*v.s;if(run||dirty){draw();dirty=false}requestAnimationFrame(loop)}
+upd();requestAnimationFrame(loop);
+}
+</script></body></html>
