@@ -20,7 +20,21 @@ function plot(svg,pts,xl,yl,line,xmax,ymax){
   for(let x=0;x<=xmax*1.001;x+=dx)h+=`<path d="M${X(x)} ${t}V${H-b}" stroke="#dbe3ee"/><text x="${X(x)}" y="${H-b+18}" text-anchor="middle">${f(x,dx)}</text>`;
   for(let y=0;y<=ymax*1.001;y+=dy)h+=`<path d="M${l} ${Y(y)}H${W-r}" stroke="#dbe3ee"/><text x="${l-6}" y="${Y(y)+5}" text-anchor="end">${f(y,dy)}</text>`;
   h+=`<path d="M${l} ${t}V${H-b}H${W-r}" fill="none" stroke="#15233b" stroke-width="1.5"/><text x="${W-r}" y="${H-6}" text-anchor="end">${xl}</text><text x="4" y="16">${yl}</text>`;
-  if(line){const x0=Math.max(0,line.a>0?-line.b/line.a:0),x1=Math.min(xmax,line.a>0?(ymax-line.b)/line.a:xmax);h+=`<path d="M${X(x0)} ${Y(line.a*x0+line.b)}L${X(x1)} ${Y(line.a*x1+line.b)}" stroke="#0b3d91" stroke-width="2.5"/>`}
+  if(line){const q=line.a?[-line.b/line.a,(ymax-line.b)/line.a].sort((u,v)=>u-v):[0,xmax],x0=Math.max(0,q[0]),x1=Math.min(xmax,q[1]);h+=`<path d="M${X(x0)} ${Y(line.a*x0+line.b)}L${X(x1)} ${Y(line.a*x1+line.b)}" stroke="#0b3d91" stroke-width="2.5"/>`}
   for(const p of pts)h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#d9540b" stroke="#fff"/>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
 }
+// 裝置圖左上角的提示
+function say(s,ok){const e=$('say');if(e.textContent!==s)e.textContent=s;e.className=ok?'ok':''}
+// 在 svg 上拖拉：fn 收到 svg 座標
+function drag(el,fn,start){const svg=el.ownerSVGElement||el,at=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());let on=false,d=null;el.style.touchAction='none';el.style.cursor='grab';
+  el.onpointerdown=e=>{on=true;const p=at(e),s=start&&start();d=s?[s[0]-p.x,s[1]-p.y]:[0,0];el.setPointerCapture(e.pointerId);if(!s)fn(p.x,p.y);e.preventDefault()};
+  el.onpointermove=e=>{if(on){const p=at(e);fn(p.x+d[0],p.y+d[1])}};el.onpointerup=el.onpointercancel=()=>on=false}
+// 紀錄表：cols 是 [標題, 取值函式] 的陣列
+function log(id,cols,empty,onchange){const L={rows:[],cols,add(r){L.rows.push(r);L.draw()},clear(){L.rows=[];L.draw()},use(rows,c,e){L.rows=rows;L.cols=c;empty=e;L.draw()},
+  draw(){$(id).innerHTML=L.rows.length?`<table><tr>${L.cols.map(c=>`<th>${c[0]}</th>`).join('')}<th></th></tr>${L.rows.map((r,i)=>`<tr>${L.cols.map(c=>`<td>${c[1](r,i)}</td>`).join('')}<td><button data-d="${i}" aria-label="刪除第 ${i+1} 筆">刪除</button></td></tr>`).join('')}</table><div class="row"><button>清除紀錄</button></div>`:`<p class="mut">${empty}</p>`;onchange(L.rows)}};
+  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){L.rows.splice(+b.dataset.d,1);L.draw()}else{L.rows.length=0;L.draw()}};return L}
+// 一排只能選一個的按鈕
+function pick(id,names,fn,first=0){const b=$(id);b.className='row eq';b.setAttribute('role','group');b.innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join('');
+  const set=i=>{[...b.children].forEach((x,j)=>x.setAttribute('aria-pressed',i===j));b.v=i;fn(i)};b.onclick=e=>{const x=e.target.closest('button');if(x)set(+x.dataset.i)};b.set=set;b.v=first;[...b.children].forEach((x,j)=>x.setAttribute('aria-pressed',first===j));return b}
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length,rad=Math.PI/180;

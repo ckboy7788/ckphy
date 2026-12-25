@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>折射率的測定｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="60 10 690 590" role="img" aria-label="俯視圖：方格紙上的透明物體與大頭針，右上角是眼睛看到的畫面">
+<defs><pattern id="g1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#c9dcc9" stroke-width=".7"/></pattern><pattern id="g2" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8fb58f" stroke-width="1.1"/></pattern><clipPath id="cv"><circle cx="640" cy="118" r="88"/></clipPath></defs>
+<rect x="-900" y="-900" width="2600" height="2600" fill="#fbfdf8"/><rect x="-900" y="-900" width="2600" height="2600" fill="url(#g1)"/><rect x="-900" y="-900" width="2600" height="2600" fill="url(#g2)"/>
+<g id="scene"></g><g id="hP"><circle r="26" fill="transparent"/><circle r="9" fill="#c8102e" stroke="#fff" stroke-width="2"/></g><g id="hQ"><circle r="30" fill="transparent"/><circle r="9" fill="#e6a700" stroke="#5a4300" stroke-width="2"/></g><g id="names"></g>
+<circle cx="640" cy="118" r="90" fill="#fff" stroke="#15233b" stroke-width="4"/><g clip-path="url(#cv)" id="view"></g><text x="640" y="236" text-anchor="middle" style="font-weight:700">眼睛看到的</text>
+</svg><p id="say" role="status"></p></div>
+<main id="side"><h1>折射率的測定</h1><div id="mode"></div><p class="mut" id="how"></p>
+<div id="mat"></div><div id="A"></div><div id="B"></div>
+<label class="c"><input type="checkbox" id="sw">顯示光走的路線</label>
+<button id="rec" class="go" style="width:100%">對齊後，記錄這一筆</button>
+<h2>紀錄</h2><div id="out"></div><svg class="plot" id="pl" role="img" aria-label="數據圖"></svg><div id="res"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>折射定律：<span class="v">n</span><sub>1</sub> sin<span class="v">θ</span><sub>1</sub> = <span class="v">n</span><sub>2</sub> sin<span class="v">θ</span><sub>2</sub>，空氣的折射率取 1，所以 <span class="v">n</span> = sin<span class="v">θ</span><sub>1</sub> / sin<span class="v">θ</span><sub>2</sub>。</p>
+<p>半圓盒：O 在圓心，光沿半徑方向從圓弧面離開，不再偏折。P 與 P′ 在同一個圓上，半徑相同，所以 sin<span class="v">θ</span><sub>1</sub> / sin<span class="v">θ</span><sub>2</sub> = <span class="v">x</span> / <span class="v">x</span>′。圓半徑 6.0 cm。</p>
+<p>長方體：上下兩面平行，光離開時和入射光平行，只有側向位移。厚度 5.0 cm。C、D 兩針這裡固定排成與 AB 平行，只要找左右位置。</p>
+<p>水用 1.33，甘油 1.47，玻璃 1.50。沒有計入盒壁厚度；真的做實驗時，盒壁會讓測到的 <span class="v">n</span> 有一點偏差。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const U=40,OX=350,C=6,T=5;let m=0,secret=0;const store=[[],[]];
+const MAT=[[['水',1.33],['甘油',1.47],['未知液體',0]],[['玻璃',1.5],['未知材質',0]]];
+const n=()=>MAT[m][$('mat').v][1]||secret,hid=()=>!MAT[m][$('mat').v][1];
+let sA,sB,L;
+const t1=()=>m?sA.value*rad:Math.asin(sA.value/C),tr=()=>Math.asin(Math.sin(t1())/n());   // 入射角與真正的折射角
+const t2=()=>m?Math.atan(sB.value/T):Math.asin(sB.value/C);                              // 目前插針對應的角度
+const off=()=>m?(T*Math.tan(tr())-sB.value)*Math.cos(t1()):(tr()-t2())/rad;              // 沒對齊的量：cm 或度
+const good=()=>Math.abs(off())<(m?.035:.36);
+const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#fff" stroke-width="2"/>`,tx=(x,y,s,a='')=>`<text x="${x}" y="${y}" ${a} style="font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px">${s}</text>`;
+function arc(x,y,r,a,down,name){const s=down?1:-1,k=down?1:-1;const ex=x+k*r*Math.sin(a),ey=y+s*r*Math.cos(a);return `<path d="M${x} ${y+s*r}A${r} ${r} 0 0 ${down?0:0} ${ex} ${ey}" fill="none" stroke="#0b3d91" stroke-width="2.5"/>`+tx(x+k*(r+22)*Math.sin(a/2)-8,y+s*(r+22)*Math.cos(a/2)+6,name)}
+function draw(){
+  const a=t1(),b=t2(),r=tr(),sw=$('sw').checked,O=[OX,m?200:300],bl=hid()?'#e7d3f0':m?'#cfe9e4':$('mat').v?'#f3e6bd':'#bfe1f5';let h='',nm='',P,Q;
+  const line=(p,q,c,d,w=2.5)=>`<path d="M${p}L${q}" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="7 6"':''}/>`;
+  if(m){const s=sB.value*U,O2=[OX+s,O[1]+T*U],dir=[Math.sin(a),Math.cos(a)],at=(o,d)=>[o[0]+d*U*dir[0],o[1]+d*U*dir[1]];
+    h+=`<rect x="110" y="200" width="480" height="${T*U}" fill="${bl}" fill-opacity=".85" stroke="#46708c" stroke-width="3"/>`+line([OX,60],[OX,470],'#566479',1,1.6);
+    P=at(O,-4);const B1=at(O,-1.6),C1=at(O2,1.1);Q=at(O2,3.2);
+    h+=line(P,O,'#15233b',1)+line(O2,at(O2,4.4),'#15233b',1)+(good()?line(O,O2,'#15233b',1):'');
+    if(sw){const O3=[OX+T*U*Math.tan(r),O2[1]];h+=line(P,O,'#d9540b',0,5)+line(O,O3,'#d9540b',0,5)+line(O3,at(O3,4.4),'#d9540b',0,5)}
+    h+=arc(O[0],O[1],62,a,0,'θ₁');if(good())h+=arc(O[0],O[1],80,b,1,'θ₂');
+    h+=dot(...B1,'#c8102e')+dot(...C1,'#e6a700')+dot(...O,'#15233b')+dot(...O2,'#15233b');nm=tx(P[0]-30,P[1]+4,'A')+tx(B1[0]-30,B1[1]+4,'B')+tx(C1[0]+16,C1[1]+4,'C')+tx(Q[0]+16,Q[1]+4,'D')+tx(OX+12,192,'O')+tx(O2[0]-30,O2[1]+24,'O′')+tx(120,390,hid()?'？':MAT[1][0][0]);
+    eye(at(O2,4.7),a);
+  }else{const R=C*U;P=[OX-sA.value*U,O[1]-Math.sqrt(C*C-sA.value**2)*U];Q=[OX+sB.value*U,O[1]+Math.sqrt(C*C-sB.value**2)*U];
+    h+=`<circle cx="${OX}" cy="300" r="${R}" fill="none" stroke="#566479" stroke-width="1.6"/><path d="M${OX-R+26} 300A${R-26} ${R-26} 0 0 0 ${OX+R-26} 300z" fill="${bl}" fill-opacity=".85" stroke="#46708c" stroke-width="3"/>`+line([OX,44],[OX,556],'#566479',1,1.6);
+    h+=line(P,O,'#15233b',1)+line(O,Q,'#15233b',1);
+    if(sw)h+=line(P,O,'#d9540b',0,5)+line(O,[OX+1.1*R*Math.sin(r),300+1.1*R*Math.cos(r)],'#d9540b',0,5);
+    h+=line([OX,P[1]],P,'#0b3d91',0,2)+line([OX,Q[1]],Q,'#0b3d91',0,2)+dot(...O,'#15233b');
+    nm=tx((OX+P[0])/2,P[1]-9,`x = ${sA.value.toFixed(1)}`,'text-anchor="middle"')+tx((OX+Q[0])/2,Q[1]+26,`x′ = ${sB.value.toFixed(2)}`,'text-anchor="middle"')+tx(P[0]-32,P[1]+4,'P')+tx(Q[0]+16,Q[1]+16,'P′')+tx(OX+10,290,'O')+tx(OX-196,332,hid()?'？':MAT[0][$('mat').v][0])+tx(OX+6,60,'法線');
+    eye([OX+1.18*R*Math.sin(b),300+1.18*R*Math.cos(b)],b);
+  }
+  function eye(p,t){h+=`<g transform="translate(${p}) rotate(${-t/rad})"><path d="M-20 8Q0-14 20 8Q0 22-20 8z" fill="#fff" stroke="#15233b" stroke-width="2.5"/><circle cy="6" r="7" fill="#15233b"/></g>`}
+  $('scene').innerHTML=h;$('names').innerHTML=nm;$('hP').setAttribute('transform',`translate(${P})`);$('hQ').setAttribute('transform',`translate(${Q})`);
+  // 從針後面看過去：近處的針在正中央，隔著透明物體看到的紅針會偏一邊
+  const d=Math.max(-70,Math.min(70,off()*(m?48:7))),pin=(x,w,c,t)=>`<path d="M${x} ${t}V215" stroke="#66717f" stroke-width="${w}"/><circle cx="${x}" cy="${t}" r="${w*1.9}" fill="${c}"/>`;
+  $('view').innerHTML=`<rect x="550" y="28" width="180" height="180" fill="#f3f6fa"/><rect x="550" y="96" width="180" height="112" fill="${bl}"/>`+(m?pin(640+d*.93,3.5,'#c8102e',70)+pin(640+d,4.5,'#c8102e',88):pin(640+d,4.5,'#c8102e',76)+pin(640,5,'#15233b',104))+(m?pin(640,6,'#e6a700',116)+pin(640,8,'#e6a700',148):pin(640,8,'#e6a700',142));
+  const g=good();$('rec').disabled=!g||sA.value<=0;say(g?(m?'四支針排成一直線':'三支針排成一直線'):(m?'C、D 還沒對齊紅針，左右移動看看':'P′ 還沒對齊紅針，沿著圓移動看看'),g)}
+const f1=v=>v.toFixed(3);
+L=log('out',[],'',rows=>{
+  const p=m?rows.map(r=>[r.b,r.a]):rows.map(r=>[r.b,r.a]),f=new Set(p.map(q=>q[1])).size>1?fit(p):null;$('pl').style.display=rows.length?'':'none';
+  if(rows.length)plot($('pl'),p,m?'sin θ₂':'x′ (cm)',m?'sin θ₁':'x (cm)',f,m?.8:5,m?1:6);
+  const av=rows.length?mean(rows.map(r=>r.a/r.b)):0;
+  $('res').innerHTML=rows.length>1?`<div class="res">折射率平均 <b>${av.toFixed(2)}</b>，趨勢線斜率 <b>${f?f.a.toFixed(2):'—'}</b>${hid()?'':`<br>這個模擬設定的折射率是 ${n().toFixed(2)}`}</div>${hid()?'<button id="show">公布答案</button>':''}`:'';
+  if($('show'))$('show').onclick=()=>$('res').innerHTML+=`<div class="res">答案：<b>${secret.toFixed(2)}</b></div>`;if(sA)$('mat').querySelectorAll('button').forEach(b=>b.disabled=rows.length>0&&b.getAttribute('aria-pressed')!=='true')});
+function setMode(i){m=i;$('how').textContent=m?'紅針 A、B 插在玻璃前面。隔著玻璃看過去，移動 C、D，讓四支針看起來在同一直線上。':'紅針 P 插在圓上。隔著液體看過去，移動黃針 P′，讓 P、O、P′ 看起來在同一直線上。';
+  sA=m?slider('A','入射角 θ₁',5,65,1,30,'°',0,draw):slider('A','P 到法線的距離 x',.5,5.5,.1,2,'cm',1,draw);sB=m?slider('B','C、D 的左右位置',0,5,.02,.6,'cm',2,draw):slider('B','P′ 到法線的距離 x′',0,5.5,.02,3.2,'cm',2,draw);
+  if(m)sB.text=v=>`OO′ 側移 ${v.toFixed(2)} cm`;sB.show();
+  pick('mat',MAT[m].map(x=>x[0]),()=>{secret=1.3+Math.round(Math.random()*35)/100;draw();L.draw()});
+  L.use(store[m],m?[['θ₁ (°)',r=>r.t.toFixed(0)],['θ₂ (°)',r=>r.u.toFixed(1)],['sin θ₁',r=>f1(r.a)],['sin θ₂',r=>f1(r.b)],['n',r=>(r.a/r.b).toFixed(2)]]:[['x (cm)',r=>r.a.toFixed(1)],['x′ (cm)',r=>r.b.toFixed(2)],['n = x/x′',r=>(r.a/r.b).toFixed(2)]],m?'還沒有紀錄。換 5 個入射角，畫 sin θ₁ 對 sin θ₂ 的圖。':'還沒有紀錄。x 取 1、2、3、4、5 cm，畫 x 對 x′ 的圖。');draw()}
+$('rec').onclick=()=>{const b=t2();L.add(m?{t:sA.value,u:b/rad,a:Math.sin(t1()),b:Math.sin(b)}:{a:sA.value,b:sB.value})};
+$('sw').onchange=draw;
+drag($('hP'),(x,y)=>{const v=m?Math.atan2(OX-x,200-y)/rad:(OX-x)/U;sA.set(v);draw()},()=>pos('hP'));
+drag($('hQ'),x=>{sB.set(m?(x-OX)/U-3.2*Math.sin(t1()):(x-OX)/U);draw()},()=>pos('hQ'));
+const pos=i=>$(i).getAttribute('transform').match(/-?[\d.]+/g).map(Number);
+pick('mode',['一、液體（半圓盒）','二、玻璃（長方體）'],setMode);setMode(0);
+}
+</script></body></html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>薄透鏡成像｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="0 0 790 590" role="img" aria-label="光具座：物體、透鏡與光屏，上方是看到的畫面">
+<defs><linearGradient id="gl"><stop offset="0" stop-color="#9ccbe6" stop-opacity=".9"/><stop offset=".5" stop-color="#e9f7ff" stop-opacity=".8"/><stop offset="1" stop-color="#9ccbe6" stop-opacity=".9"/></linearGradient><filter id="bl" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur id="blur" stdDeviation="0"/></filter><clipPath id="cs"><rect x="265" y="16" width="260" height="210" rx="6"/></clipPath><clipPath id="cl"><circle cx="395" cy="165" r="110"/></clipPath></defs>
+<rect x="-900" y="520" width="2600" height="500" fill="#c9a77c"/><rect x="-900" y="520" width="2600" height="5" fill="#a98152"/>
+<rect x="16" y="484" width="758" height="22" rx="4" fill="#e9c96b" stroke="#8a6a38" stroke-width="2"/><g id="rule"></g><rect x="40" y="506" width="26" height="14" fill="#46525f"/><rect x="724" y="506" width="26" height="14" fill="#46525f"/>
+<path id="axis" d="M20 380H770" stroke="#566479" stroke-dasharray="9 6" stroke-width="1.4"/>
+<g id="scene"></g><g id="hL"></g><g id="hS"></g><g id="view"></g>
+</svg><p id="say" role="status"></p></div>
+<main id="side"><h1>薄透鏡成像</h1><div id="mode"></div><p class="mut" id="how"></p><div id="mat"></div>
+<div id="P"></div><div id="Q"></div><div id="eyebox"><div id="E"></div><button id="sway" type="button">眼睛自動左右移動</button></div>
+<label class="c"><input type="checkbox" id="sw">顯示成像光線</label>
+<button id="rec" class="go" style="width:100%"></button>
+<h2>紀錄</h2><div id="out"></div><svg class="plot" id="pl" role="img" aria-label="數據圖"></svg><div id="res"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>薄透鏡公式 1/<span class="v">p</span> + 1/<span class="v">q</span> = 1/<span class="v">f</span>。凸透鏡以 1/<span class="v">q</span> 對 1/<span class="v">p</span> 作圖，斜率是 −1，截距是 1/<span class="v">f</span>。</p>
+<p>凹透鏡的像是虛像，光屏接不到，<span class="v">q</span> 取負值。圖改畫 1/|<span class="v">q</span>| 對 1/<span class="v">p</span>，斜率是 +1，截距是 1/|<span class="v">f</span>|。</p>
+<p>視差法：兩個物體遠近不同時，眼睛左右移動，遠的會跟著眼睛跑得比較多。參考棒和像一起動、沒有相對移動，就在同一個位置。眼睛距離透鏡 15 cm，左右各移 6 cm。</p>
+<p>假設是薄透鏡、近軸光線，沒有像差。水平距離照比例，高度有放大。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const X0=40,K=4.2,AX=380,TOP=484;let m=0,secret=0,eye=0,auto=true;const store=[[],[]];
+const MAT=[[['f = 20 cm',20],['f = 15 cm',15],['未知透鏡',0]],[['f = −15 cm',-15],['f = −25 cm',-25],['未知透鏡',0]]];
+const f=()=>MAT[m][$('mat').v][1]||secret,hid=()=>!MAT[m][$('mat').v][1];
+let sP,sQ,sE,L;const mi=s=>s.replace(/-(?=\d)/g,'−');
+const qi=()=>{const p=sP.value;return Math.abs(p-f())<.01?1e6:p*f()/(p-f())};
+const err=()=>m?sQ.value+qi():(sQ.value-qi())/Math.abs(qi());            // 凹：參考棒位置減像的位置 cm；凸：相對離焦量
+const good=()=>m?Math.abs(err())<.26:Math.abs(err())<.009;
+const tx=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font-weight:700;paint-order:stroke;stroke:#eef5fa;stroke-width:5px">${s}</text>`;
+const lin=(a,c,w=2.5,d)=>`<path d="M${a.map(p=>p.map(v=>v.toFixed(1))).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="7 5"':''}/>`;
+const lens=x=>m?`<path d="M${x-13} ${AX-78}Q${x-1} ${AX} ${x-13} ${AX+78}H${x+13}Q${x+1} ${AX} ${x+13} ${AX-78}z" fill="url(#gl)" stroke="#3f7fa5" stroke-width="2.5"/>`:`<path d="M${x} ${AX-78}Q${x+28} ${AX} ${x} ${AX+78}Q${x-28} ${AX} ${x} ${AX-78}z" fill="url(#gl)" stroke="#3f7fa5" stroke-width="2.5"/>`;
+const post=x=>`<rect x="${x-3}" y="${AX+78}" width="6" height="${TOP-AX-78}" fill="#7d8b9a"/><rect x="${x-16}" y="${TOP-10}" width="32" height="12" fill="#46525f"/>`;
+const dim=(a,b,y,s)=>`<path d="M${a} ${y}H${b}M${a} ${y-7}v14M${b} ${y-7}v14" stroke="#0b3d91" stroke-width="2"/>`+tx((a+b)/2,y+24,s);
+const FF='M-22-42H26V-26H-6V-6H18V10H-6V42H-22z';                         // 物屏上的 F 字孔
+function draw(){
+  const p=sP.value,q=qi(),fo=f(),sw=$('sw').checked,H=30;let h='',v='';
+  if(!m){const xL=X0+p*K,xS=xL+sQ.value*K,xi=xL+q*K,hi=-H*q/p;
+    h+=`<rect x="2" y="${AX-46}" width="26" height="92" rx="5" fill="#46525f"/><path d="M28 ${AX-30}L${X0} ${AX-40}V${AX+40}L28 ${AX+30}z" fill="#ffe27a"/><rect x="${X0-3}" y="${AX-56}" width="6" height="112" fill="#15233b"/><rect x="${X0-3}" y="${AX-H}" width="7" height="${H}" fill="#ff9d1a"/><rect x="${X0-3}" y="${AX+56}" width="6" height="${TOP-AX-56}" fill="#7d8b9a"/>`;
+    h+=post(xL)+lens(xL)+([-1,1].map(s=>`<circle cx="${xL+s*fo*K}" cy="${AX}" r="${hid()?0:4}" fill="#0b3d91"/>`+(hid()?'':tx(xL+s*fo*K,AX+24,'F'))).join(''));
+    if(sw){const y0=AX-H,e=780;const ray=(yL)=>{const s=(AX-hi-yL)/(xi-xL),far=q>0?Math.min(e,xS):e;return lin([[X0,y0],[xL,yL],[far,yL+s*(far-xL)]],'#d9540b')+(q<0?lin([[xL,yL],[Math.max(-20,xi),yL+s*(Math.max(-20,xi)-xL)]],'#d9540b',1.6,1):'')};
+      h+=ray(y0)+ray(AX)+(q>0&&Math.abs(AX-hi)<AX+78&&-hi<78?ray(AX-hi):'')}
+    h+=dim(X0,xL,548,`p = ${p.toFixed(1)}`)+dim(xL,xS,548,`q = ${sQ.value.toFixed(1)}`);
+    $('hS').innerHTML=`<rect x="${xS-24}" y="${AX-95}" width="48" height="200" fill="transparent"/><rect x="${xS-4}" y="${AX-86}" width="8" height="172" fill="#fff" stroke="#15233b" stroke-width="2"/><rect x="${xS-3}" y="${AX+86}" width="6" height="${TOP-AX-86}" fill="#7d8b9a"/>`+tx(xS,AX-96,'光屏');
+    $('hL').innerHTML=`<rect x="${xL-22}" y="${AX-95}" width="44" height="200" fill="transparent"/>`+tx(xL,AX-88,'透鏡');h+=tx(X0+6,AX-66,'物屏','middle');
+    const s=Math.min(6,sQ.value/p),e=err(),b=q<0?40:Math.min(40,Math.abs(e)*46),o=q<0?.05:Math.max(.06,Math.min(1,1/(1+b*b*.02)))*Math.min(1,1.6/Math.max(1,s*.8));
+    $('blur').setAttribute('stdDeviation',b/Math.max(.15,s));
+    v=`<rect x="265" y="16" width="260" height="210" rx="6" fill="#20262e" stroke="#15233b" stroke-width="4"/><g clip-path="url(#cs)"><rect x="265" y="16" width="260" height="210" fill="#ffb52e" opacity="${Math.min(.35,b*.012)}"/><g transform="translate(395 121) scale(${-s*.55} ${-s*.55})"><path d="${FF}" fill="#ffc247" opacity="${o}" filter="url(#bl)"/></g></g>`+tx(395,250,'光屏上的像')+`<g transform="translate(130 136)"><rect x="-60" y="-66" width="120" height="132" fill="#15233b"/><path d="${FF}" transform="scale(.55)" fill="#ffc247"/></g>`+tx(130,228,'物屏（F 形孔）');
+    const g=good();$('rec').disabled=!g;
+    say(p<=fo?'物體在焦點以內，像是虛像，光屏接不到':q>100?'像在光具座外面，把 p 加大':g?`像最清楚，倒立${q>p*1.02?'放大':q<p*.98?'縮小':'、和物一樣大'}`:'像是模糊的，前後移動光屏',g);
+  }else{const xL=470,xO=xL-p*7,xR=xL-sQ.value*7,xi=xL+q*7,hi=H*1.7*-q/p,ho=H*1.7;
+    h+=post(xL)+lens(xL)+`<rect x="${xO-4}" y="${AX-ho}" width="8" height="${TOP-AX+ho}" fill="#c8102e"/><rect x="${xO-14}" y="${TOP-10}" width="28" height="12" fill="#46525f"/>`+tx(xO,AX-ho-12,'物體');
+    h+=`<g transform="translate(${xL+15*7} ${AX-40})"><path d="M-6-18Q22-2-6 18Q-20 0-6-18z" fill="#fff" stroke="#15233b" stroke-width="2.5"/><circle cx="-7" r="7" fill="#15233b"/></g>`+tx(xL+118,AX-72,'眼睛');
+    if(sw){h+=`<rect x="${xi-4}" y="${AX-hi}" width="8" height="${hi}" fill="#c8102e" opacity=".4"/>`+tx(xi,AX+24,'虛像');for(const yL of[AX-ho,AX-16]){const s=(yL-(AX-hi))/(xL-xi);h+=lin([[xO,AX-ho],[xL,yL],[780,yL+s*(780-xL)]],'#d9540b')+lin([[xi,AX-hi],[xL,yL]],'#d9540b',1.6,1)}}
+    h+=dim(xO,xL,548,`p = ${p.toFixed(1)}`)+dim(xR,xL,AX+100,`參考棒 ${sQ.value.toFixed(1)}`);
+    $('hS').innerHTML=`<rect x="${xR-22}" y="${AX-130}" width="44" height="240" fill="transparent"/><rect x="${xR-3.5}" y="${AX-118}" width="7" height="${TOP-AX+118}" fill="#0f7a3f"/><rect x="${xR-12}" y="${TOP-10}" width="24" height="12" fill="#46525f"/>`;$('hL').innerHTML=tx(xL,AX-88,'透鏡');
+    // 眼睛在 e，物體在透鏡後方 r 處，視線通過透鏡面的位置 e·r/(D+r)
+    const e=sE.value,D=15,at=r=>395+27*e*r/(D+r),xa=at(-q),xb=at(sQ.value),w=16*(-q/p)*1.5;
+    v=`<rect x="225" y="10" width="340" height="262" rx="10" fill="#f6f9fc" stroke="#15233b" stroke-width="4"/><path d="M${xb} 40V166" stroke="#0f7a3f" stroke-width="13"/><circle cx="395" cy="165" r="100" fill="#dff1fb" stroke="#3f7fa5" stroke-width="5"/><g clip-path="url(#cl)"><path d="M${xa} ${165-34*(-q/p)*2}V262" stroke="#c8102e" stroke-width="${Math.max(8,w)}"/></g><rect x="371" y="262" width="48" height="10" fill="#7d8b9a"/>`+`<text x="552" y="40" text-anchor="end">參考棒</text><text x="552" y="244" text-anchor="end">像</text>`;
+    const g=good();$('rec').disabled=!g;say(g?'參考棒和像一起動，沒有視差：像就在這裡':err()>0?'參考棒跟著眼睛跑得比像多：參考棒太遠':'參考棒跟著眼睛跑得比像少：參考棒太近',g)}
+  $('scene').innerHTML=h;$('view').innerHTML=v}
+L=log('out',[],'',rows=>{const g=rows.map(r=>[1/r.p,1/Math.abs(r.q)]),t=new Set(rows.map(r=>r.p)).size>1?fit(g):null;$('pl').style.display=rows.length?'':'none';
+  if(rows.length)plot($('pl'),g,'1/p (cm⁻¹)',m?'1/|q| (cm⁻¹)':'1/q (cm⁻¹)',t,Math.max(m?.1:.06,...g.map(a=>a[0]*1.1)),Math.max(m?.1:.06,...g.map(a=>a[1]*1.15)));
+  $('res').innerHTML=rows.length>1?`<div class="res">焦距平均 <b>${mi(mean(rows.map(r=>r.f)).toFixed(1))}</b> cm${t?`<br>趨勢線斜率 <b>${mi(t.a.toFixed(2))}</b>（理論 ${m?'+1':'−1'}），由截距得 <span class="v">f</span> = <b>${mi(((m?-1:1)/t.b).toFixed(1))}</b> cm`:''}${hid()?'':`<br>這個模擬設定的焦距是 ${mi(f().toFixed(1))} cm`}</div>${hid()?'<button id="show">公布答案</button>':''}`:'';
+  if($('show'))$('show').onclick=()=>$('res').innerHTML+=`<div class="res">答案：<b>${mi(f().toFixed(1))}</b> cm</div>`;
+  $('mat').querySelectorAll('button').forEach(b=>b.disabled=rows.length>0&&b.getAttribute('aria-pressed')!=='true')});
+function setMode(i){m=i;$('how').textContent=m?'凹透鏡的像不能用光屏接。眼睛左右移動，前後調整綠色參考棒，直到它和透鏡裡的紅色像一起動。':'移動透鏡和光屏，讓光屏上的像最清楚，記下物距 p 和像距 q。';
+  $('eyebox').hidden=!m;$('axis').style.display='';$('rec').textContent=m?'沒有視差時，記錄這一筆':'像最清楚時，記錄這一筆';
+  sP=m?slider('P','物距 p',8,60,1,30,'cm',1,draw):slider('P','物距 p',10,70,.5,50,'cm',1,draw);sQ=m?slider('Q','參考棒到透鏡的距離',2,30,.1,18,'cm',1,draw):slider('Q','像距 q（光屏到透鏡）',12,100,.1,45,'cm',1,draw);
+  pick('mat',MAT[m].map(x=>x[0]),()=>{secret=m?-(12+Math.round(Math.random()*20)):12+Math.round(Math.random()*12);draw();L.draw()});
+  L.use(store[m],[['p (cm)',r=>r.p.toFixed(1)],['q (cm)',r=>mi(r.q.toFixed(1))],['1/p',r=>(1/r.p).toFixed(4)],['1/q',r=>mi((1/r.q).toFixed(4))],['f (cm)',r=>mi(r.f.toFixed(1))]],m?'還沒有紀錄。換 5 個物距試試看。':'還沒有紀錄。物距可以取 60、50、40、30、25 cm。');draw()}
+$('rec').onclick=()=>{const p=sP.value,q=m?-sQ.value:sQ.value;L.add({p,q,f:p*q/(p+q)})};
+let r='';for(let c=0;c<=170;c++){const x=X0+c*K;if(c%10===0)r+=`<path d="M${x} 484v11" stroke="#15233b" stroke-width="1.6"/>`;else if(c%2===0)r+=`<path d="M${x} 484v6" stroke="#15233b" stroke-width=".8"/>`}$('rule').innerHTML=r;
+$('sw').onchange=draw;
+const grab=(id,get,set)=>drag($(id),x=>{set(x);draw()},()=>[get(),0]);
+grab('hS',()=>m?470-sQ.value*7:X0+(sP.value+sQ.value)*K,x=>sQ.set(m?(470-x)/7:(x-X0)/K-sP.value));
+grab('hL',()=>X0+sP.value*K,x=>{if(!m)sP.set((x-X0)/K)});
+sE=slider('E','眼睛的位置',-6,6,.1,0,'cm',1,()=>{setAuto(false);draw()});sE.text=v=>v===0?'正中央':(v<0?'偏左 ':'偏右 ')+Math.abs(v).toFixed(1)+' cm';sE.show();
+const setAuto=v=>{auto=v;$('sway').setAttribute('aria-pressed',v)};$('sway').onclick=()=>setAuto(!auto);setAuto(!matchMedia('(prefers-reduced-motion:reduce)').matches);
+pick('mode',['一、凸透鏡（光屏）','二、凹透鏡（視差）'],setMode);setMode(0);
+(function loop(t){if(m&&auto){sE.set(6*Math.sin(t/900));draw()}requestAnimationFrame(loop)})(0);
+}
+</script></body></html>
