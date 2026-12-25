@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>電流天平｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="50 76 760 534" role="img" aria-label="電流天平側視剖面圖：左端導線在螺線管內，右端掛漆包線">
+<defs><linearGradient id="cu" x2="0" y2="1"><stop offset="0" stop-color="#f0b07a"/><stop offset=".5" stop-color="#b8642a"/><stop offset="1" stop-color="#7a3d14"/></linearGradient><linearGradient id="sv"><stop offset="0" stop-color="#6b7887"/><stop offset=".4" stop-color="#e8edf2"/><stop offset="1" stop-color="#6b7887"/></linearGradient><linearGradient id="bx" x2="0" y2="1"><stop offset="0" stop-color="#44566e"/><stop offset="1" stop-color="#26354a"/></linearGradient><marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1769c9"/></marker><marker id="af" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c8102e"/></marker><marker id="ag" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0f7a3f"/></marker></defs>
+<rect x="-900" y="586" width="2700" height="400" fill="#c9a77c"/><rect x="-900" y="586" width="2700" height="5" fill="#a98152"/>
+<path d="M150 356V470M362 356V440H250V470M478 262V430H640V470M462 262V445H596V470" fill="none" stroke="#c8102e" stroke-width="4" stroke-linejoin="round"/>
+<rect x="80" y="165" width="320" height="190" rx="8" fill="#dfe8f0" stroke="#8b9cae" stroke-width="2"/><rect x="80" y="197" width="320" height="126" fill="#f8fbfd"/>
+<g id="turns"></g><g id="field"></g>
+<rect x="96" y="355" width="20" height="231" fill="#7d8b9a"/><rect x="376" y="355" width="20" height="231" fill="#7d8b9a"/>
+<rect x="462" y="262" width="16" height="324" fill="url(#sv)"/><path d="M452 262h36l-10-14h-16z" fill="#46525f"/><rect x="430" y="574" width="80" height="12" rx="3" fill="#46525f"/>
+<g id="scale"><rect x="742" y="185" width="34" height="126" rx="4" fill="#fff" stroke="#8b9cae" stroke-width="2"/></g>
+<g id="beam"><rect x="230" y="243" width="500" height="10" rx="3" fill="#caa36b" stroke="#8a6a38"/><path d="M240 240H470" stroke="url(#cu)" stroke-width="5"/><path d="M730 248h8" stroke="#c8102e" stroke-width="5" stroke-linecap="round"/><circle cx="470" cy="248" r="6" fill="#e8c14a" stroke="#7d6420" stroke-width="2"/><circle cx="240" cy="240" r="13" fill="#f0b07a" stroke="#7a3d14" stroke-width="3"/><g id="dir1"></g><g id="wire"></g></g>
+<path id="F" stroke="#c8102e" stroke-width="7" marker-end="url(#af)"/><text id="Ft" style="fill:#c8102e;font-weight:700"></text><path id="G" stroke="#0f7a3f" stroke-width="7" marker-end="url(#ag)"/><text id="Gt" style="fill:#0f7a3f;font-weight:700"></text>
+<text x="240" y="150" text-anchor="middle">螺線管（剖面）</text><text x="470" y="222" text-anchor="middle">支點</text><text x="759" y="176" text-anchor="middle">水平刻度</text>
+<g id="psu"></g>
+</svg><p id="say" role="status"></p></div>
+<main id="side"><h1>電流天平</h1><p class="mut">先放上漆包線，再調電流讓天平回到水平。這時磁力等於漆包線的重量。</p>
+<div class="row eq" role="group" aria-label="選實驗"><button id="mA">一、磁場 B 與 I₂</button><button id="mB">二、磁力 F 與 I₁</button></div>
+<div id="M"></div><div id="I2"></div><div id="I1"></div>
+<div class="row eq"><button id="d2">I₂ 反向</button><button id="d1">I₁ 反向</button></div>
+<label class="c"><input type="checkbox" id="sw" checked>顯示磁場與受力</label>
+<button id="rec" class="go" style="width:100%">天平水平時，記錄這一筆</button><p id="hint" class="mut"></p>
+<h2>紀錄</h2><div id="out"></div><svg class="plot" id="pl" role="img" aria-label="數據圖"></svg><div id="res"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>導線 bc 段在螺線管中央，電流和磁場垂直，磁力 <span class="v">F</span> = <span class="v">I</span><sub>1</sub><span class="v">ℓB</span>。兩臂等長，水平時 <span class="v">F</span> = <span class="v">mg</span>。平行管軸的兩段導線不受磁力。</p>
+<p>螺線管中央的磁場用有限長公式 <span class="v">B</span> = <span class="v">μ</span><sub>0</sub><span class="v">NI</span><sub>2</sub> / √(<span class="v">L</span>² + 4<span class="v">R</span>²)。這裡設 <span class="v">N</span> = 400 匝、管長 <span class="v">L</span> = 16.0 cm、半徑 <span class="v">R</span> = 2.0 cm，理論值每安培 3.05 mT。</p>
+<p>bc 長 <span class="v">ℓ</span> = 2.5 cm，漆包線每公分 9.0 mg，<span class="v">g</span> = 9.8 m/s²。忽略地球磁場。圖沒有照比例畫，傾斜角度有放大。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const G=9.8,ELL=.025,K=4e-7*Math.PI*400/Math.sqrt(.16**2+4*.02**2);// K：每安培的磁場 T/A
+let mode='A',s1=1,s2=1,th=0,om=0,data={A:[],B:[]};
+const sM=slider('M','漆包線長度',0,12,.5,4,'',1,()=>0);sM.text=v=>`${v.toFixed(1)} cm（${(v*9).toFixed(1)} mg）`;sM.show();
+const s2A=slider('I2','螺線管電流 I₂',0,5,.01,0,'A',2,()=>0),s1A=slider('I1','天平導線電流 I₁',0,5,.01,3,'A',2,()=>0);
+const mass=()=>sM.value*9;                                            // mg
+const force=()=>s1*s2*s1A.value*ELL*K*s2A.value;                       // N，向下為正
+$('d1').onclick=()=>{s1*=-1;draw()};$('d2').onclick=()=>{s2*=-1;draw()};
+function setMode(m){mode=m;$('mA').setAttribute('aria-pressed',m==='A');$('mB').setAttribute('aria-pressed',m==='B');if(!data[m].length)(m==='A'?s1A:s2A).set(3);else(m==='A'?s1A:s2A).set(data[m][0].fix);(m==='A'?s2A:s1A).set(0);table()}
+$('mA').onclick=()=>setMode('A');$('mB').onclick=()=>setMode('B');
+const level=()=>Math.abs(th)<.3&&Math.abs(om)<.4;
+$('rec').onclick=()=>{const d=data[mode],m=mass();const F=m*1e-6*G;
+  d.push(mode==='A'?{m,I:s2A.value,y:F/(s1A.value*ELL)*1e3,fix:s1A.value}:{m,I:s1A.value,y:F*1e3,fix:s2A.value});table()};
+$('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.d?data[mode].splice(+b.dataset.d,1):data[mode]=[];table()};
+function table(){const d=data[mode],A=mode==='A',fx=A?s1A:s2A;s1A.lock(A&&d.length>0);s2A.lock(!A&&d.length>0);
+  $('hint').textContent=(A?'I₁ 固定，改變漆包線，每次調 I₂ 到水平。':'I₂ 固定，改變漆包線，每次調 I₁ 到水平。')+(d.length?`已鎖定 ${A?'I₁':'I₂'} = ${fx.value.toFixed(2)} A，清除紀錄後才能再改。`:'');
+  $('out').innerHTML=d.length?`<table><tr><th>次</th><th>漆包線 (mg)</th><th>${A?'I₂':'I₁'} (A)</th><th>${A?'B = mg/I₁ℓ (mT)':'F = mg (mN)'}</th><th></th></tr>${d.map((r,i)=>`<tr><td>${i+1}</td><td>${r.m.toFixed(1)}</td><td>${r.I.toFixed(2)}</td><td>${r.y.toFixed(A?2:3)}</td><td><button data-d="${i}" aria-label="刪除第 ${i+1} 筆">刪除</button></td></tr>`).join('')}</table><div class="row"><button>清除紀錄</button></div>`:'<p class="mut">還沒有紀錄。換 5 種長度的漆包線，圖會畫得比較準。</p>';
+  const p=d.map(r=>[r.I,r.y]),f=new Set(d.map(r=>r.I)).size>1?fit(p):null;
+  $('pl').style.display=d.length?'':'none';if(d.length)plot($('pl'),p,A?'I₂ (A)':'I₁ (A)',A?'B (mT)':'F (mN)',f,5,A?16:Math.max(.4,Math.ceil(ELL*K*fx.value*5e3*5)/5));
+  const T=A?K*1e3:ELL*K*fx.value*1e3;
+  $('res').innerHTML=f?`<div class="res">趨勢線斜率 <b>${f.a.toFixed(A?2:3)}</b> ${A?'mT/A':'mN/A'}，截距 ${f.b.toFixed(A?2:3)}<br>${A?'理論斜率 μ₀N/√(L²+4R²)':'理論斜率 ℓB'} = ${T.toFixed(A?2:3)} ${A?'mT/A':'mN/A'}</div>`:''}
+const sym=(x,y,out,r)=>out?`<circle cx="${x}" cy="${y}" r="${r*.32}" fill="#3a1c08"/>`:`<path d="M${x-r*.5} ${y-r*.5}l${r} ${r}m0-${r}l-${r} ${r}" stroke="#3a1c08" stroke-width="2.6"/>`;
+function draw(){ // 電流方向：上排出紙面、下排入紙面時，管內磁場向右
+  let h='';for(let i=0;i<14;i++){const x=95+i*22.3;for(const [y,o] of [[181,1],[339,-1]])h+=`<circle cx="${x}" cy="${y}" r="10" fill="#e49a5e" stroke="#7a3d14" stroke-width="2"/>`+(s2A.value?sym(x,y,o*s2>0,10):'')}$('turns').innerHTML=h;
+  const i2=s2A.value,n=i2?Math.min(4,Math.ceil(i2/1.25)):0,sw=$('sw').checked;h='';
+  if(sw)for(let i=0;i<n;i++){const y=260+(i-(n-1)/2)*30;h+=`<path d="M${s2>0?96:384} ${y}H${s2>0?380:100}" stroke="#1769c9" stroke-width="${1.6+i2*.35}" marker-end="url(#ab)" opacity=".75"/>`}
+  if(sw&&n)h+=`<text x="${s2>0?404:52}" y="${206}" style="fill:#1769c9;font-weight:700">B</text>`;$('field').innerHTML=h;
+  $('dir1').innerHTML=s1A.value?sym(240,240,s1<0,14):'';
+  const l=sM.value;h='';if(l){const w=8+l*4.5;h=`<path d="M${708-w/2} 232q${w/4}-${10+l} ${w/2} 0t${w/2} 0" fill="none" stroke="#a8551f" stroke-width="4" stroke-linecap="round"/>`}$('wire').innerHTML=h;
+  const box=(x,t,v,s)=>`<rect x="${x}" y="470" width="190" height="104" rx="9" fill="url(#bx)"/><rect x="${x+14}" y="482" width="162" height="50" rx="5" fill="#0c1a12"/><text x="${x+95}" y="518" text-anchor="middle" style="font:700 30px ui-monospace,Consolas,monospace;fill:#67f0a0">${s<0?'−':''}${v.toFixed(2)} A</text><text x="${x+95}" y="560" text-anchor="middle" style="fill:#fff">${t}</text>`;
+  $('psu').innerHTML=box(135,'螺線管 I₂',i2,s2)+box(560,'天平導線 I₁',s1A.value,s1);
+}
+let sc='';for(let i=-4;i<=4;i++)sc+=`<path d="M746 ${248+i*12}h${i?12:26}" stroke="${i?'#15233b':'#0f7a3f'}" stroke-width="${i?1.5:4}"/>`;$('scale').innerHTML+=sc;
+let last=0,sig='';
+function frame(t){const dt=Math.min(.04,(t-last)/1000);last=t;const F=force(),m=mass();
+  const eq=Math.max(-8.5,Math.min(8.5,(F/G*1e6-m)*.5));om+=(16*(eq-th)-3.6*om)*dt;th+=om*dt;if(Math.abs(th)>8.5){th=Math.sign(th)*8.5;om=0}
+  $('beam').setAttribute('transform',`rotate(${-th} 470 248)`);
+  const k=[s1A.value,s2A.value,sM.value,$('sw').checked].join();if(k!==sig){sig=k;draw()}
+  const a=th*Math.PI/180,y1=248+230*Math.sin(a),y2=248-238*Math.sin(a),sw=$('sw').checked,len=f=>Math.min(74,f*1e6/G*.62);
+  const arrow=(e,tx,x,y,f,n,side)=>{const L=len(Math.abs(f)),v=sw&&L>3;e.style.display=tx.style.display=v?'':'none';if(v){const d=Math.sign(f);e.setAttribute('d',`M${x} ${y+d*14}V${y+d*(14+L)}`);tx.setAttribute('x',x+side);tx.setAttribute('y',y+d*(14+L)*.75+8);tx.textContent=n}};
+  arrow($('F'),$('Ft'),240,y1-8,F,'磁力 F',16);arrow($('G'),$('Gt'),708,y2,m*1e-6*G,'重量 mg',-104);
+  const L=level(),good=L&&m>0&&F>0;$('rec').disabled=!good;
+  const s=good?'水平了，可以記錄':L?'水平（還沒放漆包線）':F<0?'磁力向上，要把其中一個電流反向':th>0?'左端下沉，磁力太大':'右端下沉，磁力不夠';
+  if($('say').textContent!==s){$('say').textContent=s;$('say').className=good?'ok':''}requestAnimationFrame(frame)}
+setMode('A');draw();requestAnimationFrame(frame);
+}
+</script></body></html>

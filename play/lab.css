@@ -1,0 +1,32 @@
+/* 模擬實驗共用版面：左邊裝置，右邊操作與紀錄；手機改成裝置固定在上方 */
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#15233b;--mut:#566479;--line:#cfd8e5;--main:#0b3d91;--hot:#d9540b;--ok:#0f7a3f}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:minmax(0,1fr);background:#fff;color:var(--ink);font:1rem/1.5 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+#stage{position:relative;background:#eef5fa;display:flex;overflow:hidden}
+#stage svg{overflow:visible;flex:1;width:100%;height:100%;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage text{font:500 17px "Noto Sans TC","Microsoft JhengHei",sans-serif;fill:var(--ink)}
+#say{position:absolute;left:14px;top:12px;margin:0;padding:6px 14px;border-radius:8px;background:#fff;border:2px solid var(--line);font-weight:700}
+#say.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+#side{overflow-y:auto;border-left:1px solid var(--line);padding:16px 18px 28px}
+h1{font-size:1.3rem;line-height:1.25;margin:0 0 2px;font-weight:900}h2{font-size:1.05rem;margin:20px 0 6px}
+p{margin:0 0 10px}.mut,small{color:var(--mut);font-size:.9rem}
+.f{padding:7px 0}.f label{display:flex;justify-content:space-between;font-weight:700;gap:8px}.f output{color:var(--main);font-variant-numeric:tabular-nums;white-space:nowrap}
+.f div{display:flex;gap:8px;align-items:center}
+input[type=range]{flex:1;width:100%;height:36px;margin:0;accent-color:var(--main)}
+button{font:inherit;font-weight:700;min-height:42px;padding:4px 13px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--main)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}button.go{background:var(--hot);border-color:var(--hot);color:#fff}
+.f div button{flex:none;width:42px;padding:0;font-size:1.2rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.row.eq button{flex:1}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label.c{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}label.c input{width:20px;height:20px;accent-color:var(--main)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}th,td{border:1px solid var(--line);padding:5px 4px;text-align:center}th{background:#eef3fa;font-weight:700}
+td button{min-height:30px;padding:0 8px;border:0;color:var(--mut);background:none}
+.res{background:#eef3fa;border-radius:8px;padding:9px 12px;margin:10px 0;font-weight:500}.res b{color:var(--main);font-variant-numeric:tabular-nums}
+.warn{color:#a33c00;font-weight:700}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}summary{font-weight:700;cursor:pointer;min-height:32px}
+.plot{width:100%;height:auto;display:block}.plot text{font:14px "Noto Sans TC","Microsoft JhengHei",sans-serif;fill:var(--ink)}
+sub,sup{line-height:0}.v{font-family:"Times New Roman",serif;font-style:italic;font-weight:400}
+@media(max-width:800px){body{height:auto;display:block}#stage{position:sticky;top:0;z-index:2;height:min(46dvh,330px);border-bottom:1px solid var(--line)}#stage text{font-size:25px}#side{border:0;overflow:visible;padding:14px 16px 40px}#say{left:8px;top:auto;bottom:6px;padding:3px 10px;font-size:.9rem}}
+@media(max-width:800px) and (orientation:landscape){#stage{height:62dvh}}

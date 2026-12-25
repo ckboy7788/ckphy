@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>氣柱的共鳴｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="30 -64 720 726" role="img" aria-label="共鳴管裝置：左邊是玻璃管與音叉，右邊是可以上下拖拉的蓄水桶">
+<defs><linearGradient id="gl"><stop offset="0" stop-color="#8fb4cc" stop-opacity=".65"/><stop offset=".18" stop-color="#fff" stop-opacity=".75"/><stop offset=".8" stop-color="#dcebf4" stop-opacity=".35"/><stop offset="1" stop-color="#7ea6c0" stop-opacity=".7"/></linearGradient><linearGradient id="wt"><stop offset="0" stop-color="#2d86bd"/><stop offset=".25" stop-color="#7cc3e8"/><stop offset="1" stop-color="#2a7fb5"/></linearGradient><linearGradient id="sv"><stop offset="0" stop-color="#6b7887"/><stop offset=".4" stop-color="#e8edf2"/><stop offset="1" stop-color="#6b7887"/></linearGradient></defs>
+<rect x="-900" y="640" width="2600" height="400" fill="#c9a77c"/><rect x="-900" y="640" width="2600" height="5" fill="#a98152"/>
+<rect x="196" y="40" width="12" height="592" fill="url(#sv)"/><rect x="150" y="624" width="240" height="16" rx="5" fill="#46525f"/>
+<rect x="196" y="200" width="66" height="12" rx="3" fill="#7d5a2b"/><rect x="196" y="470" width="66" height="12" rx="3" fill="#7d5a2b"/>
+<rect x="664" y="40" width="12" height="592" fill="url(#sv)"/><rect x="600" y="624" width="130" height="16" rx="5" fill="#46525f"/>
+<path id="hose" fill="none" stroke="#c98d5a" stroke-width="13" stroke-linecap="round"/>
+<rect id="water" x="263" width="74" fill="url(#wt)"/><ellipse id="wtop" cx="300" rx="37" ry="5" fill="#b9e2f6"/>
+<rect x="258" y="110" width="84" height="492" rx="7" fill="url(#gl)" stroke="#5d88a3" stroke-width="2"/><path d="M252 110h96" stroke="#5d88a3" stroke-width="6" stroke-linecap="round"/><rect x="288" y="600" width="24" height="16" fill="#46525f"/>
+<g id="wave"><path id="env" fill="#d9540b" fill-opacity=".14"/><path id="w1" fill="none" stroke="#d9540b" stroke-width="4"/><path id="w2" fill="none" stroke="#d9540b" stroke-width="2" stroke-dasharray="6 6"/></g>
+<g id="bands"></g><g id="rule"></g>
+<g id="fork"><path id="p1" fill="none" stroke="#83909e" stroke-width="11" stroke-linecap="round"/><path id="p2" fill="none" stroke="#83909e" stroke-width="11" stroke-linecap="round"/><path d="M62 70h118" stroke="#83909e" stroke-width="11" stroke-linecap="round"/><path d="M180 50q-24 20 0 40" fill="none" stroke="#83909e" stroke-width="11"/></g>
+<text id="fl" x="60" y="30">音叉</text>
+<g transform="translate(64 0)"><text x="0" y="250">響度</text><rect x="4" y="264" width="30" height="220" rx="6" fill="#fff" stroke="#9fb0c3" stroke-width="2"/><rect id="meter" x="8" width="22" rx="3" fill="#0f7a3f"/></g>
+<g id="bucket" style="cursor:ns-resize" tabindex="-1"><rect x="636" y="20" width="44" height="14" rx="3" fill="#7d5a2b"/><path d="M536-34h104l-10 92h-84z" fill="#eaf2f7" stroke="#5d88a3" stroke-width="3"/><path d="M539 0h98l-7 56h-83z" fill="#5fb0dc"/><ellipse cx="588" cy="0" rx="49" ry="5" fill="#b9e2f6"/><path d="M700-14v44M700-14l-9 11M700-14l9 11M700 30l-9-11M700 30l9-11" stroke="#d9540b" stroke-width="5" fill="none" stroke-linecap="round"/><text x="588" y="-46" text-anchor="middle">蓄水桶（上下拖）</text><rect x="520" y="-74" width="220" height="150" fill="transparent"/></g>
+<path id="lvl" stroke="#0b3d91" stroke-width="2" stroke-dasharray="5 6"/>
+</svg><p id="say" role="status"></p></div>
+<main id="side"><h1>氣柱的共鳴</h1><p class="mut">慢慢降低水面，找出聲音最響的位置，套上橡皮筋。至少找兩個相鄰的位置，就能算出聲速。</p>
+<div class="row eq"><button id="snd" class="go">發出聲音</button><button id="mark">套橡皮筋</button></div>
+<div id="L"></div>
+<div class="row" id="forks" role="group" aria-label="選音叉"></div>
+<div id="F"></div><div id="T"></div>
+<label class="c"><input type="checkbox" id="sw">顯示管內駐波（空氣位移）</label>
+<h2>紀錄</h2><div id="out"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>水面是固定端（波節），管口附近是自由端（波腹）。相鄰兩個共鳴位置相差半個波長，所以 <span class="v">λ</span> = 2<span class="v">d</span>，再用 <span class="v">v</span> = <span class="v">fλ</span> 求聲速。</p>
+<p>聲速理論值用 <span class="v">v</span> = 331 + 0.6<span class="v">T</span>（m/s，<span class="v">T</span> 為攝氏溫度）。</p>
+<p>波腹其實在管口上方一點點。這裡設管子內半徑 1.5 cm，管口修正 0.6<span class="v">R</span> = 0.9 cm，所以第一個共鳴位置會比 <span class="v">λ</span>/4 短一些；用兩個位置相減就能消去這個偏差。</p><p>管長 100 cm。圖上管子的寬度有放大，沒有照比例。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const TOP=110,PX=4.8,END=0.9,MAXL=100;                      // 畫面：管口 y、每公分像素；管口修正 cm
+let L=12,cur=12,on=false,marks=[],secret=0,ac,osc,gain,ph=0;  // L 是水桶位置，cur 是目前水面
+const vs=t=>331+0.6*t;
+const hz=()=>secret||sF.value,lam=()=>vs(sT.value)/hz()*100;  // cm
+// 管口受迫、水面為固定端的響應，最大值為 1
+const resp=l=>{const d=.07,c=Math.cos(2*Math.PI*(l+END)/lam());return d/Math.hypot(c,d)};
+const sL=slider('L','水面到管口的距離',3,MAXL,.1,12,'cm',1,()=>{L=sL.value});
+const sF=slider('F','聲音頻率',300,2000,1,440,'Hz',0,()=>{secret=0;chg()});
+const sT=slider('T','室溫',0,40,1,28,'°C',0,()=>chg());
+const FK=[['440 Hz',440],['512 Hz',512],['880 Hz',880],['2000 Hz',2000],['未知音叉',0]];
+$('forks').innerHTML=FK.map((f,i)=>`<button type="button" data-i="${i}">${f[0]}</button>`).join('');
+$('forks').onclick=e=>{const i=e.target.dataset.i;if(!i)return;if(FK[i][1]){secret=0;sF.set(FK[i][1])}else secret=500+Math.round(Math.random()*450);chg()};
+function chg(){[...$('forks').children].forEach((b,i)=>b.setAttribute('aria-pressed',secret?!FK[i][1]:FK[i][1]===sF.value));
+  sF.text=secret?()=>'？ Hz':null;sF.show();if(osc)osc.frequency.setTargetAtTime(hz(),ac.currentTime,.02);table()}
+$('snd').onclick=()=>{on=!on;$('snd').textContent=on?'停止聲音':'發出聲音';
+  if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();osc=ac.createOscillator();gain=ac.createGain();gain.gain.value=0;osc.frequency.value=hz();osc.connect(gain).connect(ac.destination);osc.start()}
+  ac.resume()};
+const key=()=>hz()+'|'+sT.value;
+$('mark').onclick=()=>{const l=Math.round(cur*10)/10,k=key();if(!marks.some(m=>m.k===k&&Math.abs(m.l-l)<.5))marks.push({k,l,f:hz(),T:sT.value,s:!!secret});table()};
+$('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.d)marks.splice(+b.dataset.d,1);else if(b.dataset.r){marks.forEach(m=>{if(m.k===b.dataset.r)m.s=false});if(key()===b.dataset.r){sF.set(hz());secret=0;chg()}}else marks=[];table()};
+function table(){
+  const ks=[...new Set(marks.map(m=>m.k))].reverse();let h=ks.length?'':'<p class="mut">還沒有橡皮筋。</p>';
+  for(const k of ks){const g=marks.filter(m=>m.k===k).sort((a,b)=>a.l-b.l),m0=g[0],d=g.slice(1).map((m,i)=>m.l-g[i].l);
+    h+=`<h2>${m0.s?'未知音叉':m0.f+' Hz'}，${m0.T} °C</h2><table><tr><th>位置</th><th>水面到管口 (cm)</th><th>和上一個的差 (cm)</th><th></th></tr>`+g.map((m,i)=>`<tr><td><span class="v">L</span><sub>${i+1}</sub></td><td>${m.l.toFixed(1)}</td><td>${i?d[i-1].toFixed(1):''}</td><td><button data-d="${marks.indexOf(m)}" aria-label="刪除">刪除</button></td></tr>`).join('')+'</table>';
+    if(d.length){const av=d.reduce((a,b)=>a+b)/d.length,la=av*2,th=vs(m0.T);
+      h+=`<div class="res">平均差 <b>${av.toFixed(1)}</b> cm，波長 = 2 × ${av.toFixed(1)} = <b>${la.toFixed(1)}</b> cm<br>`+(m0.s?`聲速用理論值 ${th.toFixed(1)} m/s，頻率約 <b>${(th/la*100).toFixed(0)}</b> Hz</div><button data-r="${k}">公布答案</button>`:`聲速實驗值 <b>${(m0.f*la/100).toFixed(0)}</b> m/s，理論值 ${th.toFixed(1)} m/s</div>`);
+      if(Math.max(...d)>1.5*Math.min(...d))h+='<p class="warn">相鄰的差不一樣，檢查是不是漏掉一個共鳴位置，或有一條沒有套在最響的地方。</p>'}
+    else h+='<p class="mut">再找下一個共鳴位置。</p>'}
+  if(ks.length)h+='<div class="row"><button>全部清除</button></div>';$('out').innerHTML=h;
+}
+let R='';for(let c=0;c<=100;c+=2){const y=TOP+c*PX,b=c%10===0;R+=`<path d="M356 ${y}h${b?16:8}" stroke="#15233b" stroke-width="${b?2:1}"/>`+(c%20===0?`<text x="378" y="${y+6}">${c}</text>`:'')}
+$('rule').innerHTML=R+'<text x="352" y="92">cm</text>';
+// 拖水桶
+const svg=document.querySelector('svg'),B=$('bucket');let drag=null;B.style.touchAction='none';
+const sy=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).y;
+B.onpointerdown=e=>{drag=sy(e)-L*PX;B.setPointerCapture(e.pointerId)};
+B.onpointermove=e=>{if(drag!==null){sL.set((sy(e)-drag)/PX);L=sL.value}};B.onpointerup=B.onpointercancel=()=>drag=null;
+let last=0;
+function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;cur+=(L-cur)*Math.min(1,dt*7);if(Math.abs(L-cur)<.02)cur=L;
+  const y=TOP+cur*PX,by=TOP+L*PX,r=resp(cur);ph+=dt*9;
+  $('water').setAttribute('y',y);$('water').setAttribute('height',600-y);$('wtop').setAttribute('cy',y);
+  B.setAttribute('transform',`translate(0 ${by})`);$('hose').setAttribute('d',`M300 616C300 660 470 664 510 600S560 ${by+110} 588 ${by+60}`);
+  $('lvl').setAttribute('d',`M345 ${y}H536`);
+  const q=on?Math.sin(ph*2)*2.5:0;$('p1').setAttribute('d',`M180 50H${330}`.replace('H330',`Q260 50 330 ${50-q}`));$('p2').setAttribute('d',`M180 90Q260 90 330 ${90+q}`);
+  const vol=on?r:0;$('meter').setAttribute('height',212*vol);$('meter').setAttribute('y',480-212*vol);
+  if(gain)gain.gain.setTargetAtTime(on?.015+.2*r*r:0,ac.currentTime,.03);
+  const show=$('sw').checked&&on;$('wave').style.display=show?'':'none';
+  if(show){const A=6+27*r,k=2*Math.PI/lam();let a='',b='',c='',e='';for(let i=0;i<=60;i++){const s=cur*i/60,u=A*Math.sin(k*(cur-s)),yy=(TOP+s*PX).toFixed(1),z=u*Math.sin(ph);a+=(i?'L':'M')+(300+z).toFixed(1)+' '+yy;b+=(i?'L':'M')+(300-z).toFixed(1)+' '+yy;c+=(i?'L':'M')+(300+u).toFixed(1)+' '+yy;e=`L${(300-u).toFixed(1)} ${yy}`+e}
+    $('w1').setAttribute('d',a);$('w2').setAttribute('d',b);$('env').setAttribute('d',c+e+'Z')}
+  const g=marks.filter(m=>m.k===key());$('bands').innerHTML=g.map(m=>`<path d="M254 ${TOP+m.l*PX}h92" stroke="#c8102e" stroke-width="7" stroke-linecap="round"/>`).join('');
+  const s=!on?'按「發出聲音」開始':r>.9?'聲音最響，這裡是共鳴位置':r>.45?'聲音變大了，再微調':'聲音很小';if($('say').textContent!==s){$('say').textContent=s;$('say').className=on&&r>.9?'ok':''}
+  $('fl').textContent=secret?'音叉（頻率未知）':`音叉 ${hz()} Hz`;requestAnimationFrame(frame)}
+chg();requestAnimationFrame(frame);
+}
+</script></body></html>
