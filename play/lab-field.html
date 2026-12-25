@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>等電位線與電場｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="0 0 790 590" role="img" aria-label="導電紙上的兩個電極與兩支探針">
+<rect x="31" y="36" width="728" height="520" fill="#f4f1e8" stroke="#8a97a6" stroke-width="2"/><g id="grid" stroke="#d8d2c0"></g><g id="eq"></g><g id="fl"></g><g id="el"></g><g id="pts"></g><path id="jn" stroke="#566479" stroke-width="2" stroke-dasharray="6 5"/><g id="hF"><circle r="28" fill="transparent"/><circle r="11" fill="#15233b" stroke="#fff" stroke-width="3"/></g><g id="hM"><circle r="28" fill="transparent"/><circle r="11" fill="#d9540b" stroke="#fff" stroke-width="3"/></g><g id="nm"></g></svg><p id="say" role="status"></p></div>
+<main id="side"><h1>等電位線與電場</h1><p class="mut">黑探針固定，移動橘探針。伏特計讀數是 0 的地方，和黑探針在同一條等電位線上。</p>
+<div id="sh"></div><div id="V"></div><div id="X"></div><div id="Y"></div>
+<p id="read" class="res"></p><button id="rec" class="go" style="width:100%">在紙上點下這一點</button>
+<label class="c"><input type="checkbox" id="c1">顯示等電位線</label><label class="c"><input type="checkbox" id="c2">顯示電場線</label>
+<h2>找到的點</h2><div id="out"></div><div id="res"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>兩點電位相同，中間接上伏特計就沒有讀數。把這些點連起來就是等電位線。電場線和等電位線處處垂直，由高電位指向低電位。</p>
+<p>電場強度：沿著電場方向，平均電場 <span class="v">E</span> = Δ<span class="v">V</span>/<span class="v">d</span>。平行板之間各處的值差不多，等電位線的間隔也差不多。</p>
+<p>導電紙 28 cm × 20 cm。電位是把紙切成 0.25 cm 的方格，用數值方法算出來的。電流流不出紙的邊緣，所以等電位線在邊緣會和紙邊垂直，和真的導電紙一樣，跟課本上無限大空間的圖有一點不同。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const S=26,OX=31,OY=36,W=113,H=81,h=.25,X=x=>OX+x*S,Y=y=>OY+y*S;let U,mask,sV,sX,sY,Fx=[9,7],L,grp=1,moved=false;const store=[[],[],[],[]];
+// 每種電極：[是否在正極, 是否在負極] 的判斷、圖形、電場線起點
+const disk=(a,b,r)=>(x,y)=>Math.hypot(x-a,y-b)<=r+1e-6,bar=(a,y0,y1)=>(x,y)=>Math.abs(x-a)<=.26&&y>=y0-1e-6&&y<=y1+1e-6,ring=(a,b,r)=>(x,y)=>Math.abs(Math.hypot(x-a,y-b)-r)<=.26,around=(a,b,r,n)=>[...Array(n)].map((_,i)=>{const t=(i+.5)/n*2*Math.PI;return[a+r*Math.cos(t),b+r*Math.sin(t)]});
+const dc=(a,b,r,c)=>`<circle cx="${X(a)}" cy="${Y(b)}" r="${r*S}" fill="${c}"/>`,rc=(a,y0,y1,c)=>`<rect x="${X(a)-8}" y="${Y(y0)}" width="16" height="${(y1-y0)*S}" fill="${c}"/>`,R='#c8102e',K='#0b3d91',sg=(x,y,s)=>`<text x="${X(x)}" y="${Y(y)+7}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:22px">${s}</text>`;
+const SH=[['兩個點',disk(7,10,.75),disk(21,10,.75),dc(7,10,.75,R)+dc(21,10,.75,K)+sg(7,10,'+')+sg(21,10,'−'),around(7,10,1.1,16)],
+ ['平行板',bar(8,4,16),bar(20,4,16),rc(8,4,16,R)+rc(20,4,16,K)+`<text x="${X(8)}" y="${Y(3.2)}" text-anchor="middle" style="fill:${R};font-weight:700;font-size:24px">+</text><text x="${X(20)}" y="${Y(3.2)}" text-anchor="middle" style="fill:${K};font-weight:700;font-size:24px">−</text>`,[...[...Array(9)].map((_,i)=>[8.6,4.4+i*1.4]),[7.4,5],[7.4,15],[7.4,8],[7.4,12]]],
+ ['點和板',disk(8,10,.75),bar(21,3,17),dc(8,10,.75,R)+rc(21,3,17,K)+sg(8,10,'+')+`<text x="${X(21)}" y="${Y(2.2)}" text-anchor="middle" style="fill:${K};font-weight:700;font-size:24px">−</text>`,around(8,10,1.1,16)],
+ ['圓環',disk(14,10,.75),ring(14,10,7.5),dc(14,10,.75,R)+`<circle cx="${X(14)}" cy="${Y(10)}" r="${7.5*S}" fill="none" stroke="${K}" stroke-width="16"/>`+sg(14,10,'+')+`<text x="${X(22.4)}" y="${Y(10)+7}" text-anchor="middle" style="fill:${K};font-weight:700;font-size:24px">−</text>`,around(14,10,1.1,16)]];
+function solve(){const s=SH[$('sh').v],n=W*H;U=new Float64Array(n).fill(.5);mask=new Uint8Array(n);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i;if(s[1](i*h,j*h)){U[k]=1;mask[k]=1}else if(s[2](i*h,j*h)){U[k]=0;mask[k]=2}}
+  for(let it=0;it<900;it++){let d=0;for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i;if(mask[k])continue;const a=U[i?k-1:k+1],b=U[i<W-1?k+1:k-1],c=U[j?k-W:k+W],e=U[j<H-1?k+W:k-W],q=(a+b+c+e)/4-U[k];U[k]+=1.93*q;d=Math.max(d,Math.abs(q))}if(d<1e-7)break}}
+const at=(x,y)=>{const a=Math.min(W-1.001,Math.max(0,x/h)),b=Math.min(H-1.001,Math.max(0,y/h)),i=a|0,j=b|0,u=a-i,v=b-j,k=j*W+i;return(U[k]*(1-u)+U[k+1]*u)*(1-v)+(U[k+W]*(1-u)+U[k+W+1]*u)*v};
+function contour(l){let p='';for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const k=j*W+i,q=[[i,j,U[k]],[i+1,j,U[k+1]],[i+1,j+1,U[k+W+1]],[i,j+1,U[k+W]]],c=[];for(let e=0;e<4;e++){const a=q[e],b=q[(e+1)%4];if((a[2]>l)!==(b[2]>l)){const t=(l-a[2])/(b[2]-a[2]);c.push([X((a[0]+t*(b[0]-a[0]))*h).toFixed(1),Y((a[1]+t*(b[1]-a[1]))*h).toFixed(1)])}}for(let e=0;e+1<c.length;e+=2)p+=`M${c[e]}L${c[e+1]}`}return p}
+function trace(x,y){let p=`M${X(x)} ${Y(y)}`,o=[[x,y]];for(let i=0;i<900;i++){const g=(a,b)=>[at(a-.15,b)-at(a+.15,b),at(a,b-.15)-at(a,b+.15)];let e=g(x,y),n=Math.hypot(...e);if(n<1e-7)break;e=g(x+e[0]/n*.05,y+e[1]/n*.05);n=Math.hypot(...e)||1;x+=e[0]/n*.1;y+=e[1]/n*.1;if(x<0||y<0||x>28||y>20||SH[$('sh').v][2](x,y))break;o.push([x,y]);if(i%3===0)p+=`L${X(x).toFixed(1)} ${Y(y).toFixed(1)}`}
+  p+=`L${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;const m=o[o.length>>1],q=o[Math.min(o.length-1,(o.length>>1)+2)],a=Math.atan2(q[1]-m[1],q[0]-m[0])/rad;return o.length<8?'':`<path d="${p}" fill="none" stroke="#c8102e" stroke-width="2"/><path d="M-7 -6L7 0L-7 6z" fill="#c8102e" transform="translate(${X(m[0])} ${Y(m[1])}) rotate(${a})"/>`}
+const COL=['#0f7a3f','#7a3fa0','#a35a00','#00707a','#8a1f4d'];
+function over(){$('eq').innerHTML=$('c1').checked?[...Array(9)].map((_,i)=>`<path d="${contour((i+1)/10+1e-6)}" fill="none" stroke="#2c6fbb" stroke-width="2"/>`).join(''):'';$('fl').innerHTML=$('c2').checked?SH[$('sh').v][4].map(p=>trace(...p)).join(''):''}
+function draw(){const a=at(...Fx)*sV.value,b=at(sX.value,sY.value)*sV.value,dv=b-a,d=Math.hypot(sX.value-Fx[0],sY.value-Fx[1]),z=Math.abs(dv)<.02*sV.value/6+.005,r=d>=.5;
+  for(const[e,x,y]of[['hF',...Fx],['hM',sX.value,sY.value]])$(e).setAttribute('transform',`translate(${X(x)} ${Y(y)})`);$('jn').setAttribute('d',`M${X(Fx[0])} ${Y(Fx[1])}L${X(sX.value)} ${Y(sY.value)}`);
+  $('pts').innerHTML=L.rows.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6" fill="${COL[(p.g-1)%5]}" stroke="#fff" stroke-width="1.5"/>`).join('');
+  $('read').innerHTML=`伏特計（橘減黑）<b>${dv.toFixed(2).replace(/^-0\.00$/,'0.00').replace('-','−')}</b> V<br>兩探針距離 <b>${d.toFixed(2)}</b> cm${r?`，|ΔV|/d = <b>${(Math.abs(dv)/d).toFixed(2)}</b> V/cm`:''}`;
+  $('rec').disabled=!(z&&r);say(!r?'把橘探針移到別的地方':z?'電位相同，點下這一點':dv>0?'橘探針電位比較高，往負極移一點':'橘探針電位比較低，往正極移一點',z&&r)}
+L=log('out',[['線',r=>r.g],['x (cm)',r=>r.x.toFixed(2)],['y (cm)',r=>r.y.toFixed(2)],['電位 (V)',r=>r.v.toFixed(2)]],'還沒有點。同一條線找五、六個點，再把黑探針拖到別處找下一條。',()=>{if(sX)draw()});
+$('rec').onclick=()=>{const n=L.rows.length;if(moved){grp=n?Math.max(...L.rows.map(r=>r.g))+1:1;moved=false}L.add({g:grp,x:sX.value,y:sY.value,v:at(...Fx)*sV.value})};
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));let g='';for(let i=1;i<28;i++)g+=`<path d="M${X(i)} ${Y(0)}V${Y(20)}"/>`;for(let i=1;i<20;i++)g+=`<path d="M${X(0)} ${Y(i)}H${X(28)}"/>`;$('grid').innerHTML=g;
+sV=slider('V','兩電極的電壓',2,12,.5,6,'V',1,draw);sX=slider('X','橘探針左右',0,28,.05,12,'cm',2,draw);sY=slider('Y','橘探針上下',0,20,.05,13,'cm',2,draw);
+drag($('hM'),(x,y)=>{sX.set(cl((x-OX)/S,0,28));sY.set(cl((y-OY)/S,0,20));draw()},()=>[X(sX.value),Y(sY.value)]);drag($('hF'),(x,y)=>{Fx=[cl((x-OX)/S,0,28),cl((y-OY)/S,0,20)];moved=true;draw()},()=>[X(Fx[0]),Y(Fx[1])]);
+$('c1').onchange=$('c2').onchange=over;
+const shape=i=>{Fx=[11,7];moved=true;$('el').innerHTML=SH[i][3];solve();over();L.use(store[i],L.cols,'還沒有點。同一條線找五、六個點，再把黑探針拖到別處找下一條。');draw()};pick('sh',SH.map(s=>s[0]),shape);shape(0);
+window.lab={at,get F(){return Fx}};
+}
+</script>
+</body></html>

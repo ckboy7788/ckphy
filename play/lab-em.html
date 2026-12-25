@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>電子的荷質比｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="0 0 790 590" role="img" aria-label="亥姆霍茲線圈中的電子束管，電子束繞成圓形">
+<rect x="-900" y="-900" width="2600" height="2600" fill="#141a26"/><g id="scene"></g><g id="cA"></g><g id="cB"></g><g id="rd"></g></svg><p id="say" role="status"></p></div>
+<main id="side"><h1>電子的荷質比</h1><p class="mut">調加速電壓和線圈電流，讓電子束繞成完整的圓，再用甲、乙兩線量直徑。</p>
+<div id="V"></div><div id="I"></div><div id="A"></div><div id="B"></div>
+<p id="read" class="res"></p><button id="rec" class="go" style="width:100%">記錄這一筆</button>
+<h2>紀錄</h2><div id="out"></div><svg class="plot" id="pl" role="img" aria-label="V 對 (Br) 平方除以 2 的圖"></svg><div id="res"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>電子經電壓 <span class="v">V</span> 加速：<span class="v">eV</span> = ½<span class="v">mv</span>²。磁力當向心力：<span class="v">evB</span> = <span class="v">mv</span>²/<span class="v">r</span>。消去 <span class="v">v</span> 得 <span class="v">e</span>/<span class="v">m</span> = 2<span class="v">V</span>/(<span class="v">Br</span>)²。</p>
+<p>把 <span class="v">V</span> 對 (<span class="v">Br</span>)²/2 作圖，斜率就是 <span class="v">e</span>/<span class="v">m</span>。</p>
+<p>亥姆霍茲線圈：每個線圈 130 匝，半徑 15 cm，中央磁場 <span class="v">B</span> = 7.79 × 10⁻⁴ <span class="v">I</span>（T，<span class="v">I</span> 用 A）。磁場垂直穿出畫面。</p>
+<p>模擬裡的電子束沒有散開，磁場也當成均勻，所以誤差只來自量直徑。真的實驗誤差會比較大。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const K=130*4e-7*Math.PI*.8**1.5/.15,EM=1.7588e11,U=19,CX=300,CY=297,GY=CY+7.5*U,RB=9.2;let sV,sI,sA,sB,L;  // 長度用 cm，U 是每公分的像素
+const Bf=()=>K*sI.value,rad0=()=>Math.sqrt(2*sV.value/EM)/Bf()*100,Y=v=>GY-v*U;
+function draw(){const r=rad0(),hit=2*r>7.5+RB-.25;
+  // 電子束從電子槍往右射出，逆時針轉；碰到管壁就停
+  let p='';for(let i=0;i<=360;i++){const a=i*rad,x=r*Math.sin(a),y=r*(1-Math.cos(a));if(Math.hypot(x,y-7.5)>RB)break;p+=(i?'L':'M')+(CX+x*U).toFixed(1)+' '+Y(y).toFixed(1)}
+  $('scene').innerHTML=`<circle cx="${CX}" cy="${CY}" r="${15*U-2}" fill="none" stroke="#7a4a22" stroke-width="20"/><circle cx="${CX}" cy="${CY}" r="${15*U-2}" fill="none" stroke="#c9803f" stroke-width="12" stroke-dasharray="3 3"/><rect x="${CX-24}" y="${CY+RB*U-6}" width="48" height="86" fill="#39465a"/><circle cx="${CX}" cy="${CY}" r="${RB*U}" fill="#1d2a3a" stroke="#9fc3d8" stroke-width="3"/>
+  <path d="${p}" fill="none" stroke="#3fd0a8" stroke-width="10" opacity=".28"/><path d="${p}" fill="none" stroke="#a9ffe6" stroke-width="3"/><path d="M${CX-46} ${GY-9}h40v18h-40zM${CX-6} ${GY-4}h8v8h-8z" fill="#cfd8e5"/><path d="M${CX-30} ${GY+9}V${CY+RB*U}" stroke="#cfd8e5" stroke-width="4"/>
+  <text x="${CX-52}" y="${GY+34}" text-anchor="end" style="fill:#cfd8e5">電子槍</text><circle cx="${CX-112}" cy="${CY-96}" r="11" fill="none" stroke="#ffd166" stroke-width="2.5"/><circle cx="${CX-112}" cy="${CY-96}" r="3" fill="#ffd166"/><text x="${CX-94}" y="${CY-90}" style="fill:#ffd166;font-weight:700">B</text>
+  ${[['加速電壓',sV.value.toFixed(0)+' V',90],['線圈電流',sI.value.toFixed(2)+' A',200]].map(q=>`<g transform="translate(618 ${q[2]})"><rect width="152" height="88" rx="8" fill="#2b3646" stroke="#7f8da0"/><text x="76" y="28" text-anchor="middle" style="fill:#cfd8e5">${q[0]}</text><rect x="14" y="38" width="124" height="38" fill="#0c1118"/><text x="76" y="65" text-anchor="middle" style="fill:#ffb547;font-weight:700;font-size:24px">${q[1]}</text></g>`).join('')}`;
+  for(const[e,s,n]of[['cA',sA,'甲'],['cB',sB,'乙']]){const y=Y(s.value);$(e).innerHTML=`<rect x="${CX-190}" y="${y-18}" width="450" height="36" fill="transparent"/><path d="M${CX-180} ${y}H${CX+214}" stroke="#fff" stroke-width="2"/><circle cx="${CX+232}" cy="${y}" r="17" fill="#d9540b" stroke="#fff" stroke-width="2.5"/><text x="${CX+232}" y="${y+6}" text-anchor="middle" style="fill:#fff;font-weight:700">${n}</text>`}
+  const D=Math.abs(sA.value-sB.value),lo=Math.min(sA.value,sB.value),hi=Math.max(sA.value,sB.value),ok=!hit&&Math.abs(lo)<=.1&&Math.abs(hi-2*r)<=.13;
+  $('rd').innerHTML=`<path d="M${CX+196} ${Y(lo)}V${Y(hi)}" stroke="#ffd166" stroke-width="3"/>`;
+  $('read').innerHTML=`直徑 <b>${D.toFixed(2)}</b> cm，半徑 r <b>${(D/2).toFixed(3)}</b> cm<br>磁場 B <b>${(Bf()*1e4).toFixed(2)}</b> × 10⁻⁴ T`;$('rec').disabled=hit||D<1;
+  say(hit?'電子束碰到管壁了，加大電流或降低電壓':ok?'兩線對準圓的上下緣，可以記錄':'把甲、乙兩線拖到圓的上緣和下緣',ok)}
+L=log('out',[['V (V)',r=>r.V],['I (A)',r=>r.I.toFixed(2)],['r (cm)',r=>r.r.toFixed(2)],['e/m',r=>r.q.toFixed(2)]],'還沒有紀錄。改變電壓或電流再量幾次。',all=>{const p=all.map(r=>[r.x,r.V]),f=new Set(p.map(q=>q[0].toFixed(3))).size>1?fit(p):null;$('pl').style.display=all.length?'':'none';
+  if(all.length)plot($('pl'),p,'(Br)²/2 (10⁻⁹ T²m²)','V (V)',f,Math.max(...p.map(q=>q[0]))*1.2,300);
+  $('res').innerHTML=all.length?`<p class="mut">e/m 的單位是 10¹¹ C/kg</p><div class="res">平均 e/m = <b>${mean(all.map(r=>r.q)).toFixed(2)}</b> × 10¹¹ C/kg${f?`<br>圖的斜率 <b>${(f.a/100).toFixed(2)}</b> × 10¹¹ C/kg`:''}<br>公認值 1.76 × 10¹¹ C/kg</div>`:''});
+$('rec').onclick=()=>{const r=Math.abs(sA.value-sB.value)/200,b=Bf();L.add({V:sV.value,I:sI.value,r:r*100,x:(b*r)**2/2*1e9,q:2*sV.value/(b*r)**2/1e11})};
+sV=slider('V','加速電壓 V',100,250,5,150,'V',0,()=>draw());sI=slider('I','線圈電流 I',.6,.95,.01,.8,'A',2,()=>draw());
+sA=slider('A','甲線位置',-1,17,.05,10,'cm',2,()=>draw());sB=slider('B','乙線位置',-1,17,.05,2,'cm',2,()=>draw());
+const V=y=>(GY-y)/U;drag($('cA'),(x,y)=>{sA.set(V(y));draw()},()=>[0,Y(sA.value)]);drag($('cB'),(x,y)=>{sB.set(V(y));draw()},()=>[0,Y(sB.value)]);L.draw();draw();
+}
+</script>
+</body></html>

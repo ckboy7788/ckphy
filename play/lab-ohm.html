@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>歐姆定律｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="0 0 790 590" role="img" aria-label="電源、安培計、伏特計與待測電線的電路圖"><g id="scene"></g></svg><p id="say" role="status"></p></div>
+<main id="side"><h1>歐姆定律</h1><p class="mut">選一條電線，改變電壓，量電流。同一條線用兩種接法各量一次，比較哪一種準。</p>
+<h2 style="margin-top:8px">待測電線</h2><div id="wr"></div><p class="mut" id="wt"></p><h2>接法</h2><div id="mt"></div><p class="mut" id="mw"></p>
+<div id="V"></div><button id="rec" class="go" style="width:100%">記錄這一筆</button>
+<h2>紀錄</h2><div id="out"></div><svg class="plot" id="pl" role="img" aria-label="電壓對電流的圖"></svg><div id="res"></div><h2>各電線的結果</h2><div id="all"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>歐姆定律：<span class="v">V</span> = <span class="v">IR</span>。電阻 <span class="v">R</span> = <span class="v">ρL</span>/<span class="v">A</span>，和長度成正比，和截面積成反比。</p>
+<p>低電阻接法：伏特計只跨在電線兩端，安培計多量到流過伏特計的電流，量到的是 <span class="v">R</span> 和 <span class="v">R</span><sub>V</sub> 並聯，會偏小。高電阻接法：伏特計跨在電線和安培計兩端，量到 <span class="v">R</span> + <span class="v">R</span><sub>A</sub>，會偏大。</p>
+<p>設定：安培計內電阻 3 Ω，伏特計內電阻 15 kΩ，銅的電阻率 1.7 × 10⁻⁸ Ω·m，鎳鉻 1.5 × 10⁻⁶ Ω·m。電表讀數有約 0.5% 的隨機誤差。沒有計入電線發熱後電阻變大。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const W=[['a','銅',.28,10],['b','銅',.28,20],['c','銅',.14,10],['d','銅',.14,20],['e','鎳鉻',.14,10]],RA=3,RV=15e3;
+const R=k=>(W[k][1]==='銅'?1.7e-8:1.5e-6)*W[k][3]/(Math.PI*(W[k][2]/2e3)**2),rm=(k,h)=>h?R(k)+RA:R(k)*RV/(R(k)+RV);let sV,L,rd;const store={},key=()=>$('wr').v+'-'+$('mt').v;
+const sig=(v,n=3)=>v===0?'0':v>=1000?Math.round(v)+'':v.toPrecision(n),amp=i=>i<.02?[i*1e3,'mA']:[i,'A'];
+function read(){const k=$('wr').v,h=$('mt').v,E=sV.value,r=R(k),n=()=>1+(Math.random()-.5)*.01;
+  const p=r*RV/(r+RV),I=h?E/(r+RA):E/(p+RA),V=h?E:I*p;rd={V:+(V*n()).toFixed(2),I:+(I*n()).toPrecision(3),over:I>1}}
+function draw(){const k=$('wr').v,h=$('mt').v,w=W[k],[q,u]=amp(rd.I),wire=d=>`<path d="${d}" fill="none" stroke="#33475f" stroke-width="4"/>`,dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#33475f"/>`;
+  const meter=(x,y,l,v,c)=>`<circle cx="${x}" cy="${y}" r="58" fill="#fff" stroke="${c}" stroke-width="4"/><text x="${x}" y="${y-8}" text-anchor="middle" style="font-weight:700;font-size:22px;fill:${c}">${l}</text><text x="${x}" y="${y+20}" text-anchor="middle" style="font-weight:700">${v}</text>`;
+  const vx=h?[190,620]:[380,620],vm=(vx[0]+vx[1])/2;let co='';for(let i=0;i<13;i++)co+=`<ellipse cx="${418+i*13.5}" cy="300" rx="9" ry="27" fill="none" stroke="${w[1]==='銅'?'#c06a2b':'#7d8894'}" stroke-width="${w[2]>.2?5:2.8}"/>`;
+  $('scene').innerHTML=wire('M120 300V500H330M460 500H690V300H620M120 300H230M322 300H400M600 300H620')+wire(`M${vx[0]} 300V140H${vm-46}M${vm+46} 140H${vx[1]}V300`)+dot(vx[0],300)+dot(vx[1],300)
+   +`<rect x="396" y="266" width="208" height="68" rx="8" fill="#f3f6fa" stroke="#9fb0c4"/>${co}`+meter(276,300,'A',rd.over?'過載':(rd.I?sig(q):'0')+' '+u,'#c8102e')+meter(vm,140,'V',rd.V.toFixed(2)+' V','#0b3d91')
+   +`<rect x="330" y="456" width="130" height="88" rx="8" fill="#33475f"/><text x="395" y="484" text-anchor="middle" style="fill:#fff">電源</text><rect x="346" y="492" width="98" height="38" fill="#0c1118"/><text x="395" y="519" text-anchor="middle" style="fill:#ffb547;font-weight:700;font-size:22px">${sV.value.toFixed(1)} V</text>
+   <text x="500" y="360" text-anchor="middle" style="font-weight:700">電線 ${w[0]}</text><text x="500" y="393" text-anchor="middle">${w[1]}，直徑 ${w[2]} mm，長 ${w[3]} m</text>`;
+  $('wt').textContent=`${w[1]}線，直徑 ${w[2]} mm，長 ${w[3]} m。三用電表直接量：${sig(R(k))}\u00a0Ω`;$('mw').textContent=h?'伏特計跨在電線和安培計的兩端。':'伏特計只跨在電線的兩端。';
+  $('rec').disabled=rd.over||!sV.value;say(rd.over?'電流超過 1 A，安培計會燒壞，快把電壓調低':sV.value?'讀安培計和伏特計，按「記錄這一筆」':'把電壓調高，讓電流流過電線',!rd.over&&sV.value>0)}
+L=log('out',[],'',p=>{const q=p.map(r=>[r.I,r.V]),mx=Math.max(0,...q.map(r=>r[0])),ma=mx<.02,z=q.map(r=>[r[0]*(ma?1e3:1),r[1]]),f=new Set(q.map(r=>r[0])).size>1?fit(z):null,k=$('wr').v,h=$('mt').v;$('pl').style.display=p.length?'':'none';
+  if(p.length)plot($('pl'),z,`I (${ma?'mA':'A'})`,'V (V)',f,mx*(ma?1e3:1)*1.2,Math.max(...q.map(r=>r[1]))*1.25);
+  $('res').innerHTML=p.length?`<div class="res">V/I 平均 <b>${sig(mean(p.map(r=>r.V/r.I)))}</b> Ω${f?`，圖的斜率 <b>${sig(f.a*(ma?1e3:1))}</b> Ω`:''}<br>電線真正的電阻 ${sig(R(k))} Ω，這個接法會量到 ${sig(rm(k,h))}\u00a0Ω</div>`:'';
+  const t=W.map((w,i)=>[0,1].map(j=>store[i+'-'+j]).map(a=>a&&a.length?mean(a.map(r=>r.V/r.I)):null)),any=t.some(r=>r[0]||r[1]);
+  $('all').innerHTML=any?`<table><tr><th>電線</th><th>直接量 (Ω)</th><th>低電阻接法</th><th>高電阻接法</th></tr>${t.map((r,i)=>r[0]||r[1]?`<tr><td>${W[i][0]}</td><td>${sig(R(i))}</td>${r.map(v=>`<td>${v?`${sig(v)}<br><small>差 ${((v/R(i)-1)*100).toFixed(Math.abs(v/R(i)-1)<.1?1:0).replace('-','−')}%</small>`:'還沒量'}</td>`).join('')}</tr>`:'').join('')}</table>`:'<p class="mut">量過的電線會列在這裡，方便比較兩種接法。</p>'});
+const upd=()=>{read();draw()},sw=()=>{const k=key();store[k]??=[];L.use(store[k],[['V (V)',r=>r.V.toFixed(2)],['I',r=>{const[a,u]=amp(r.I);return sig(a)+' '+u}],['V/I (Ω)',r=>sig(r.V/r.I)]],'這條電線用這個接法還沒有紀錄。改變電壓多量幾次。');upd()};
+sV=slider('V','電源電壓',0,6,.1,1,'V',1,upd);pick('wr',W.map(w=>w[0]),sw);pick('mt',['低電阻接法','高電阻接法'],sw);
+$('rec').onclick=()=>{L.add({V:rd.V,I:rd.I});upd()};sw();
+}
+</script>
+</body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>認識電磁波｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="0 0 790 590" role="img" aria-label="微波發射器、接收器與待測物的俯視圖"><g id="scene"></g></svg><p id="say" role="status"></p></div>
+<main id="side"><h1>認識電磁波</h1><div id="mode"></div><p class="mut" id="how"></p><div id="X"></div><div id="Y"></div>
+<label class="c"><input type="checkbox" id="sw">顯示微波走的路線</label>
+<p id="read" class="res"></p><button id="rec" class="go" style="width:100%">記錄這一筆</button>
+<h2>紀錄</h2><div id="out"></div><svg class="plot" id="pl" role="img" aria-label="數據圖"></svg><div id="res"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>微波頻率 10.525 GHz，波長約 2.85 cm，用它可以看到電磁波也會反射、折射、干涉和偏振。</p>
+<p>折射：微波垂直進入聚苯乙烯稜鏡的第一面，從頂角 20.9° 的斜面折射出來。<span class="v">n</span> = sin(20.9° + <span class="v">δ</span>) / sin 20.9°，<span class="v">δ</span> 是偏向角。設定的折射率 1.42。</p>
+<p>駐波：金屬板反射的波和入射波疊加，相鄰兩個極小值相距半個波長，波速 <span class="v">c</span> = <span class="v">fλ</span>。</p>
+<p>偏振：發射的微波是偏振的。接收器和它前面的金屬柵一起轉 <span class="v">φ</span> 角，強度和 cos²<span class="v">φ</span> 成正比。</p>
+<p>接收強度以最大值為 1，加上約 0.02 的背景。接收器的角寬設為 8°。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const F=10.525e9,LA=2.998e10/F,AP=20.9,N=1.42,DV=Math.asin(N*Math.sin(AP*rad))/rad-AP;let m=0,sX,sY,L;const store=[[],[],[],[]];
+const I=()=>{const x=sX.value,y=sY?sY.value:0,g=(d,w)=>Math.exp(-((d/w)**2));return .02+.98*(m===0?g(y-x,8):m===1?.9*g(y-DV,8):m===2?Math.sin(2*Math.PI*(60-x)/LA)**2:Math.cos(x*rad)**2)};
+const horn=(x,y,a,c,t,k=1)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 -34L-46 -13H-104V13H-46L0 34z" fill="${c}" stroke="#15233b" stroke-width="2"/></g>`+(t?`<text x="${x-Math.cos(a*rad)*70+(t[1]||0)}" y="${y-Math.sin(a*rad)*70+(t[2]||0)}" text-anchor="middle" style="font-weight:700">${t[0]}</text>`:'');
+const ln=(a,b,c='#d9540b',w=4,d='')=>`<path d="M${a}L${b}" stroke="${c}" stroke-width="${w}" fill="none" ${d}/>`;
+function gauge(v){let h='<g transform="translate(600 500)"><path d="M-130 0A130 130 0 0 1 130 0L138 34H-138z" fill="#fff" stroke="#33475f" stroke-width="4"/>';for(let i=0;i<=10;i++){const a=(-150+i*12)*rad,r=i%5?104:96;h+=`<path d="M${r*Math.cos(a)} ${r*Math.sin(a)}L${116*Math.cos(a)} ${116*Math.sin(a)}" stroke="#15233b" stroke-width="${i%5?1.5:3}"/>`;if(i%5===0)h+=`<text x="${76*Math.cos(a)}" y="${76*Math.sin(a)+6}" text-anchor="middle" style="font-size:16px">${i/10}</text>`}
+  const a=(-150+v*120)*rad;return h+`<path d="M0 0L${108*Math.cos(a)} ${108*Math.sin(a)}" stroke="#c8102e" stroke-width="4" stroke-linecap="round"/><circle r="8" fill="#15233b"/><text y="28" text-anchor="middle" style="font-weight:700">接收強度 ${v.toFixed(2)}</text></g>`}
+function draw(){const v=I(),x=sX.value,y=sY.value,sw=$('sw').checked,c=[300,300],dash='stroke-dasharray="8 6"';let h='';
+  if(m===0){ // 發射器固定在左，板的法線和入射線夾 x 度；接收器在法線另一側 y 度
+    const na=180+x,ra=na+y,P=(a,r)=>[c[0]+r*Math.cos(a*rad),c[1]+r*Math.sin(a*rad)],q=P(ra,170),t=P(na+90,95),u=P(na-90,95);
+    h+=ln(c,P(na,190),'#566479',2,dash)+ln(t,u,'#33475f',12)+horn(c[0]-170,c[1],0,'#9db7d6',['發射器',0,54])+horn(q[0],q[1],ra+180,'#e8b04a',['接收器',78,14]);if(sw)h+=ln([c[0]-168,c[1]],c)+ln(c,P(na+x,168));h+=`<text x="${P(na,212)[0]}" y="${P(na,212)[1]+6}" text-anchor="middle">法線</text><text x="${P(na+90,120)[0]}" y="${P(na+90,120)[1]+6}" text-anchor="middle">金屬板</text>`}
+  if(m===1){const o=[300,240],w=Math.tan(AP*rad),pv=[o[0],o[1]],q=[o[0]+230*Math.cos(y*rad),o[1]+230*Math.sin(y*rad)],top=-95,bot=125,ex=yy=>o[0]+(yy)*-w; // 稜鏡底部薄、頂部厚
+    const T=[o[0]-60,o[1]+top],Bt=[o[0]-60,o[1]+bot];h+=`<path d="M${T}L${o[0]-top*w} ${o[1]+top}L${o[0]-bot*w} ${o[1]+bot}L${Bt}z" fill="#d6ecf7" stroke="#46708c" stroke-width="3"/><text x="${o[0]-20}" y="${o[1]+top-14}" text-anchor="middle">聚苯乙烯稜鏡</text>`+ln([o[0]-120,o[1]],[760,o[1]],'#566479',2,dash)+horn(o[0]-120,o[1],0,'#9db7d6',['發射器',0,54])+horn(q[0],q[1],y+180,'#e8b04a',['接收器',30,y>8?66:-48]);
+    if(sw)h+=ln([o[0]-118,o[1]],o)+ln(o,[o[0]+228*Math.cos(DV*rad),o[1]+228*Math.sin(DV*rad)])}
+  if(m===2){const X=p=>125+p*9.6;h+=`<g transform="translate(0 -36)"><path d="M60 330H760" stroke="#8a97a6" stroke-width="8"/>`+horn(X(0),230,0,'#9db7d6',['發射器',0,54])+`<rect x="${X(60)}" y="150" width="12" height="176" fill="#33475f"/><text x="${X(60)}" y="138" text-anchor="middle">金屬板</text>`;
+    if(sw){let p='',q='';for(let i=0;i<=560;i++){const s=1+i*59/560,a=46*Math.sin(2*Math.PI*(60-s)/LA);p+=(i?'L':'M')+X(s).toFixed(1)+' '+(230-a).toFixed(1);q+=(i?'L':'M')+X(s).toFixed(1)+' '+(230+a).toFixed(1)}h+=`<path d="${p}${q}" fill="none" stroke="#d9540b" stroke-width="2"/>`}
+    h+=`<path d="M${X(x)} 230V326" stroke="#15233b" stroke-width="5"/><circle cx="${X(x)}" cy="230" r="10" fill="#e8b04a" stroke="#15233b" stroke-width="2"/><text x="${X(x)}" y="${sw?170:206}" text-anchor="middle" style="font-weight:700">探針</text><g transform="translate(0 334)"><rect x="${X(0)}" width="${X(60)-X(0)}" height="36" fill="#f1d98a" stroke="#8a6a38"/>`;for(let i=0;i<=60;i++)h+=`<path d="M${X(i)} 0v${i%10?i%5?6:10:14}" stroke="#15233b" stroke-width="${i%10?1:2}"/>`+(i%10?'':`<text x="${X(i)}" y="31" text-anchor="middle" style="font-size:15px">${i}</text>`);h+='</g></g>'}
+  if(m===3){const grid=(cx,a,t)=>{let g=`<g transform="translate(${cx} 176) rotate(${a})"><circle r="82" fill="#f7f9fc" stroke="#33475f" stroke-width="5"/>`;for(let i=-6;i<=6;i++){const z=Math.sqrt(80*80-(i*12)**2);g+=`<path d="M${-z} ${i*12}H${z}" stroke="#8a97a6" stroke-width="3"/>`}return g+`<path d="M0 -74V74M-9 -62L0 -76L9 -62M-9 62L0 76L9 62" fill="none" stroke="#c8102e" stroke-width="5"/></g><text x="${cx}" y="292" text-anchor="middle" style="font-weight:700">${t}</text>`};
+    h+=grid(200,0,'發射器')+grid(560,x,'接收器和金屬柵')+`<text x="380" y="56" text-anchor="middle">從發射器往前看</text><path d="M310 176H440M426 166l16 10l-16 10" fill="none" stroke="#566479" stroke-width="3"/><text x="200" y="326" text-anchor="middle">紅箭頭：電場方向</text><text x="560" y="326" text-anchor="middle">紅箭頭：能通過的方向</text>`}
+  $('scene').innerHTML=h+gauge(v);
+  $('read').innerHTML=`接收強度 <b>${v.toFixed(2)}</b>`+(m===0?`<br>入射角 ${x}°，接收器和法線夾 <b>${y.toFixed(1)}</b>°`:m===1?`<br>偏向角 δ <b>${y.toFixed(1)}</b>°`:m===2?`<br>探針位置 <b>${x.toFixed(2)}</b> cm`:`<br>夾角 φ <b>${x}</b>°，cos²φ = ${(Math.cos(x*rad)**2).toFixed(3)}`);
+  const ok=m===0?Math.abs(y-x)<=1:m===1?Math.abs(y-DV)<=.8:m===2?v<.05:true;$('rec').disabled=m===2?!ok:v<.2&&m<2;
+  say(m===3?'每轉 10° 或 15° 記錄一次強度':m===2?ok?'這裡是極小值，可以記錄':'慢慢移動探針，找強度最小的位置':ok?'強度最大，可以記錄':'轉動接收器，找強度最大的方向',m===3||ok)}
+L=log('out',[],'',p=>{let pt=null,r='';if(p.length){
+  if(m===0)r=`入射角和反射角平均相差 <b>${mean(p.map(q=>Math.abs(q.x-q.y))).toFixed(1)}</b>°`;
+  if(m===1)r=`折射率平均 <b>${mean(p.map(q=>q.n)).toFixed(2)}</b>，設定值 1.42`;
+  if(m===2){const s=[...new Set(p.map(q=>q.x))].sort((a,b)=>a-b),k=s.map(q=>Math.round((q-s[0])/(LA/2)));if(new Set(k).size>1){const pp=k.map((a,i)=>[a,s[i]-s[0]]),f=fit(pp);pt=[pp,'第幾個極小值（從 0 算起）','距離 (cm)',f,Math.max(...k)+1,Math.max(...pp.map(q=>q[1]))*1.25];r=`斜率是半波長 <b>${f.a.toFixed(3)}</b> cm，波長 λ = <b>${(2*f.a).toFixed(2)}</b> cm<br>波速 fλ = <b>${(2*f.a*F/1e10).toFixed(2)}</b> × 10⁸ m/s`}else r='再找另一個極小值。'}
+  if(m===3){const pp=p.map(q=>[Math.cos(q.x*rad)**2,q.v]),f=new Set(pp.map(q=>q[0])).size>1?fit(pp):null;pt=[pp,'cos²φ','強度',f,1.1,1.1];r=f?`強度和 cos²φ 成直線，截距 ${f.b.toFixed(2)} 是背景`:'再換一個角度。'}}
+  $('pl').style.display=pt?'':'none';if(pt)plot($('pl'),...pt);$('res').innerHTML=r?`<div class="res">${r}</div>`:''});
+$('rec').onclick=()=>L.add(m===1?{y:sY.value,n:Math.sin((AP+sY.value)*rad)/Math.sin(AP*rad)}:{x:sX.value,y:sY.value,v:+I().toFixed(2)});
+function setMode(i){m=i;$('how').textContent=['改變金屬板的方向，轉動接收器，找反射最強的角度。','微波穿過稜鏡會偏折。轉動接收器找最強的方向，量出偏向角。','微波碰到金屬板反射，形成駐波。沿著尺移動探針，連續找幾個極小值。','轉動接收器，看強度怎麼隨夾角改變。'][i];
+  $('X').hidden=i===1;$('Y').hidden=i>1;$('sw').closest('label').hidden=i===3;
+  sX=i===2?slider('X','探針位置',25,55,.05,40,'cm',2,draw):i===3?slider('X','夾角 φ',0,90,5,0,'°',0,draw):slider('X','入射角',20,60,5,30,'°',0,draw);sY=i===0?slider('Y','接收器和法線的夾角',10,75,.5,55,'°',1,draw):slider('Y','接收器偏轉的角度 δ',-10,30,.5,0,'°',1,draw);
+  L.use(store[m],[[['入射角',r=>r.x+'°'],['反射角',r=>r.y.toFixed(1)+'°'],['強度',r=>r.v.toFixed(2)]],[['δ',r=>r.y.toFixed(1)+'°'],['n',r=>r.n.toFixed(2)]],[['極小值位置 (cm)',r=>r.x.toFixed(2)],['強度',r=>r.v.toFixed(2)]],[['φ',r=>r.x+'°'],['cos²φ',r=>(Math.cos(r.x*rad)**2).toFixed(3)],['強度',r=>r.v.toFixed(2)]]][m],'還沒有紀錄。');draw()}
+$('sw').onchange=draw;pick('mode',['反射','折射','駐波','偏振'],setMode);setMode(0);
+}
+</script>
+</body></html>
