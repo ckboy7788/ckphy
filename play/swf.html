@@ -8,7 +8,7 @@ window.RufflePlayer={config:{publicPath:'../ruffle/',autoplay:'on',unmuteOverlay
 {
 const w=document.getElementById('w'),[f,W,H]=location.hash.slice(1).split(/[,x]/);
 const fail=()=>{w.hidden=false;w.textContent='這台電腦的瀏覽器無法播放這個動畫，請換用新版的 Chrome 或 Edge。'};
-if(!/^[\w-]+\.swf$/.test(f))fail();else try{const p=RufflePlayer.newest().createPlayer();document.body.append(p);p.shadowRoot?.getElementById('hardware-acceleration-modal')?.remove();if(H){/* 這類動畫的面板位置寫死在原始尺寸，用原尺寸播放再整個放大 */const s=()=>{const k=Math.min(innerWidth/W,innerHeight/H);p.style.cssText=`width:${W}px;height:${H}px;position:absolute;left:${(innerWidth-W*k)/2}px;top:${(innerHeight-H*k)/2}px;transform-origin:0 0;transform:scale(${k})`};s();addEventListener('resize',s)}p.addEventListener('loadedmetadata',()=>{w.remove();p.tabIndex=0;p.focus()});
+if(!/^[\w-]+\.swf$/.test(f))fail();else try{const p=RufflePlayer.newest().createPlayer();document.body.append(p);p.shadowRoot?.getElementById('hardware-acceleration-modal')?.remove();if(H){/* 這類動畫的面板位置寫死在原始尺寸，用原尺寸播放再整個放大 */const s=()=>{const k=Math.min(innerWidth/W,innerHeight/H);p.style.cssText=`width:${W}px;height:${H}px;position:absolute;left:${(innerWidth-W*k)/2}px;top:${(innerHeight-H*k)/2}px;transform-origin:0 0;transform:scale(${k})`};s();addEventListener('resize',s)}p.addEventListener('loadedmetadata',()=>{w.remove();p.tabIndex=0;p.focus({preventScroll:true})});
 fetch('swf/'+f.replace('.swf','.json')).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>p.load({data:Uint8Array.from(atob(j.swf),c=>c.charCodeAt(0)),swfFileName:f})).catch(fail)}catch{fail()}
 }
 </script></body></html>
