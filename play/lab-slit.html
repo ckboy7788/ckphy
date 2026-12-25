@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>干涉與繞射｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="0 0 790 590" role="img" aria-label="雷射、狹縫與屏幕，下方是屏幕上的條紋放大圖">
+<rect x="-900" y="-900" width="2600" height="2600" fill="#1a222d"/><g id="scene"></g><image id="fr" x="25" y="270" width="740" height="150" preserveAspectRatio="none"/><path id="cur" fill="none" stroke="#fff" stroke-width="2"/><g id="rul"></g><g id="cA"></g><g id="cB"></g><g id="rd"></g></svg><p id="say" role="status"></p></div>
+<main id="side"><h1>干涉與繞射</h1><div id="mode"></div><p class="mut" id="how"></p>
+<div id="las"></div><div id="sl"></div><div id="L"></div><div id="A"></div><div id="B"></div><div id="N"></div>
+<label class="c"><input type="checkbox" id="sw">顯示光強度曲線</label>
+<p id="read" class="res"></p><button id="rec" class="go" style="width:100%">記錄這一筆</button>
+<h2>紀錄</h2><div id="out"></div><svg class="plot" id="pl" role="img" aria-label="數據圖"></svg><div id="res"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>雙狹縫：相鄰暗紋（或亮紋）的距離 Δ<span class="v">y</span> = <span class="v">λL</span>/<span class="v">d</span>，<span class="v">d</span> 是兩狹縫的距離。</p><p>單狹縫：第 <span class="v">m</span> 條暗紋在 <span class="v">y</span> = <span class="v">mλL</span>/<span class="v">a</span>，<span class="v">a</span> 是縫寬，<span class="v">m</span> 不含 0，所以中央亮帶是其他亮帶的 2 倍寬。跨過中央亮帶時，要當成 2 個間隔。</p>
+<p>雙狹縫的每一條縫也有寬度（設 0.06 mm），所以越往外的亮紋越暗，和真的雷射實驗一樣。條紋的亮度有調整過，讓暗的部分也看得到。真的做實驗時不要直視雷射。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const LS=[['紅 632.8 nm',632.8,[255,45,30]],['綠 532 nm',532,[60,255,70]],['藍 450 nm',450,[60,110,255]]],SL=[[['d = 0.50 mm',.5],['d = 0.25 mm',.25]],[['a = 0.10 mm',.1],['a = 0.05 mm',.05],['未知縫寬',0]]];
+let m=0,secret=.08,sL,sA,sB,sN,Lg;const store=[[],[]],cv=document.createElement('canvas');cv.width=1480;cv.height=40;const cx=cv.getContext('2d');
+const lam=()=>LS[$('las').v][1]*1e-7,w=()=>SL[m][$('sl').v][1]||secret,half=()=>m?5.5:1.3;                         // λ 用 cm，w 用 mm
+const sp=()=>lam()*sL.value*100/(w()/10);                                                                              // 條紋間距 cm
+const I=y=>{const s=y/(sL.value*100),sc=a=>{const b=Math.PI*a/10*s/lam();return Math.abs(b)<1e-6?1:(Math.sin(b)/b)**2};return m?sc(w()):sc(.06)*Math.cos(Math.PI*w()/10*s/lam())**2};
+const X=y=>395+y/half()*370;
+function draw(){const c=LS[$('las').v][2],id=cx.createImageData(1480,40),p=id.data,g=m?.36:.55;
+  for(let i=0;i<1480;i++){const v=Math.pow(I((i/739.5-1)*half()),g);for(let j=0;j<40;j++){const f=v*Math.exp(-(((j-19.5)/11)**2)),k=(j*1480+i)*4,wh=Math.max(0,f-.8)*3;for(let q=0;q<3;q++)p[k+q]=Math.min(255,(16+f*c[q])+wh*140);p[k+3]=255}}
+  cx.putImageData(id,0,0);$('fr').setAttribute('href',cv.toDataURL());
+  if($('sw').checked){let d='';for(let i=0;i<=1480;i++)d+=(i?'L':'M')+(25+i/2)+' '+(262-I((i/740-1)*half())*52).toFixed(1);$('cur').setAttribute('d',d)}else $('cur').setAttribute('d','');
+  const col=`rgb(${c})`,xs=240,xe=xs+sL.value*235;
+  $('scene').innerHTML=`<path d="M20 196H770" stroke="#8a97a6" stroke-width="7"/><rect x="34" y="104" width="118" height="46" rx="6" fill="#4d5d70" stroke="#93a3b5"/><text x="93" y="134" text-anchor="middle" style="fill:#fff">雷射</text><rect x="86" y="150" width="12" height="46" fill="#8a97a6"/><path d="M152 127H${xs}" stroke="${col}" stroke-width="4"/><path d="M${xs} 125L${xe} ${m?84:112}V${m?170:142}L${xs} 129z" fill="${col}" opacity=".35"/><rect x="${xs-4}" y="84" width="8" height="112" fill="#dfe7ef"/>${m?`<rect x="${xs-4}" y="124" width="8" height="6" fill="#1a222d"/>`:`<path d="M${xs-4} 121h8M${xs-4} 133h8" stroke="#1a222d" stroke-width="4"/>`}<rect x="${xe-3}" y="66" width="7" height="130" fill="#fff"/><text x="${xs}" y="62" text-anchor="middle" style="fill:#fff">${m?'單狹縫':'雙狹縫'}</text><text x="${xe}" y="56" text-anchor="middle" style="fill:#fff">屏幕</text><path d="M${xs} 76v14M${xe} 76v14M${xs} 83H${xe}" stroke="#ffd166" stroke-width="2"/><text x="${(xs+xe)/2}" y="74" text-anchor="middle" style="fill:#ffd166;font-weight:700">L = ${sL.value.toFixed(3)} m</text>`;
+  let h=`<rect x="25" y="420" width="740" height="44" fill="#f1d98a"/>`;const H=half();for(let k=Math.ceil(-H*10);k<=H*10;k++){const x=X(k/10);h+=`<path d="M${x} 420v${k%10?k%5?9:14:20}" stroke="#15233b" stroke-width="${k%10?1:2}"/>`;if(k%(m?10:5)===0)h+=`<text x="${x}" y="458" text-anchor="middle" style="font-size:16px">${(k/10+'').replace('-','−')}</text>`}
+  $('rul').innerHTML=h+'<text x="765" y="484" text-anchor="end" style="fill:#fff">cm</text><text x="25" y="484" style="fill:#fff">屏幕上的條紋（放大）</text>';
+  for(const[e,s,n]of[['cA',sA,'甲'],['cB',sB,'乙']]){const x=X(s.value);$(e).innerHTML=`<rect x="${x-20}" y="262" width="40" height="280" fill="transparent"/><path d="M${x} 262V506" stroke="#fff" stroke-width="2.5"/><circle cx="${x}" cy="520" r="17" fill="#d9540b" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="526" text-anchor="middle" style="fill:#fff;font-weight:700">${n}</text>`}
+  const a=X(sA.value),b=X(sB.value),D=Math.abs(sA.value-sB.value);$('rd').innerHTML=`<path d="M${a} 558H${b}" stroke="#ffd166" stroke-width="3"/><text x="${Math.max(70,Math.min(720,(a+b)/2))}" y="582" text-anchor="middle" style="fill:#ffd166;font-weight:700">${D.toFixed(2)} cm</text>`;
+  $('read').innerHTML=`兩線距離 <b>${D.toFixed(2)}</b> cm ÷ ${sN.value} = Δy <b>${(D/sN.value).toFixed(3)}</b> cm`;$('rec').disabled=D<.02;
+  const q=y=>{const r=y/sp();return m?Math.abs(Math.round(r))>0&&Math.abs(r-Math.round(r))<.06:Math.abs(r-.5-Math.round(r-.5))<.09},ka=q(sA.value),kb=q(sB.value);say(ka&&kb&&D>.02?'兩條線都在暗紋上，數一數中間有幾個間隔':ka||kb?'一條對準了，再調另一條':'把甲、乙兩線拖到暗紋的中央',ka&&kb&&D>.02)}
+const cur=r=>r.s===$('sl').v&&r.c===$('las').v;
+Lg=log('out',[],'',all=>{const rows=all.filter(cur),hid=!SL[m][$('sl').v][1],p=rows.map(r=>[r.L,r.d]),f=new Set(p.map(q=>q[0])).size>1?fit(p):null;$('pl').style.display=rows.length?'':'none';if(rows.length)plot($('pl'),p,'L (m)','Δy (cm)',f,2.1,Math.max(...p.map(q=>q[1]))*1.4);
+  $('res').innerHTML=rows.length?`<div class="res">${SL[m][$('sl').v][0]}、${LS[$('las').v][0].slice(0,1)}光的平均：${m?`縫寬 <b>${mean(rows.map(r=>r.v)).toFixed(3)}</b> mm`:`波長 <b>${mean(rows.map(r=>r.v)).toFixed(0)}</b> nm，標示值 ${LS[$('las').v][1]} nm`}</div>${hid?'<button id="show">公布答案</button>':''}`:'';if($('show'))$('show').onclick=()=>$('res').innerHTML+=`<div class="res">答案：<b>${secret.toFixed(3)}</b> mm</div>`});
+$('rec').onclick=()=>{const d=Math.abs(sA.value-sB.value)/sN.value;Lg.add({L:sL.value,d,s:$('sl').v,c:$('las').v,v:m?LS[$('las').v][1]*1e-6*sL.value*1e3/(d*10):w()*d/sL.value*1e4})};
+function setMode(i){m=i;$('how').textContent=m?'用已知波長的雷射照單狹縫，量暗紋的間隔，算出縫寬 a。':'量屏幕上暗紋的間隔，算出雷射的波長。一次跨過多個間隔再平均，會比較準。';const h=half();
+  pick('sl',SL[m].map(x=>x[0]),()=>{draw();Lg.draw()});sL=slider('L','狹縫到屏幕的距離 L',.8,2,.001,1.414,'m',3,draw);
+  sA=slider('A','甲線位置',-h,h,.005,m?-2:-.6,'cm',3,draw);sB=slider('B','乙線位置',-h,h,.005,m?2:.6,'cm',3,draw);sN=slider('N','甲、乙之間有幾個間隔',1,12,1,1,'個',0,draw);
+  Lg.use(store[m],[['狹縫',r=>SL[m][r.s][0].replace(/.*= | mm|縫寬/g,'')],['L (m)',r=>r.L.toFixed(3)],['Δy (cm)',r=>r.d.toFixed(3)],[m?'a (mm)':'λ (nm)',r=>r.v.toFixed(m?3:0)]],'還沒有紀錄。改變 L 再量幾次。');draw()}
+pick('las',LS.map(x=>x[0].split(' ')[0]+'光'),()=>{draw();Lg.draw()});secret=.04+Math.round(Math.random()*70)/1000;$('sw').onchange=draw;
+const Y=x=>(x-395)/370*half();drag($('cA'),x=>{sA.set(Y(x));draw()},()=>[X(sA.value),0]);drag($('cB'),x=>{sB.set(Y(x));draw()},()=>[X(sB.value),0]);
+pick('mode',['一、雙狹縫干涉','二、單狹縫繞射'],setMode);setMode(0);
+}
+</script></body></html>

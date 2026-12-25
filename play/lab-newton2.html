@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>牛頓第二運動定律｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="0 0 790 590" role="img" aria-label="滑車、定滑輪與槽碼"><defs><linearGradient id="sv" x2="0" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset="1" stop-color="#8493a3"/></linearGradient></defs>
+<rect x="-900" y="574" width="2600" height="500" fill="#c9a77c"/><g id="scene"></g><g id="tp"></g></svg><p id="say" role="status"></p></div>
+<main id="side"><h1>牛頓第二運動定律</h1><div id="mode"></div><p class="mut" id="how"></p>
+<div id="TH"></div><button id="push" style="width:100%">拿掉掛鉤，輕推滑車看是不是等速</button>
+<div id="K"></div><p class="mut" id="ms"></p>
+<label class="c"><input type="checkbox" id="slow">慢動作（1/5 倍速）</label>
+<div class="row eq"><button id="go" class="go">放手</button><button id="rec">記錄這一筆</button></div><p id="one" class="mut"></p>
+<h2>紀錄</h2><div id="out"></div><svg class="plot" id="pl" role="img" aria-label="數據圖"></svg><div id="res"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>把滑車（<span class="v">m</span><sub>1</sub>）和掛鉤（<span class="v">m</span><sub>2</sub>）當成一個系統：作用力 <span class="v">F</span> = <span class="v">m</span><sub>2</sub><span class="v">g</span>，總質量 <span class="v">m</span> = <span class="v">m</span><sub>1</sub> + <span class="v">m</span><sub>2</sub>，加速度 <span class="v">a</span> = <span class="v">F</span>/<span class="v">m</span>。</p>
+<p>軌道有一點摩擦（摩擦係數設 0.02）。實驗前先把軌道墊高，讓下滑分力和摩擦力抵銷，輕推滑車會等速前進。沒有先調整，測到的加速度會偏小。</p>
+<p>滑車 0.500 kg，掛鉤 0.050 kg，槽碼每個 0.250 kg，<span class="v">g</span> = 9.80 m/s²。細繩和滑輪的質量不計。打點頻率 60 Hz，位置讀到 0.05 cm。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const DT=1/60,LEN=60,k=5.6,G=9.8;let m=0,d=[],t=0,run=null,last=0,s=0,res=null,L;const store=[[],[]];
+const sT=slider('TH','軌道墊高的角度',0,3,.05,0,'°',2,()=>reset());let sK;
+const hook=()=>.05+.25*(m?1:sK.value),cart=()=>.5+.25*(m?sK.value:4-sK.value);
+const tilt=()=>G*(Math.sin(sT.value*rad)-.02*Math.cos(sT.value*rad));                 // 滑車沿軌道方向的淨加速度（只有重力分力與摩擦）
+function slots(n,x,y,w){let h='';for(let i=0;i<n;i++)h+=`<rect x="${x-w/2}" y="${y-(i+1)*13}" width="${w}" height="11" rx="2" fill="#e0a526" stroke="#7a5510"/>`;return h}
+function scene(){const nh=m?1:sK.value,nc=m?sK.value:4-sK.value,push=run?run.push:res&&res.push,x=112+s*k,y=258+s*k*.78,a=sT.value;
+  let h=`<g transform="rotate(${a*1.5} 640 214)"><rect x="24" y="214" width="596" height="13" rx="3" fill="url(#sv)" stroke="#5d6b7a"/><path d="M24 194H${x}" stroke="#9a8f6d" stroke-width="9"/><path d="M24 194H${x}" stroke="#fffdf4" stroke-width="7"/><rect x="40" y="168" width="54" height="46" rx="5" fill="#33475f"/><g transform="translate(${x} 0)"><rect y="180" width="96" height="24" rx="4" fill="#c8102e"/><circle cx="20" cy="207" r="7" fill="#15233b"/><circle cx="76" cy="207" r="7" fill="#15233b"/>${slots(nc,48,180,56)}</g>${push?'':`<path d="M${x+96} 192H640" stroke="#15233b" stroke-width="2"/>`}</g>`;
+  h+=`<rect x="60" y="${227-21*a*.7}" width="22" height="${347+21*a*.7}" fill="#8493a3"/><rect x="590" y="226" width="22" height="348" fill="#8493a3"/><path d="M612 226L640 210" stroke="#5d6b7a" stroke-width="7"/><circle cx="640" cy="210" r="19" fill="#eef2f6" stroke="#46525f" stroke-width="4"/><circle cx="640" cy="210" r="4" fill="#46525f"/>`;
+  if(!push)h+=`<path d="M659 210V${y}" stroke="#15233b" stroke-width="2"/><path d="M659 ${y}v${66}m-24 0h48" stroke="#46525f" stroke-width="5"/>${slots(nh,659,y+64,48)}<text x="694" y="${Math.min(y+40,532)}">m₂g</text><text x="694" y="${Math.min(y+62,554)}">${(hook()*G).toFixed(2)} N</text>`;
+  h+=`<text x="112" y="${150-nc*2}" style="font-weight:700">m₁ = ${cart().toFixed(3)} kg</text><text x="560" y="150" style="font-weight:700">m₂ = ${push?'0':hook().toFixed(3)} kg</text>`;
+  $('scene').innerHTML=h;const n=res&&res.n||0;$('tp').innerHTML=tape(d,run?0:n,110,360,7.6,60,run?t:1e9)}
+const reset=()=>{run=null;res=null;d=[];s=0;t=0;$('rec').disabled=true;$('one').textContent='';$('ms').textContent=`滑車 m₁ = ${cart().toFixed(3)} kg，掛鉤 m₂ = ${hook().toFixed(3)} kg，總質量 ${(cart()+hook()).toFixed(3)} kg`;scene();say('先調軌道角度，輕推滑車檢查是不是等速')};
+function start(push){const a=(push?tilt():(hook()*G+cart()*tilt())/(cart()+hook()))*100,v=push?32:0;res=null;if(a<=0&&!push){say('拉不動');return}d=ticks(a,v,LEN,DT);run={push,a,v};t=s=last=0;$('rec').disabled=true;say(push?'滑車等速嗎？看點痕的間隔':'打點中…')}
+$('push').onclick=()=>start(true);$('go').onclick=()=>start(false);
+function done(){const p=run.push,n=Math.max(2,Math.round((d.length-1)/8)),c=cut(d,n,DT);run=null;const f=fit(c.map(q=>[q.t,q.v]));res={push:p,n,a:f?f.a/100:0};
+  if(p){const v=c.map(q=>q.v),r=(v.at(-1)-v[0])/v[0];say(Math.abs(r)<.045?'間隔相同，等速了，摩擦已經抵銷':r<0?'間隔越來越小，滑車變慢，角度要加大':'間隔越來越大，滑車變快，角度要減小',Math.abs(r)<.045);$('one').textContent=`每 ${n} 點的位移：${c.map(q=>q.dx.toFixed(2)).join('、')} cm`}
+  else{say(`量到加速度 ${res.a.toFixed(2)} m/s²`,1);$('one').textContent=`每 ${n} 點量一次，v–t 圖斜率得 a = ${(res.a*100).toFixed(0)} cm/s²`;$('rec').disabled=false}}
+$('rec').onclick=()=>{L.add({F:hook()*G,M:cart()+hook(),a:res.a,T:sT.value});$('rec').disabled=true};
+L=log('out',[],'',rows=>{const p=rows.map(r=>[m?1/r.M:r.F,r.a]),f=new Set(p.map(q=>q[0])).size>1?fit(p):null;$('pl').style.display=rows.length?'':'none';if(rows.length)plot($('pl'),p,m?'1/m (1/kg)':'F (N)','a (m/s²)',f,m?1.4:11,m?4.2:7.5);
+  $('res').innerHTML=f?`<div class="res">趨勢線斜率 <b>${f.a.toFixed(m?2:3)}</b> ${m?'N':'1/kg'}，截距 ${f.b.toFixed(2).replace('-','−')} m/s²<br>${m?`理論斜率 F = ${rows[0].F.toFixed(2)} N`:`理論斜率 1/m = ${(1/rows[0].M).toFixed(3)} 1/kg`}</div>${f.b<-.08?'<p class="warn">截距是負的，摩擦還沒完全抵銷。</p>':''}`:''});
+function setMode(i){m=i;$('how').textContent=m?'掛鉤固定掛一個槽碼（F 不變），逐次在滑車上加槽碼，改變總質量。':'四個槽碼先放在滑車上，逐次移到掛鉤（總質量不變），改變作用力。';
+  sK=slider('K',m?'滑車上的槽碼':'移到掛鉤的槽碼',0,m?3:4,1,0,'個',0,()=>reset());
+  L.use(store[m],m?[['m (kg)',r=>r.M.toFixed(3)],['1/m (1/kg)',r=>(1/r.M).toFixed(3)],['a (m/s²)',r=>r.a.toFixed(2)]]:[['m₂ (kg)',r=>(r.F/G).toFixed(3)],['F (N)',r=>r.F.toFixed(2)],['a (m/s²)',r=>r.a.toFixed(2)]],'還沒有紀錄。每改一次槽碼，放手，再記錄。');reset()}
+pick('mode',['一、a 與 F','二、a 與 m'],setMode);setMode(0);
+(function loop(n){if(run){const dt=last?Math.min(.05,(n-last)/1000):0;last=n;t+=dt/($('slow').checked?5:1);let q=t;if(run.a<0)q=Math.min(t,-run.v/run.a);s=Math.min(LEN,run.v*q+run.a*q*q/2);const end=s>=LEN||q<t;scene();if(end){done();scene()}}requestAnimationFrame(loop)})(0);
+}
+</script></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水波槽｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<style>#stage canvas,#stage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#stage{background:#0d2c44}#stage text{paint-order:stroke;stroke:#fff;stroke-width:5px;font-weight:700}</style>
+<div id="stage"><canvas id="cv" width="300" height="225"></canvas><svg viewBox="0 0 800 600" role="img" aria-label="從上方看水波槽，亮紋是波峰"><g id="ov"></g><path id="rl" stroke="#d9540b" stroke-width="5" stroke-linecap="round"/><g id="hA"><circle r="30" fill="transparent"/><circle r="11" fill="#d9540b" stroke="#fff" stroke-width="3"/></g><g id="hB"><circle r="30" fill="transparent"/><circle r="11" fill="#d9540b" stroke="#fff" stroke-width="3"/></g><g id="rt"></g></svg><p id="say" role="status"></p></div>
+<main id="side"><h1>水波槽</h1><div id="mode"></div><p class="mut" id="how"></p>
+<div id="F"></div><div id="X"></div><div id="Y"></div><div id="ob"></div>
+<label class="c"><input type="checkbox" id="st">閃頻儀（讓波紋看起來靜止）</label><label class="c"><input type="checkbox" id="sw"><span id="swt"></span></label>
+<div id="meas"><div id="N"></div><p id="read" class="res"></p><div class="row" id="btn"></div><p id="pend" class="mut"></p><h2>紀錄</h2><div id="out"></div></div><div id="res"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>畫面是從上方看，亮紋是波峰，暗紋是波谷。畫面直接算出水面每一點的波動，反射、折射、繞射和干涉都是算出來的，不是預先畫好的。</p>
+<p>波前和界面的夾角，等於波線和法線的夾角，所以量尺沿著波前放，就能讀到入射角、反射角或折射角。</p>
+<p>水槽 40 cm × 30 cm，深水區波速 25 cm/s，淺水區波速可以調整。四周有海綿，減少反射。畫面上的長度就是水面上的長度；真的實驗要考慮光源投影的放大。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const W=300,H=225,CM=.4/3,V=25,DT=.5*CM/V,PX=20,C=[[160,85],[125,112]];let m=0,step=0,ampl=0,prev=0;
+const u=new Float32Array(W*H),w=new Float32Array(W*H),fx=new Float32Array(W*H),fy=new Float32Array(W*H),dm=new Float32Array(W*H),wall=new Uint8Array(W*H);let src=[];
+const cx=$('cv').getContext('2d'),im=cx.createImageData(W,H);let sF,sX,sY,sN,L,obs=0;const store=[[],[],[],[]];
+let A={x:0,y:0},B={x:0,y:0},pend={};
+const lam=()=>V/sF.value;
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const e=Math.min(i,j,W-1-i,H-1-j);dm[j*W+i]=e<24?1-.12*((24-e)/24)**2:1}
+function build(){u.fill(0);w.fill(0);step=0;src=[];wall.fill(0);const c2=new Float32Array(W*H).fill(.25),a=m<2?sX.value*rad:0,n=[-Math.cos(a),Math.sin(a)];
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=j*W+i;
+    if(m===0){const x=i-C[0][0],y=j-C[0][1],p=x*n[0]+y*n[1],s=x*n[1]-y*n[0];if(p<0&&p>-9&&Math.abs(s)<74)wall[q]=1}
+    if(m===1&&(i-C[1][0])*n[0]+(j-C[1][1])*n[1]<0)c2[q]=.25*sY.value**2;
+    if(m===2&&i>=105&&i<112){const o=Math.abs(j-112)<sX.value/CM/2;if(obs?o:!o)wall[q]=1}}
+  for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const q=j*W+i;fx[q]=wall[q]||wall[q+1]?0:(c2[q]+c2[q+1])/2;fy[q]=wall[q]||wall[q+W]?0:(c2[q]+c2[q+W])/2}
+  if(m===3){const d=sX.value/CM/2;for(const y of[112-d,112+d])for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)src.push([Math.round(y+b)*W+75+a,2.2*Math.exp(-(a*a+b*b)/2)])}
+  else{const[y0,y1]=m===0?[45,125]:[6,219];for(let j=y0;j<=y1;j++){const e=Math.min(j-y0,y1-j);src.push([j*W+30,m===0?Math.min(1,(e+1)/12):1])}}
+  overlay()}
+function sim(){const n=W*H;for(let j=1;j<H-1;j++)for(let q=j*W+1,e=j*W+W-1;q<e;q++){const c=u[q];w[q]=(w[q]+fx[q]*(u[q+1]-c)+fx[q-1]*(u[q-1]-c)+fy[q]*(u[q+W]-c)+fy[q-W]*(u[q-W]-c))*dm[q]}
+  const om=2*Math.PI*sF.value*DT,s=Math.min(1,step/80)*Math.sin(om*step)*om*.5;for(const[q,a]of src)w[q]+=s*a;for(let q=0;q<n;q++)u[q]+=w[q];step++}
+function paint(){const p=im.data,g=m===3?1.6:m===0?1.15:1.25;for(let q=0;q<W*H;q++){let v=Math.max(-1,Math.min(1,u[q]*g*GAIN));const k=q*4;if(wall[q]){p[k]=70;p[k+1]=82;p[k+2]=95}else{const t=(v+1)/2;p[k]=14+225*t*t;p[k+1]=84+168*t;p[k+2]=140+115*t}p[k+3]=255}cx.putImageData(im,0,0)}
+let GAIN=1;
+const line=(a,b,c,w=3,d='')=>`<path d="M${a}L${b}" stroke="${c}" stroke-width="${w}" fill="none" ${d}/>`,tx=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle">${s}</text>`,S=8/3;
+function overlay(){let h='';const a=m<2?sX.value*rad:0,sw=$('sw').checked,dash='stroke-dasharray="10 8"',arrow=(x,y,t,l,c)=>{const X=x+l*Math.cos(t),Y=y+l*Math.sin(t);return line([x,y],[X,Y],c,5)+`<path d="M${X} ${Y}L${X-16*Math.cos(t-.45)} ${Y-16*Math.sin(t-.45)}M${X} ${Y}L${X-16*Math.cos(t+.45)} ${Y-16*Math.sin(t+.45)}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`};
+  if(m===0){const c=C[0].map(v=>v*S);h+=tx(80,96,'起波器');if(sw){const n=[-Math.cos(a),Math.sin(a)];h+=line(c,[c[0]+n[0]*190,c[1]+n[1]*190],'#15233b',2.5,dash)+arrow(c[0]-170,c[1],0,164,'#c8102e')+arrow(c[0],c[1],Math.PI-2*a,190,'#0f7a3f')+tx(c[0]+n[0]*190-6,c[1]+n[1]*190+24,'法線')}}
+  if(m===1){const c=C[1].map(v=>v*S),t=[Math.sin(a),Math.cos(a)],r=Math.asin(Math.sin(a)*sY.value),e=360;h+=line([c[0]-t[0]*e,c[1]-t[1]*e],[c[0]+t[0]*e,c[1]+t[1]*e],'#15233b',4)+tx(150,40,'深水區')+tx(650,40,'淺水區');if(sw)h+=line([c[0]-Math.cos(a)*180,c[1]+Math.sin(a)*180],[c[0]+Math.cos(a)*180,c[1]-Math.sin(a)*180],'#15233b',2.5,dash)+arrow(c[0]-190,c[1],0,184,'#c8102e')+arrow(c[0],c[1],-(a-r),220,'#0f7a3f')}
+  if(m===2&&sw){const l=[298,300-0],s=lam()/sX.value;if(!obs)h+=s<1?[-1,1].map(k=>line([298,300+k*sX.value*PX/2],[298+480*Math.cos(Math.asin(s)),300+k*sX.value*PX/2+k*480*s],'#c8102e',3,dash)).join('')+tx(640,40,'虛線之間：中央繞射區'):tx(600,40,'整個後方都有波');else h+=[-1,1].map(k=>line([298,300+k*sX.value*PX/2],[800,300+k*sX.value*PX/2],'#c8102e',3,dash)).join('')+tx(640,40,'虛線之間：幾何陰影區')}
+  if(m===3){const d=sX.value*PX,x0=200,l=lam()*PX;h+=[-1,1].map((k,i)=>`<circle cx="${x0}" cy="${300+k*d/2}" r="8" fill="#c8102e" stroke="#fff" stroke-width="2"/>`+tx(x0-28,306+k*d/2,'S'+'₁₂'[i])).join('');
+    if(sw)for(let k=.5;k*l<d;k++)for(const s of[-1,1])for(const z of[-1,1]){const A=k*l/2,Bq=Math.sqrt(d*d/4-A*A);let p='';for(let i=0;i<=30;i++){const x=i*22*z;const y=300+s*A*Math.sqrt(1+x*x/Bq/Bq);if(y<0||y>600||x0+x<0||x0+x>800)break;p+=(i?'L':'M')+(x0+x)+' '+y.toFixed(1)}h+=`<path d="${p}" fill="none" stroke="#c8102e" stroke-width="3" ${dash}/>`}}
+  $('ov').innerHTML=h;ruler()}
+const near=()=>{const q=[A.x/PX,A.y/PX],d=sX.value/2,r=[Math.hypot(q[0]-10,q[1]-15+d),Math.hypot(q[0]-10,q[1]-15-d)];return[...r,Math.abs(r[0]-r[1])]};
+function ruler(){const P=(e,p)=>$(e).setAttribute('transform',`translate(${p.x} ${p.y})`);P('hA',A);P('hB',B);const two=m<2;if(m===2)$('rt').innerHTML='';$('hB').style.display=two?'':'none';$('hA').style.display=$('rl').style.display=m===2?'none':'';
+  if(two){const len=Math.hypot(A.x-B.x,A.y-B.y)/PX,n=sN.value;let g=Math.atan2(Math.abs((B.x-A.x)*Math.cos(sX.value*rad)-(B.y-A.y)*Math.sin(sX.value*rad)),Math.abs((B.x-A.x)*Math.sin(sX.value*rad)+(B.y-A.y)*Math.cos(sX.value*rad)))/rad;ruler.l=len/n;ruler.g=g;
+    $('rl').setAttribute('d',`M${A.x} ${A.y}L${B.x} ${B.y}`);$('rt').innerHTML=tx((A.x+B.x)/2,Math.min(A.y,B.y)-20<24?Math.max(A.y,B.y)+36:Math.min(A.y,B.y)-20,`${len.toFixed(1)} cm`);
+    $('read').innerHTML=`量尺長 <b>${len.toFixed(2)}</b> cm${n>1?`，每個波長 <b>${(len/n).toFixed(2)}</b> cm`:''}<br>量尺和${m?'界面':'障礙物'}的夾角 <b>${g.toFixed(0)}</b>°`}
+  else if(m===3){const[a,b,d]=near(),l=lam(),t=Math.abs(Math.cos(Math.PI*d/l)),x0=200,e=sX.value*PX/2;$('rl').setAttribute('d',`M${x0} ${300-e}L${A.x} ${A.y}L${x0} ${300+e}`);$('rl').setAttribute('fill','none');$('rt').innerHTML='';
+    $('read').innerHTML=`到 S₁ <b>${a.toFixed(2)}</b> cm，到 S₂ <b>${b.toFixed(2)}</b> cm<br>波程差 <b>${d.toFixed(2)}</b> cm = <b>${(d/l).toFixed(2)}</b> <span class="v">λ</span>`;say(t>.95?'橘點在腹線上，振動最大':t<.18?'橘點在節線上，幾乎不動':'把橘點拖到節線或腹線上',t>.95||t<.18);ruler.t=t>.95?'腹線':t<.18?'節線':'之間'}
+  if(m===2)info()}
+function info(){const r=sX.value/lam();$('res').innerHTML=`<div class="res">波長 <b>${lam().toFixed(2)}</b> cm，${obs?'障礙物':'狹縫'}寬 ÷ 波長 = <b>${r.toFixed(1)}</b><br>${obs?(r<1.6?'障礙物和波長差不多大，波幾乎完全繞過去。':r<4?'後方陰影區很小，波從兩側繞進來。':'障礙物比波長大得多，後方有明顯的陰影區。'):(r<1.3?'狹縫和波長差不多寬，波通過後接近圓形波。':r<4?'波往兩側散開，繞射明顯。':'狹縫比波長寬得多，波大致直線前進，只有邊緣彎曲。')}</div>`}
+L=log('out',[],'',rows=>{if(m===2)return;$('res').innerHTML=!rows.length?'':m===0?`<div class="res">入射角與反射角平均相差 <b>${mean(rows.map(r=>Math.abs(r.i-r.r))).toFixed(1)}</b>°</div>`:m===1?`<div class="res">sin θ₁/sin θ₂ 平均 <b>${rows.some(r=>r.b>0)?mean(rows.filter(r=>r.b>0).map(r=>Math.sin(r.a*rad)/Math.sin(r.b*rad))).toFixed(2):'—'}</b><br>λ₁/λ₂ 平均 <b>${mean(rows.map(r=>r.l/r.k)).toFixed(2)}</b><br>波速比 v₁/v₂ = ${(1/sY.value).toFixed(2)}</div>`:''});
+const bt={0:[['記錄反射角',()=>L.add({i:sX.value,r:ruler.g})]],1:[['記為 λ₁',()=>set('l',ruler.l)],['記為 λ₂',()=>set('k',ruler.l)],['記為 θ₂',()=>set('b',ruler.g)]],2:[],3:[['記錄這一點',()=>{const[a,b,d]=near();L.add({a,b,d,l:lam(),t:ruler.t})}]]};
+function set(k,v){pend[k]=v;if('l'in pend&&'k'in pend&&'b'in pend){L.add({a:sX.value,...pend});pend={}}pn()}
+const pn=()=>$('pend').textContent=m!==1?'':Object.keys(pend).length?`已量：${'l'in pend?`λ₁ = ${pend.l.toFixed(2)} cm　`:''}${'k'in pend?`λ₂ = ${pend.k.toFixed(2)} cm　`:''}${'b'in pend?`θ₂ = ${pend.b.toFixed(0)}°`:''}`:'三個都量完，會自動成為一筆紀錄。';
+$('btn').onclick=e=>{const i=e.target.dataset.i;if(i)bt[m][i][1]()};
+const SAY=['量尺沿著反射波的波前放，讀夾角','量尺沿著波前讀夾角，橫跨波前讀波長','改變寬度和頻率，看後方的波怎麼散開',''];
+function setMode(i){m=i;pend={};const chg=()=>{pend={};pn();build()};
+  sF=slider('F','起波器頻率',6,14,.5,10,'Hz',1,()=>{pend={};pn();build()});$('Y').hidden=m!==1;$('ob').hidden=m!==2;$('meas').hidden=m===2;$('N').hidden=m>1;
+  sX=m===0?slider('X','入射角（轉動障礙物）',25,65,1,45,'°',0,chg):m===1?slider('X','入射角 θ₁（轉動界面）',0,60,1,40,'°',0,chg):m===2?slider('X','寬度',1,14,.5,3,'cm',1,chg):slider('X','兩波源的距離',1,12,.5,6,'cm',1,chg);
+  sY=slider('Y','淺水區波速 ÷ 深水區波速',.7,1,.01,.88,'',2,chg);sN=slider('N','量尺跨過幾個波長',1,6,1,1,'個',0,ruler);
+  $('how').textContent=['直線波遇到障礙物後反射。拖動橘色量尺的兩端，讓它貼著反射波的波前。','波從深水區進入淺水區。用量尺量兩邊的波長與折射角。','直線波通過狹縫，或遇到障礙物，看波繞到後方的情形。','兩個同相點波源。拖動橘點，看它到兩波源的波程差是幾個波長。'][i];
+  $('swt').textContent=['顯示波線與法線','顯示波線與法線','顯示繞射範圍','顯示節線'][i];
+  $('btn').innerHTML=bt[m].map((b,k)=>`<button type="button" data-i="${k}" class="${m===1?'':'go'}">${b[0]}</button>`).join('');
+  if(m===0){A={x:250,y:330};B={x:400,y:330}}if(m===1){A={x:520,y:180};B={x:520,y:380}}if(m===3)A={x:560,y:300};
+  L.use(store[m],[[['入射角 (°)',r=>r.i],['反射角 (°)',r=>r.r.toFixed(0)]],[['θ₁',r=>r.a+'°'],['λ₁',r=>r.l.toFixed(2)],['θ₂',r=>r.b.toFixed(0)+'°'],['λ₂',r=>r.k.toFixed(2)],['sin比',r=>r.b>0?(Math.sin(r.a*rad)/Math.sin(r.b*rad)).toFixed(2):'—'],['λ比',r=>(r.l/r.k).toFixed(2)]],[],[['r₁ (cm)',r=>r.a.toFixed(2)],['r₂ (cm)',r=>r.b.toFixed(2)],['波程差 ÷ λ',r=>(r.d/r.l).toFixed(2)],['位置',r=>r.t]]][m],'還沒有紀錄。');
+  if(m<3)say(SAY[m]);pn();build()}
+$('sw').onchange=overlay;const clamp=(p,x,y)=>{p.x=Math.max(10,Math.min(790,x));p.y=Math.max(10,Math.min(590,y));ruler()};
+drag($('hA'),(x,y)=>clamp(A,x,y),()=>[A.x,A.y]);drag($('hB'),(x,y)=>clamp(B,x,y),()=>[B.x,B.y]);
+$('ob').innerHTML='<div id="ob2"></div>';pick('ob2',['狹縫','障礙物'],i=>{obs=i;build()});
+pick('mode',['反射','折射','繞射','干涉'],setMode);
+setMode(0);
+(function loop(){const f=step<900?14:2;let hit=false;for(let i=0;i<f;i++){sim();const p=(sF.value*DT*step)%1;if(p<prev)hit=true;prev=p}
+  if(!$('st').checked||step<900||hit)paint();requestAnimationFrame(loop)})();
+}
+</script></body></html>

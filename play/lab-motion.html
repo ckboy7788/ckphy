@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自由落體與斜面運動｜CK師</title><link rel="stylesheet" href="lab.css"></head><body>
+<div id="stage"><svg viewBox="0 0 790 590" role="img" aria-label="打點計時器與紙帶"><defs><linearGradient id="sv" x2="0" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset="1" stop-color="#8493a3"/></linearGradient></defs>
+<rect x="-900" y="446" width="2600" height="600" fill="#c9a77c"/><rect x="-900" y="446" width="2600" height="5" fill="#a98152"/><g id="scene"></g><g id="tp"></g></svg><p id="say" role="status"></p></div>
+<main id="side"><h1>自由落體與斜面運動</h1><div id="mode"></div><p class="mut" id="how"></p>
+<div id="A"></div><label class="c"><input type="checkbox" id="fr">紙帶有摩擦</label><label class="c"><input type="checkbox" id="slow" checked>慢動作（1/5 倍速）</label>
+<button id="go" class="go" style="width:100%">放手</button>
+<div id="ana"><div id="N"></div><h2>紙帶分析</h2><div id="tb"></div><svg class="plot" id="p1" role="img" aria-label="位置時間圖"></svg><svg class="plot" id="p2" role="img" aria-label="速度時間圖"></svg><div id="res"></div><button id="rec">記下這次的加速度</button></div>
+<h2>每次實驗的加速度</h2><div id="out"></div><svg class="plot" id="p3" role="img" aria-label="加速度與 sinθ 的關係圖"></svg><div id="res3"></div>
+<details><summary>原理與這個模擬的設定</summary>
+<p>打點計時器每 1/60 秒打一點。每隔幾點量一次位移，除以時間得到平均速度，它等於這一段「中點時刻」的瞬時速度。速度對時間作圖是斜直線，斜率就是加速度。</p>
+<p>斜面上（不計摩擦）<span class="v">a</span> = <span class="v">g</span> sin<span class="v">θ</span>，自由落體 <span class="v">a</span> = <span class="v">g</span> = 980 cm/s²。</p>
+<p>第 0 點不一定剛好是放手的瞬間，所以第 0 點的速度不是 0。紙帶上的位置讀到 0.05 cm，算出來的加速度會有一點起伏，和真的量紙帶一樣。</p>
+<p>「紙帶有摩擦」時，加速度固定少 25 cm/s²。滑車軌道長 100 cm，圖上的角度照實際畫。</p></details></main>
+<script src="lab.js"></script><script>
+{
+const DT=1/60,G=980,LEN=100;let m=0,d=[],t=0,run=false,last=0,s=0,cfg=null;const store=[[],[]];let sA,sN,L;
+const acc=()=>G*(m?1:Math.sin(sA.value*rad))-($('fr').checked?25:0);
+function scene(){let h='';const k=4.3;
+  if(m){h=`<rect x="150" y="430" width="180" height="16" fill="#46525f"/><rect x="168" y="30" width="12" height="402" fill="#8493a3"/><rect x="180" y="44" width="70" height="12" fill="#8493a3"/><rect x="230" y="26" width="78" height="42" rx="5" fill="#33475f"/><text x="322" y="54">打點計時器</text>`;
+    const y=78+s*3.3;h+=`<path d="M270 -60V${y}" stroke="#fffdf4" stroke-width="11"/><path d="M264.500 -60V${y}M275.500 -60V${y}" stroke="#9a8f6d"/><rect x="250" y="26" width="40" height="42" fill="#33475f"/><path d="M248 ${y}h44l-6 40h-32z" fill="#7a8796" stroke="#33475f" stroke-width="2"/><text x="304" y="${Math.min(y+28,424)}">重物</text><path d="M430 74V414" stroke="#0b3d91" stroke-width="2"/>`;for(let c=0;c<=100;c+=20)h+=`<path d="M430 ${118+c*2.96}h12" stroke="#0b3d91" stroke-width="2"/>`;h=h.replace(/<path d="M430.*$/,'');
+    if(run||s>0)h+=`<path d="M420 ${y}v52m-9-12l9 12l9-12" stroke="#d9540b" stroke-width="5" fill="none"/><text x="436" y="${y+36}">v</text>`
+  }else{const a=sA.value,x0=700,y0=430,l=118*k;h=`<path d="M${x0} 446L${x0-l*Math.cos(a*rad)} 446V${y0-l*Math.sin(a*rad)+10}z" fill="#dfe7ef"/><path d="M${x0-90} 440A90 90 0 0 1 ${x0-90*Math.cos(a*rad)} ${440-90*Math.sin(a*rad)}" fill="none" stroke="#0b3d91" stroke-width="2.5"/><text x="${x0-100}" y="${a<14?476:440-18*Math.sin(a*rad)-8}" text-anchor="end" style="font-weight:700">θ = ${a.toFixed(1)}°</text>`;
+    h+=`<g transform="translate(${x0} ${y0}) rotate(${a})"><rect x="${-l}" y="0" width="${l}" height="12" rx="3" fill="url(#sv)" stroke="#5d6b7a"/><rect x="-8" y="-24" width="8" height="30" fill="#5d6b7a"/><g transform="translate(${-l+8} 0)"><path d="M-160 -20H${62+s*k}" stroke="#9a8f6d" stroke-width="9"/><path d="M-160 -20H${62+s*k}" stroke="#fffdf4" stroke-width="7"/><rect x="0" y="-42" width="50" height="42" rx="5" fill="#33475f"/><g transform="translate(${62+s*k} 0)"><rect y="-30" width="62" height="22" rx="4" fill="#c8102e"/><circle cx="14" cy="-6" r="6" fill="#15233b"/><circle cx="48" cy="-6" r="6" fill="#15233b"/></g></g></g><text x="24" y="70" style="font-weight:700"> </text>`}
+  $('scene').innerHTML=h;$('tp').innerHTML=tape(d,run?0:sN.value,36,484,7.18,100,run?t:1e9)}
+const f0=v=>v.toFixed(0),show=(e,v)=>$(e).style.display=v?'':'none';
+function analyse(){const ok=!run&&d.length>0;show('ana',ok);if(!ok)return;const n=sN.value,c=cut(d,n,DT),ln=c.length>1?fit(c.map(q=>[q.t,q.v])):null,T=cfg.a;
+  $('tb').innerHTML=`<table><tr><th>點</th><th>末端位置 (cm)</th><th>位移 (cm)</th><th>平均速度 (cm/s)</th><th>加速度 (cm/s²)</th></tr>${c.map((q,i)=>`<tr><td>${q.i}–${q.i+n}</td><td>${q.x.toFixed(2)}</td><td>${q.dx.toFixed(2)}</td><td>${q.v.toFixed(1)}</td><td>${i?f0((q.v-c[i-1].v)/(n*DT)):''}</td></tr>`).join('')}</table>`;
+  const te=d.at(-1).t-d[0].t;plot($('p1'),d.filter((_,i)=>i%n===0).map((q,i)=>[i*n*DT,q.r]),'t (s)','x (cm)',null,te,105);if(c.length)plot($('p2'),c.map(q=>[q.t,q.v]),'t (s)','v (cm/s)',ln,te,Math.max(...c.map(q=>q.v))*1.15);
+  $('res').innerHTML=ln?`<div class="res">v–t 圖斜率（加速度） <b>${f0(ln.a)}</b> cm/s²<br>第 0 點的速度 ${ln.b.toFixed(1)} cm/s<br>${m?'g':'g sinθ'} = ${f0(G*(m?1:Math.sin(cfg.A*rad)))} cm/s²${cfg.f?'，紙帶摩擦讓加速度變小':''}</div>`:'<p class="warn">間隔太大，分不出兩段，請把間隔改小。</p>';cfg.m=ln&&ln.a;$('rec').disabled=!ln||cfg.done}
+L=log('out',[],'',rows=>{const p=rows.map(r=>[Math.sin(r.A*rad),r.a/100]),two=!m&&new Set(rows.map(r=>r.A)).size>1,f=two?fit(p):null;show('p3',!m&&rows.length);if(!m&&rows.length)plot($('p3'),p,'sin θ','a (m/s²)',f,.55,5.5);
+  $('res3').innerHTML=two?`<div class="res">a 對 sin θ 的斜率 <b>${f.a.toFixed(2)}</b> m/s²，理論值 g = 9.80 m/s²</div>`:m&&rows.length?`<div class="res">平均 g = <b>${(mean(rows.map(r=>r.a))/100).toFixed(2)}</b> m/s²</div>`:''});
+$('rec').onclick=()=>{cfg.done=true;L.add({A:cfg.A,a:cfg.m,f:cfg.f});$('rec').disabled=true};
+const reset=()=>{run=false;d=[];s=0;t=0;$('go').textContent='放手';analyse();scene();say('按「放手」，讓'+(m?'重物落下':'滑車滑下'))};
+$('go').onclick=()=>{const a=acc();if(a<=8){say('斜度太小，滑車不會動');return}cfg={a,A:m?90:sA.value,f:$('fr').checked};d=ticks(a,0,LEN,DT);t=0;s=0;run=true;last=0;analyse();say('打點中…')};
+$('fr').onchange=reset;
+function setMode(i){m=i;$('A').hidden=!!m;$('how').textContent=m?'重物拉著紙帶落下，從點痕算出重力加速度。':'滑車拉著紙帶滑下斜面，從點痕看它是不是等加速運動。';sN=slider('N','每隔幾點量一次',2,10,1,m?3:5,'點',0,()=>{analyse();scene()});
+  L.use(store[m],m?[['次',(r,i)=>i+1],['a (cm/s²)',r=>f0(r.a)],['紙帶摩擦',r=>r.f?'有':'無']]:[['θ (°)',r=>r.A.toFixed(1)],['sin θ',r=>Math.sin(r.A*rad).toFixed(3)],['a (cm/s²)',r=>f0(r.a)],['摩擦',r=>r.f?'有':'無']],m?'還沒有紀錄。':'還沒有紀錄。換幾個角度，看 a 和 sin θ 的關係。');reset()}
+sA=slider('A','斜面角度 θ',3,30,.5,10,'°',1,reset);
+pick('mode',['一、斜面','二、自由落體'],setMode);setMode(0);
+(function loop(n){if(run){const dt=last?Math.min(.05,(n-last)/1000):0;last=n;t+=dt/($('slow').checked?5:1);s=Math.min(LEN,cfg.a*t*t/2);if(s>=LEN){run=false;say('紙帶完成，往下看分析',1);analyse()}scene()}requestAnimationFrame(loop)})(0);
+}
+</script></body></html>

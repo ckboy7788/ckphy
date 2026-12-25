@@ -38,3 +38,11 @@ function log(id,cols,empty,onchange){const L={rows:[],cols,add(r){L.rows.push(r)
 function pick(id,names,fn,first=0){const b=$(id);b.className='row eq';b.setAttribute('role','group');b.innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join('');
   const set=i=>{[...b.children].forEach((x,j)=>x.setAttribute('aria-pressed',i===j));b.v=i;fn(i)};b.onclick=e=>{const x=e.target.closest('button');if(x)set(+x.dataset.i)};b.set=set;b.v=first;[...b.children].forEach((x,j)=>x.setAttribute('aria-pressed',first===j));return b}
 const mean=a=>a.reduce((s,v)=>s+v,0)/a.length,rad=Math.PI/180;
+// 打點計時器：等加速 a、初速 v0（cm、s），回傳各點相對第 0 點的位置，讀到 0.05 cm
+function ticks(a,v0,len,dt){const ph=dt*(.25+.6*Math.random()),x=t=>v0*t+a*t*t/2,o=[],te=a<0?-v0/a:1e9;for(let k=0,t=ph;x(t)<=len&&t<te&&k<400;k++,t+=dt)o.push({t,x:x(t),r:Math.round((x(t)-x(ph))*20)/20});return o}
+// 每 n 點一段，回傳各段位移、平均速度與中點時刻
+function cut(d,n,dt){const o=[];for(let i=0;i+n<d.length;i+=n)o.push({i,x:d[i+n].r,dx:d[i+n].r-d[i].r,v:(d[i+n].r-d[i].r)/(n*dt),t:(i+n/2)*dt});return o}
+// 畫紙帶：左上角 (x,y)，每公分 k 像素
+function tape(d,n,x,y,k,len,now=1e9){let h=`<rect x="${x-14}" y="${y}" width="${len*k+28}" height="46" fill="#fffdf4" stroke="#9a8f6d"/>`;const o=d.length?d[0].x:0;
+  d.forEach((p,i)=>{if(p.t>now)return;const X=x+(p.x-o)*k,m=n&&i%n===0;if(m)h+=`<path d="M${X} ${y}v46" stroke="#0b3d91" stroke-width="1.5"/>`;h+=`<circle cx="${X}" cy="${y+23}" r="${m?4:2.6}" fill="${m?'#c8102e':'#15233b'}"/>`});
+  h+=`<g transform="translate(${x} ${y+46})"><rect x="-14" width="${len*k+28}" height="34" fill="#f1d98a" stroke="#8a6a38"/>`;for(let c=0;c<=len;c++)h+=`<path d="M${c*k} 0v${c%10?c%5?5:9:13}" stroke="#15233b" stroke-width="${c%10?.8:1.6}"/>`+(c%10?'':`<text x="${c*k}" y="29" text-anchor="middle" style="font-size:15px">${c}</text>`);return h+'</g>'}
