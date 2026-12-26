@@ -1,8 +1,8 @@
 // 老師來教你的播放器：每堂課四步（猜一猜、老師講、動手試、想一想）。課程內容在各單元的 guide-data.js
 let hue=null;const $=s=>document.querySelector(s),mt=s=>s.replace(/\$\$(.+?)\$\$/g,(m,x)=>`<div class="eq">${tex(x,1,hue)}</div>`).replace(/\$(.+?)\$/g,(m,x)=>tex(x,0,hue)).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'),ST=['猜一猜','老師講','動手試','想一想'];
 // 把式子轉成念得出來的字；念起來不順的句子，在課程裡另外寫 v
-const GK={omega:'omega',theta:'theta',alpha:'alpha',mu:'mu',pi:'拍',Delta:'delta',ell:'L',deg:'度',times:'乘',approx:'約等於'};
-const rd=s=>s.replace(/\$(.+?)\$/g,(m,x)=>' '+x.replace(/\\vec\{(.+?)\}/g,'$1').replace(/\\text\{(.+?)\}/g,'$1').replace(/\\frac\{(.+?)\}\{(.+?)\}/g,' $2 分之 $1 ').replace(/\\sqrt\{(.+?)\}/g,' 根號 $1 ').replace(/\^2/g,' 平方 ').replace(/=/g,' 等於 ').replace(/-/g,' 負 ').replace(/\\([A-Za-z]+)|([A-Za-z])/g,(m,g,l)=>' '+(g?GK[g]||g:l.toUpperCase())+' ').replace(/[{}_]/g,' ')+' ').replace(/ω/g,' omega ').replace(/θ/g,' theta ').replace(/ +/g,' ');
+const GK={omega:'omega',theta:'theta',alpha:'alpha',mu:'mu',pi:'拍',Delta:'delta',ell:'L',rho:'rho',deg:'度',times:'乘',approx:'約等於'};
+const rd=s=>s.replace(/\$(.+?)\$/g,(m,x)=>' '+x.replace(/\\vec\{(.+?)\}/g,'$1').replace(/\\text\{(.+?)\}/g,'$1').replace(/\\frac\{(.+?)\}\{(.+?)\}/g,' $2 分之 $1 ').replace(/\\sqrt\{(.+?)\}/g,' 根號 $1 ').replace(/\^2/g,' 平方 ').replace(/\^3/g,' 立方 ').replace(/=/g,' 等於 ').replace(/-/g,' 負 ').replace(/\\([A-Za-z]+)|([A-Za-z])/g,(m,g,l)=>' '+(g?GK[g]||g:l.toUpperCase())+' ').replace(/[{}_]/g,' ')+' ').replace(/ω/g,' omega ').replace(/θ/g,' theta ').replace(/ρ/g,' rho ').replace(/ +/g,' ');
 const guide=({code,book,secs,lessons})=>{
  const K='ckguide-'+code;let mem={};try{mem=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}};
@@ -39,7 +39,7 @@ const guide=({code,book,secs,lessons})=>{
   bind((i,b,a)=>{if(i===c.a||miss){a.forEach(x=>x.disabled=true);a[c.a].className='ok';if(i!==c.a)b.className='no';s.ans=1;M().d=1;save();nav();const nx=lessons[lessons.indexOf(L)+1];$('#sub').textContent=i===c.a?'答對了。這一堂的重點你抓到了。':'沒關係，看一下理由，再到自主學習區讀一次。';
     $('#fb').innerHTML=`<p class="fb y">${mt(c.r)}</p>`+(nx&&nx.sec===L.sec?'':`<a class="btn${nx?' sec':''}" ${nx?'':'id="g"'} style="display:inline-block;text-decoration:none;margin-left:0" href="${book}#${L.sec}">去做練習</a>`)+(nx?`<button class="btn" id="g">${nx.sec===L.sec?'下一堂':'下一小節'}：${nx.sec===L.sec?nx.s:secs[nx.sec].t}</button>`:'')+`<button class="btn sec" id="re">這堂再上一次</button>`;if(nx)$('#g').onclick=()=>open(nx);see();$('#re').onclick=()=>go(1)}
    else{miss++;b.className='no';b.disabled=true;$('#fb').innerHTML=`<p class="fb h"><b>提示</b>　${mt(c.h[i])}</p>`;$('#sub').textContent='先別急，看提示再選一次。'}})}
- function open(l){L=l;ang=0;const S=secs[L.sec];hue=S.hue?HUE:null;$('#sn').textContent=S.no;$('#st').textContent=S.t;$('#book').href=book+'#'+L.sec;try{history.replaceState(null,'','#'+L.id)}catch(e){}go(0)}
+ function open(l){L=l;ang=0;const S=secs[L.sec];hue=S.hue===1?HUE:S.hue||null;$('#sn').textContent=S.no;$('#st').textContent=S.t;$('#book').href=book+'#'+L.sec;try{history.replaceState(null,'','#'+L.id)}catch(e){}go(0)}
  $('#ss').onchange=e=>open(lessons.find(l=>l.sec===e.target.value));$('#play').onclick=()=>{play=!play;if(play){if(ci===L.cues.length-1&&spoke&&ct>=need(L.cues[ci]))cue(0);else speak(L.cues[ci]),ct=0,board()}else hush();lbl()};
  $('#prev').onclick=()=>cue(Math.max(0,ci-1));$('#nxt').onclick=()=>ci<L.cues.length-1?cue(ci+1):endLec();
  const redo=()=>{save();lbl();if(play)cue(ci);else if(von&&voice){hush();const u=new SpeechSynthesisUtterance('同學好，這是我的聲音。');u.voice=voice;u.lang=voice.lang;u.rate=sr(rate);u.pitch=pitch;syn.speak(u)}};
