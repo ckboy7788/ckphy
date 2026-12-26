@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>場的概念：重力場、電場、磁場｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：場的概念：重力場、電場、磁場。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln1" data-unit="gr-adv-field">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#h2">回到「重力場」</a><p class="no">進階思考</p><h1>場的概念：重力場、電場、磁場</h1><p class="lead">地球沒有碰到蘋果，卻能把它往下拉。磁鐵沒有碰到鐵釘，也能把它吸過來。物理上都用「場」來說明。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#what">沒有接觸，力是怎麼傳過去的？</a></li><li><a href="#cmp">三種場有什麼一樣，什麼不一樣？</a></li><li><a href="#line">等重力線可以告訴我們什麼？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="what"><header class="h1"><h2>沒有接觸，力是怎麼傳過去的？</h2><p>先有場，再有力</p></header>
+<p>牛頓算得出引力有多大，卻說不出地球怎麼隔著太空拉住月球。後來法拉第研究電和磁時，提出了<strong>場</strong>的想法，把這件事分成兩步：</p>
+<p><strong>第一步</strong>：場源改變了周圍空間的性質，建立了場。地球的質量建立重力場，電荷建立電場，磁鐵和電流建立磁場。</p>
+<p><strong>第二步</strong>：物體放進場裡，受到<strong>它所在位置的場</strong>給的力。</p>
+<p>所以就算沒有放物體，場還是在那裡。放物體進去，只是用來發現它、測量它。</p>
+</section><section class="chap c2" id="cmp"><header class="h1"><h2>三種場有什麼一樣，什麼不一樣？</h2><p>場源、受力、方向</p></header>
+<figure id="fig-tri"><div class="sim" data-sim="tri"></div><figcaption><b>圖 1</b>　紅色的線是場線，箭頭表示場的方向，線愈密的地方場愈強。重力場和電場的圖上，同一個虛線圓上的場一樣強。<span class="do"><b>動手做</b>先看重力場，再切換成正電荷、負電荷的電場，哪一個和重力場的圖形一樣？再切換到磁場，移動指南針，看它的 N 極指向哪裡。</span></figcaption></figure>
+<div class="scroll"><table><thead><tr><th></th><th>重力場 <math displaystyle="true"><mover accent="true" class="ma"><mrow><mi>g</mi></mrow><mo stretchy="false">→</mo></mover></math></th><th>電場 <math displaystyle="true"><mover accent="true"><mrow><mi>E</mi></mrow><mo stretchy="false">→</mo></mover></math></th><th>磁場 <math displaystyle="true"><mover accent="true"><mrow><mi>B</mi></mrow><mo stretchy="false">→</mo></mover></math></th></tr></thead><tbody><tr><th scope="row">場源</th><td>質量</td><td>電荷</td><td>磁鐵、電流</td></tr><tr><th scope="row">誰會受力</th><td>有質量的物體</td><td>帶電的物體</td><td>磁鐵、電流、運動中的電荷</td></tr><tr><th scope="row">力的方向</th><td>只有吸引</td><td>吸引或排斥</td><td>吸引或排斥</td></tr><tr><th scope="row">場線</th><td>指向質量</td><td>由正電荷出發，到負電荷</td><td>封閉曲線，沒有起點和終點</td></tr></tbody></table></div>
+<p><strong>重力場和電場的算法也很像</strong></p>
+<p>重力場強度是每 1 kg 所受的重力，電場強度是每 1 庫侖（C）的正電荷所受的靜電力：</p>
+<div class="eq" id="eq-def"><div><math display="block"><mi class="ma">g</mi><mo>=</mo><mfrac><mrow><mi class="mf">F</mi></mrow><mrow><mi>m</mi></mrow></mfrac><mspace width="2em"></mspace><mi>E</mi><mo>=</mo><mfrac><mrow><mi class="mf">F</mi></mrow><mrow><mi>q</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p><math displaystyle="true"><mi>M</mi></math> 是場源的質量，<math displaystyle="true"><mi>Q</mi></math> 是場源的電量，<math displaystyle="true"><mi>k</mi></math> 是庫侖常數。離場源 <math displaystyle="true"><mi>r</mi></math> 的地方：</p>
+<div class="eq" id="eq-inv"><div><math display="block"><mi class="ma">g</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace width="2em"></mspace><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div><span>(2)</span></div>
+<p>兩個都和<strong>距離平方成反比</strong>。只要會算重力場，把質量換成電量、<math displaystyle="true"><mi>G</mi></math> 換成 <span class="nb"><math displaystyle="true"><mi>k</mi></math>，</span>就會算點電荷的電場。</p>
+<p>磁場不一樣。磁鐵的 N 極和 S 極一定同時出現，找不到只有一個磁極的磁鐵，所以沒有這麼簡單的式子。</p>
+<div class="ex"><p class="tag">例題 1　<b>用同樣的想法算電場</b></p><p>某個點電荷在離它 1 m 的地方，建立的電場強度是 <math displaystyle="true"><mn>8.0</mn></math> N/C。離它 2 m 的地方，電場強度是多少？在那裡放一個電量 <math displaystyle="true"><mn>3.0</mn></math> C 的正電荷，受力多大？</p><p class="idea"><b>怎麼想</b>電場和重力場一樣，與距離平方成反比；受力是「每 1 C 受的力」乘上電量，就像 <span class="nb"><math displaystyle="true"><mi class="mf">W</mi><mo>=</mo><mi>m</mi><mi class="ma">g</mi></math>。</span></p><details><summary>看解答</summary><p>距離變成 2 倍，電場強度變成 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>，</span>是 <math displaystyle="true"><mn>2.0</mn></math> N/C。</p><p>受力 <math displaystyle="true"><mi class="mf">F</mi><mo>=</mo><mi>q</mi><mi>E</mi></math><wbr><math displaystyle="true"><mo>=</mo><mn>3.0</mn><mo>×</mo><mn>2.0</mn></math><wbr><math displaystyle="true"><mo>=</mo><mn>6.0</mn></math> N。</p><p>3.0 C 是很大的電量，這裡只是為了方便計算。</p></details></div>
+</section><section class="chap c3" id="line"><header class="h1"><h2>等重力線可以告訴我們什麼？</h2><p>和場線互相垂直</p></header>
+<p>把重力場強度一樣大的位置連起來，就是<strong>等重力線</strong>。在一個星球周圍，它是以球心為圓心的<strong>同心圓</strong>；在立體的空間裡，是一層一層的球面。</p>
+<p>場線指向球心，同心圓的切線和半徑垂直，所以場線和這些圓<strong>處處垂直</strong>。點電荷的電場也一樣。</p>
+<p><strong>靠近地面時，場看起來是均勻的</strong></p>
+<p>教室只有幾公尺大，和地球比起來非常小。在這個範圍裡，重力場的大小和方向幾乎都一樣，場線是互相平行、間隔相等的直線，稱為<strong>均勻重力場</strong>。</p>
+<p>兩片平行、帶相反電荷的金屬板，中間的電場也是均勻的。所以帶電粒子水平射進去，會走<strong>拋物線</strong>，和水平拋出的球一樣。</p>
+<div class="ex"><p class="tag">例題 2　<b>想一想：哪裡不一樣</b></p><p>在同一個位置由靜止放開 1 kg 和 2 kg 的物體，它們在重力場中的加速度相同。如果把兩個帶電粒子放在電場的同一個位置，加速度也一定相同嗎？</p><p class="idea"><b>怎麼想</b>加速度是力除以質量。分別寫出兩種場的力，看質量能不能消掉。</p><details><summary>看解答</summary><p>重力場：<math displaystyle="true"><mi class="ma">a</mi><mo>=</mo><mfrac><mrow><mi class="mf">F</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math><wbr><math displaystyle="true"><mo>=</mo><mfrac><mrow><mi>m</mi><mi class="ma">g</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math><wbr><span class="nb"><math displaystyle="true"><mo>=</mo><mi class="ma">g</mi></math>，</span>質量消掉了，所以和物體無關。</p><p>電場：<math displaystyle="true"><mi class="ma">a</mi><mo>=</mo><mfrac><mrow><mi class="mf">F</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math><wbr><span class="nb"><math displaystyle="true"><mo>=</mo><mfrac><mrow><mi>q</mi><mi>E</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math>，</span>和電量除以質量的比值有關，所以<strong>不一定相同</strong>。</p><p>這是重力很特別的地方：受力和慣性用的是同一個質量。</p></details></div>
+<div class="sum"><h4>這一頁學到了什麼</h4><ul><li><span>場源先建立場，物體再受到所在位置的場給的力。</span></li><li><span>重力場和點電荷的電場，都和距離平方成反比。</span><div class="eq"><div><math display="block"><mi class="ma">g</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace width="2em"></mspace><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div></div></li><li><span>重力只有吸引，靜電力和磁力有吸引也有排斥。</span></li><li><span>磁場的場線是封閉曲線，N 極和 S 極一定同時出現。</span></li></ul><svg class="pen" viewBox="0 0 190 74" aria-hidden="true"><path d="M4 62q10 -9 18 -2t17 -1" class="ink"/><path d="M50 68L186 34" class="sd"/><g transform="rotate(-14 44 58)"><path d="M44 58l22 -7v14z" class="tip"/><path d="M44 58l7 -2.300v4.600z" class="nib"/><path d="M66 51h84q7 0 7 7t-7 7h-84z" class="body"/><path d="M70 54h78" class="hi"/><path d="M66 51h9v14h-9zM118 50.500h5v15h-5z" class="mt"/><path d="M157 54h9v8h-9z" class="mt"/><path d="M121 49.500h27" class="clip"/></g></svg></div></section>
+<p class="more"><a href="index.html#h2">讀完了，回到「重力場」</a></p>
+<footer>章節範圍參照龍騰版講義，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-gr.js"></script><script src="../common/app.js"></script>
+</body></html>
