@@ -1,5 +1,5 @@
 // 小型 TeX 轉 MathML，製作講義（build/make.js）和可調的圖（sims.js）共用
-const SY={pi:'π',alpha:'α',omega:'ω',theta:'θ',phi:'φ',mu:'μ',ell:'ℓ',Delta:'Δ',Sigma:'Σ',times:'×',le:'≤',ge:'≥',ne:'≠',deg:'°',so:'⇒',to:'→',approx:'≈',propto:'∝',cdots:'⋯'},FN=['sin','cos','tan'];
+const SY={pi:'π',alpha:'α',omega:'ω',theta:'θ',phi:'φ',mu:'μ',ell:'ℓ',Delta:'Δ',Sigma:'Σ',times:'×',le:'≤',ge:'≥',ne:'≠',deg:'°',so:'⇒',to:'→',approx:'≈',propto:'∝',cdots:'⋯',rho:'ρ'},FN=['sin','cos','tan'];
 // hue 例 {x:'x',v:'v',a:'a',F:'f'}：這些字母（連同向量箭頭、下標）用 .mx .mv .ma .mf 上色；\res{…} 是合力，用 .mr
 function tex(s,block,hue){const hc=c=>hue&&hue[c]?` class="m${hue[c]}"`:'',plain=h=>h.replace(/ class="m[xvafr]"/g,''),lift=(tag,a,rest)=>{const m=a.match(/^<\w+(?: [a-z]+="[a-z]+")*?( class="m[xvafr]")/);return m?`<${tag}${m[1]}>${row(plain(a))}${plain(rest)}</${tag}>`:`<${tag}>${row(a)}${rest}</${tag}>`};const t=s.match(/\\[A-Za-z]+|[{}^_]|[A-Za-z]|[0-9.]+|\s+|./g)||[];let i=0;const ws=()=>{while(t[i]&&!t[i].trim())i++},row=a=>`<mrow>${a}</mrow>`;
  const grp=()=>{ws();if(t[i]==='{'){i++;const r=seq('}');i++;return row(r)}return row(atom())};

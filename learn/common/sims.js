@@ -25,7 +25,8 @@ const ball=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
 const curve=(x0,w,y,h,f)=>{let d='';for(let i=0;i<=80;i++)d+=(i?'L':'M')+(x0+w*i/80).toFixed(1)+' '+(y-h*f(i/80)).toFixed(1);return d};
 // 文字的顏色和圖上的箭頭一致：合力 a、真正的力 f、速度 v（老師 2026-12-26）
 const ink=(c,h)=>`<span class="k${c}">${h}</span>`,FW=/(?:向心)?合力(?: ΣF| F(?:<sub>.*?<\/sub>)?)?|(?:重力(?!加速度)|正向力|靜摩擦力|張力|彈力|回復力)(?: (?:mg|[NTF]))?/,KW=/(?<!重力)加速度(?: a(?:<sub>.*?<\/sub>)?)?|(?<![角加])速度(?: v(?:<sub>.*?<\/sub>)?)?|速率(?: v(?:<sub>.*?<\/sub>)?)?|位移(?: x)?|位置 x/,
- tint=(t,hue)=>t.replace(hue?RegExp(KW.source+'|'+FW.source,'g'):RegExp(FW.source,'g'),m=>ink(/合力/.test(m)?'r':/^加/.test(m)?'a':/^速/.test(m)?'v':/^位/.test(m)?'x':'f',m));
+ GW=/重力(?:加速度|場強度|場)(?: g)?|(?:引力|重量)(?: [FW](?![a-z]))?/, // 有重力場的單元（hue.g）才用
+ tint=(t,hue)=>t.replace(hue?RegExp((hue.g?GW.source+'|':'')+KW.source+'|'+FW.source,'g'):RegExp(FW.source,'g'),m=>ink(/^重力[加場]/.test(m)?'a':/合力/.test(m)?'r':/^加/.test(m)?'a':/^速/.test(m)?'v':/^位/.test(m)?'x':'f',m));
 // 簡諧運動的圖：位移 x、速度 v、加速度 a、力 F 各一種顏色，式子也照著上色
 const HUE={x:'x',v:'v',a:'a',F:'f'};
 const carOn=(x,y,q)=>`<g transform="translate(${x} ${y}) rotate(${-q}) scale(1.15)" class="cargo"><rect x="-34" y="-10" width="16" height="11" rx="3" class="dkf"/><rect x="18" y="-10" width="16" height="11" rx="3" class="dkf"/><path d="M-40 -8V-24Q-40 -30 -33 -30H-28L-22 -48H22L28 -30H33Q40 -30 40 -24V-8z" class="car"/><path d="M-22 -31L-17 -44H17L22 -31z" class="win"/><rect x="-36" y="-24" width="10" height="6" class="lamp"/><rect x="26" y="-24" width="10" height="6" class="lamp"/></g>`;
