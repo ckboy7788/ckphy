@@ -11,6 +11,6 @@ function tex(s,block,hue){const hc=c=>hue&&hue[c]?` class="m${hue[c]}"`:'',plain
   if(/[0-9]/.test(x))return`<mn>${x}</mn>`;if(/[A-Za-zα-ω]/.test(x))return`<mi${hc(x)}>${x}</mi>`;if(x==="'")return'<mi>′</mi>';return`<mo${/[()|]/.test(x)?' stretchy="false"':''}>${x==='-'?'−':x}</mo>`}
  function seq(end){let o='',fn=0;while(i<t.length&&t[i]!==end){if(!t[i].trim()){i++;continue}const f=FN.includes(t[i].slice(1));let a=atom(),b,p;for(;;){ws();if(t[i]==='_'){i++;b=grp()}else if(t[i]==='^'){i++;p=grp()}else break}
   if(fn&&!/^<mo/.test(a))a='<mspace width=".17em"></mspace>'+a;else if(f&&o&&!/<\/mo>$/.test(o))o+='<mspace width=".17em"></mspace>';fn=f;
-  o+=b&&p?lift('msubsup',a,b+p):b?/>lim</.test(a)?`<munder>${a}${plain(b)}</munder>`:lift('msub',a,b):p?lift('msup',a,p):a}return o}
+  o+=b&&p?lift('msubsup',a,plain(b)+p):b?/>lim</.test(a)?`<munder>${a}${plain(b)}</munder>`:lift('msub',a,plain(b)):p?lift('msup',a,p):a}return o}
  const r=seq();if(i<t.length)throw Error('括號不合：'+s);return`<math${block?' display="block"':' displaystyle="true"'}>${r}</math>`}
 if(typeof module!=='undefined')module.exports={tex};
