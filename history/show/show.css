@@ -1,0 +1,24 @@
+/* 科學史「老師跟你說」：沿用展示播放的版面，圖框改成暗場，板書用老師原稿的藍筆、紅筆 */
+:root{--pb:light-dark(#1d3fae,#9db8ff);--pr:light-dark(#bf1f3f,#ff93a6)}
+#unit nav{display:none}#fig{background:#0f1d2b!important;border-radius:16px}#sc text{font-family:Huninn,"Noto Sans TC",sans-serif}#out{display:none}
+#left .who{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:0 0 .8em}.who span{display:flex}.who img+img{margin-left:-1em}.who img{width:5.4em;height:5.4em;border-radius:50%;object-fit:cover;border:4px solid #b85a0c;background:#eee}.who b{font:400 1.4em/1.3 Huninn,"Noto Sans TC",sans-serif}
+#left .who p{margin:0;line-height:1.5;font-size:1.15em}#left .b,#left .r{font-family:"LXGW WenKai TC","Noto Sans TC",serif;font-weight:700}#left .b{color:var(--pb)}#left .r{color:var(--pr)}
+#left .pen{margin:0 0 .8em;font-size:1.2em;line-height:1.6}#left .pen.p{color:light-dark(#b34700,#ffb054)}#left .pen.w{color:light-dark(#0f62c0,#7db8ff)}
+#left h4{font-size:1.35em!important}
+@media(max-width:860px){.who img{width:3.4em;height:3.4em;border-width:3px}#left .who{gap:12px;margin-bottom:.5em}#left .pen{margin-bottom:.5em}.lec #fig svg{max-height:36dvh}}
+
+/* 小人物的舞台：說話的人會動，對話框的尖角指向他；沒人說話時是 CK師旁白 */
+#say{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:end}#castL,#castR{display:flex;gap:4px;align-items:flex-end}
+.chr{margin:0;text-align:center;transition:opacity .3s}.chr svg{display:block;height:clamp(100px,17.5vh,200px);width:auto;overflow:visible;transform-origin:50% 100%}.chr .flip{transform:none}.chr figcaption{border:0;margin:2px 0 0;padding:0;font:400 16px/1.3 Huninn,"Noto Sans TC",sans-serif;color:var(--ink);white-space:nowrap}
+.chr.quiet{opacity:.55}.chr .mou{transform:scaleY(.35);transform-box:fill-box;transform-origin:50% 50%}.chr .eye{animation:bk 4.3s infinite;transform-box:fill-box;transform-origin:50% 50%}.chr:nth-child(2) .eye{animation-delay:1.4s}
+.chr.talk{opacity:1}.chr.talk svg{animation:hop .7s ease-in-out infinite}.chr.talk .mou{animation:mo .32s ease-in-out infinite alternate}.chr.talk .hnd{animation:wv .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:90% 20%}.chr.in{animation:en .6s ease-out}
+.rdy .chr *{animation-play-state:paused!important}
+@keyframes hop{50%{transform:translateY(-5px) scale(1.02)}}@keyframes mo{from{transform:scaleY(.3)}to{transform:scaleY(1.25)}}@keyframes wv{to{transform:rotate(26deg)}}@keyframes bk{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}@keyframes en{from{opacity:0;transform:translateY(40px)}}
+#bub{position:relative;align-self:center;background:var(--sky);border-radius:20px;padding:12px 22px 14px;min-height:98px}#nmw{margin:0;font:400 17px/1.4 Huninn,"Noto Sans TC",sans-serif;color:var(--red);display:flex;align-items:center;gap:8px}#say #nmw img{width:34px;height:34px;display:none}#say.ck #nmw img{display:block}
+#say #sub{background:none;padding:0;min-height:0;border-radius:0}#say #sub::before{display:none}#bub::before{content:"";position:absolute;top:56%;border:12px solid transparent;display:none}[data-side=lt] #bub::before{display:block;left:-23px;border-right-color:var(--sky)}[data-side=rt] #bub::before{display:block;right:-23px;border-left-color:var(--sky)}
+#note{margin:0;font-size:14px;color:var(--soft)}#bar{position:relative}@media(min-width:861px){#note{position:absolute;right:0;bottom:10px}.show #nmw{font-size:clamp(17px,1.3vw,24px)}#left .who{margin-bottom:.55em}#left .pen{margin-bottom:.5em}}
+@media(max-width:860px){#say{grid-template-columns:1fr 1fr;gap:6px 12px}#bub{grid-column:1/-1;grid-row:1;padding:8px 14px;min-height:112px}#castR{justify-content:flex-end}.chr svg{height:92px}.chr figcaption{font-size:14px}.lec #say #sub{min-height:0;font-size:18px;line-height:1.5}[data-side] #bub::before{top:auto!important;bottom:-23px;left:calc(var(--tx) - 12px)!important;right:auto!important;border-color:var(--sky) transparent transparent!important}.lec #fig svg{max-height:29dvh}#note{font-size:13px;text-align:center}.lec #room{min-height:700px}}
+@media(max-width:860px) and (max-height:760px){.chr svg{height:74px}.lec #fig svg{max-height:25dvh}#bub{min-height:96px}.lec #say #sub{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.chr,.chr *{animation:none!important}}
+#room{position:relative}@media(min-width:861px){#note{right:max(18px,3vw)}}
+#unit{display:none}
