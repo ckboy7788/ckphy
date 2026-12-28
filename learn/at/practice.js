@@ -832,31 +832,31 @@ const PRACTICE={
 "a": "C",
 "sol": "<p><span class=\"mt\"><math displaystyle=\"true\"><mi>P</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>m</mi><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>9</mn></mrow></msup><mo>×</mo><mn>9.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>16</mn></mrow></msup><mo>=</mo><mn>1.8</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>26</mn></mrow></msup></math></span>（W）。</p>"
 },
-"能-071": {
+"補-027": {
 "kind": "multi",
-"q": "<p>下列有關「核融合」的敘述哪些正確？（應選3項）</p>",
+"q": "<p>科學家建造環形裝置，讓氘與氚進行核融合，產生氦原子核與中子。下列敘述哪些正確？</p>",
 "op": [
-"核融合需要高溫下才能進行",
-"太陽的核融合是以質子為燃料，而<i>α</i>粒子為主要生成物",
-"核融合所需的燃料如氘可從海水中取得",
-"核融合產生的高放射性廢料問題比核分裂嚴重",
-"反應物的分布範圍要廣，才能使核融合的機率提高"
+"需要極高的溫度，原子核才有足夠的動能克服彼此的靜電斥力",
+"生成物的總質量大於反應物的總質量",
+"用磁場約束高溫的電漿，可以避免電漿接觸器壁",
+"目前商業運轉的核能電廠都使用這種反應",
+"太陽的能量也來自核融合"
 ],
-"a": "ABC",
-"sol": "<p>(A)○：質子的溫度高達約10<sup>8</sup>K時，才具有可克服兩原子核間庫侖排斥力所需之能量，進而融合　(B)○：太陽中核融合反應的總反應式為：<img class=\"eq\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1Njk2IDU0NCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+PGcgZmlsbD0iIzExMSIgc3Ryb2tlPSJub25lIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLFRpbm9zLExpYmVyYXRpb24gU2VyaWYsQ2FtYnJpYSBNYXRoLHNlcmlmIj48dGV4dCB4PSIyNTEgMTE3MCAyMjU2IDMyNDciIHk9IjIyNiIgZm9udC1zaXplPSIyMDQiPjE0MDA8L3RleHQ+PHRleHQgeD0iMjUxIDExNzAgMjI1MiAzMjI3IiB5PSI0NzQiIGZvbnQtc2l6ZT0iMjA0Ij4xMjEwPC90ZXh0Pjx0ZXh0IHg9IjU5IDM3OCAxMzEzIDE1NjUgMjA0NSAzMDE2IDM4NDkgNDU0MyA0NzE5IDQ4OTUgNTIwOCA1MzYxIiB5PSIzODQiIGZvbnQtc2l6ZT0iMzUyIj40SEhlMjIyMjVNZVY8L3RleHQ+PHRleHQgeD0iMjM3MyAzMzY0IiB5PSIzODQiIGZvbnQtc2l6ZT0iMzUyIiBmb250LXN0eWxlPSJpdGFsaWMiPmV2PC90ZXh0Pjx0ZXh0IHg9IjQwMTQiIHk9IjM4NCIgZm9udC1zaXplPSIzNTIiIGZvbnQtc3R5bGU9Iml0YWxpYyI+zrM8L3RleHQ+PHRleHQgeD0iMjU0MSIgeT0iMjI2IiBmb250LXNpemU9IjIwNCI+KzwvdGV4dD48dGV4dCB4PSI3MTQgMTc4MyAyNzU0IDM1ODcgNDI4MSIgeT0iMzg0IiBmb250LXNpemU9IjM1MiI+4oaSKysrKzwvdGV4dD48L2c+PC9zdmc+\" alt=\"附圖\" style=\"width:14.750em;height:1.438em;vertical-align:-0.417em\">，故其主要反應物為質子，而<i>α</i>粒子則是生成物之一　(C)○：海水中存在大量的氘　(D)╳：核融合的反應，不會產生高放射性廢料　(E)╳：欲提高核融合反應發生的機率，要能將反應物集中在一個小範圍內，以增加它們碰撞的機率</p>"
+"a": "ACE",
+"sol": "<p>(B)×：反應放出能量，生成物的總質量較小。(D)×：目前商業運轉的核能電廠都利用核分裂。</p>"
 },
-"能-068": {
+"補-026": {
 "kind": "multi",
-"q": "<p>下列有關「核能」的敘述，哪些正確？（應選2項）</p>",
+"q": "<p>小美參觀核能發電的展覽後寫下五則筆記，哪些正確？</p>",
 "op": [
-"核能的來源是由質量轉換而成的",
-"核能電廠運作時，輻射線容易散逸到反應爐外",
-"核能電廠所用的燃料與原子彈的燃料都是鈾，故核能電廠會如原子彈一樣產生毀滅性的爆炸",
-"核能發電比火力發電更易排放溫室氣體，使環境惡化",
-"核能發電比起火力發電，最大缺點在於會產生高輻射性的核廢料"
+"鈾原子核分裂後，總質量略為減少",
+"控制棒會吸收中子，可以調節反應的快慢",
+"核能直接轉換成電流，不需要發電機",
+"反應爐運轉時，不像燃燒煤炭會排放大量二氧化碳",
+"用過的核燃料離開反應爐後，就不再有放射性"
 ],
-"a": "AE",
-"sol": "<p>(A)○：利用減少的質量，轉換為能量　(B)╳：核電廠會極盡所能避免輻射線散逸到反應爐外　(C)╳：核能電廠使用的濃縮鈾中<img class=\"eq\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzYgNTQ0IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48ZyBmaWxsPSIjMTExIiBzdHJva2U9Im5vbmUiIGZvbnQtZmFtaWx5PSJUaW1lcyBOZXcgUm9tYW4sVGlub3MsTGliZXJhdGlvbiBTZXJpZixDYW1icmlhIE1hdGgsc2VyaWYiPjx0ZXh0IHg9IjU5IDE2MSAyNjMiIHk9IjIyNiIgZm9udC1zaXplPSIyMDQiPjIzNTwvdGV4dD48dGV4dCB4PSIxNTMgMjU1IiB5PSI0NzIiIGZvbnQtc2l6ZT0iMjA0Ij45MjwvdGV4dD48dGV4dCB4PSI0MDUiIHk9IjM4NCIgZm9udC1zaXplPSIzNTIiPlU8L3RleHQ+PC9nPjwvc3ZnPg==\" alt=\"附圖\" style=\"width:2.000em;height:1.438em;vertical-align:-0.417em\">的濃度約3～5％，而原子彈則需將<img class=\"eq\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzYgNTQ0IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48ZyBmaWxsPSIjMTExIiBzdHJva2U9Im5vbmUiIGZvbnQtZmFtaWx5PSJUaW1lcyBOZXcgUm9tYW4sVGlub3MsTGliZXJhdGlvbiBTZXJpZixDYW1icmlhIE1hdGgsc2VyaWYiPjx0ZXh0IHg9IjU5IDE2MSAyNjMiIHk9IjIyNiIgZm9udC1zaXplPSIyMDQiPjIzNTwvdGV4dD48dGV4dCB4PSIxNTMgMjU1IiB5PSI0NzIiIGZvbnQtc2l6ZT0iMjA0Ij45MjwvdGV4dD48dGV4dCB4PSI0MDUiIHk9IjM4NCIgZm9udC1zaXplPSIzNTIiPlU8L3RleHQ+PC9nPjwvc3ZnPg==\" alt=\"附圖\" style=\"width:2.000em;height:1.438em;vertical-align:-0.417em\">的濃度提高到90～95％以上，因此核電廠不會像原子彈般產生毀滅性的爆炸　(D)╳：火力發電燃燒煤和原油，產生大量的溫室氣體（如CO<sub>2</sub>）。相較之下，核能發電較無此問題　(E)○：承(D)，核能發電比起火力發電，最大的缺點即核廢料的問題</p>"
+"a": "ABD",
+"sol": "<p>(C)×：核分裂放出的能量先把水加熱成蒸汽，再推動渦輪機帶動發電機。(E)×：用過的核燃料仍有很強的放射性，必須妥善保存。</p>"
 },
 "講-1933": {
 "kind": "single",
