@@ -76,7 +76,7 @@ rough:{side:1,cmp:1,hue:HE,h:240,on(k,s){s.c=0},ctl:[{k:'h',n:'出發的高度 h
   return{svg:g,out:[['原來的力學能',E.toFixed(0)+' J','E=mgh'],['滑行距離 d',f1(D,1)+' m','d=\\frac{h}{\\mu_k}'],['產生的熱能',Q.toFixed(0)+' J','f_kd']],say:c<1?'坡道是光滑的，重力位能變成動能，力學能不變。':b<1?'動摩擦力作負功，動能逐漸變成熱能。':'物體停止，原來的力學能全部變成熱能。質量 1.0 kg，g 取 10 m/s²。'}}},
 loop:{side:1,cmp:1,hue:HE,h:256,on(k,s){s.st=null},ctl:[{k:'v',n:'最低點的初速',u:'m/s',min:3,max:9,step:.1,v:7.5}],
  // th 從最低點逆時針量；離開軌道後改成拋物線
- step(s,dt){if(!s.st)s.st={th:0,w:s.v,f:0,t:0};const q=s.st;dt*=.45;if(q.f){if(q.L){q.L+=dt;if(q.L>.5)s.st=null;return}q.x+=q.vx*dt;q.y+=q.vy*dt-5*dt*dt;q.vy-=10*dt;const r=Math.hypot(q.x,q.y);if(r>=1&&q.x*q.vx>0){q.x/=r;q.y/=r;q.L=.001}return}
+ step(s,dt){if(!s.st)s.st={th:0,w:s.v,f:0,t:0};const q=s.st;dt*=.45;if(q.f){if(q.L){q.L+=dt;if(q.L>.5)s.st=null;return}q.x+=q.vx*dt;q.y+=q.vy*dt-5*dt*dt;q.vy-=10*dt;const r=Math.hypot(q.x,q.y);if(r>=1&&(q.y<0||q.x*q.vx>0)){q.x/=r;q.y/=r;q.L=.001}return}
   for(let i=0;i<10;i++){const d=dt/10;q.w-=10*Math.sin(q.th)*d/2;q.th+=q.w*d;q.w-=10*Math.sin(q.th)*d/2;const N=q.w*q.w+10*Math.cos(q.th);if(N<0&&s.v*s.v<49.9){q.f=1;q.t=0;q.x=Math.sin(q.th);q.y=-Math.cos(q.th);q.vx=q.w*Math.cos(q.th);q.vy=q.w*Math.sin(q.th);return}}if(s.v*s.v>=49.9){const e=s.v*s.v-20*(1-Math.cos(q.th));q.w=Math.sqrt(Math.max(e,.01))}},
  draw(s){const q=s.st||{th:.9,f:0,w:Math.sqrt(Math.max(0,s.v*s.v-20*(1-Math.cos(.9))))},cx=180,cy=126,R=104,x=q.f?q.x:Math.sin(q.th),y=q.f?q.y:-Math.cos(q.th),px=cx+x*(R-10),py=cy-y*(R-10),v2=s.v*s.v,full=v2>=49.9,osc=v2<=20.05;
   let g=ball(cx,cy,R,'gl').replace('class="gl"','class="gl" style="fill:none;stroke-width:4"')+ball(cx,cy,3,'dk')+seg2(cx-R,cy,cx+R,cy,'gl thin dash')+T(cx,cy+18,'圓心','sm');
