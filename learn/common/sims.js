@@ -28,7 +28,8 @@ const ink=(c,h)=>`<span class="k${c}">${h}</span>`,FW=/(?:向心)?合力(?: ΣF|
  GW=/重力(?:加速度|場強度|場)(?: g)?|(?:引力|重量)(?: [FW](?![a-z]))?/, // 有重力場的單元（hue.g）才用
  HW=/(?:平衡溫度|末溫|溫度|升高的溫度)(?: Δ?[tT](?![a-z]))?|熱量(?: Q)?/g, // 熱學的單元（hue.Q）：溫度紅、熱量紫
  MW=/角動量(?: L)?|(?:總)?動量(?!變化)(?: p[₁₂]?)?|衝量(?: J)?|速率(?: v[₁₂]?)?|(?<![角加])速度(?: v)?|張力(?: T)?|力矩(?: τ)?|平均作用力(?: F)?/g, // 動量與角動量的單元（hue.p）：動量綠、衝量和力紫
- tint=(t,hue)=>hue?.p?t.replace(MW,m=>ink(/動量/.test(m)?'x':/^速/.test(m)?'v':'f',m)):hue?.Q?t.replace(HW,m=>ink(m[0]==='熱'?'f':'a',m)):t.replace(hue?RegExp((hue.g?GW.source+'|':'')+KW.source+'|'+FW.source,'g'):RegExp(FW.source,'g'),m=>ink(/^重力[加場]/.test(m)?'a':/合力/.test(m)?'r':/^加/.test(m)?'a':/^速/.test(m)?'v':/^位/.test(m)?'x':'f',m));
+ EW=/動能(?: K)?|(?:重力|彈性)?位能(?: U)?|力學能(?: E)?|熱能|(?<!角)速率(?: v[₁₂₀]?)?|(?<![角加])速度(?: v)?|張力(?: T)?|正向力(?: N)?|(?<!作)功(?![率能])(?: W)?/g, // 功與能量的單元（hue.K）：動能藍、位能綠、力學能橘、熱能紅、力和功紫
+ tint=(t,hue)=>hue?.K?t.replace(EW,m=>ink(/動能|^速/.test(m)?'v':/位能/.test(m)?'x':/^力學/.test(m)?'r':/^熱/.test(m)?'a':'f',m)):hue?.p?t.replace(MW,m=>ink(/動量/.test(m)?'x':/^速/.test(m)?'v':'f',m)):hue?.Q?t.replace(HW,m=>ink(m[0]==='熱'?'f':'a',m)):t.replace(hue?RegExp((hue.g?GW.source+'|':'')+KW.source+'|'+FW.source,'g'):RegExp(FW.source,'g'),m=>ink(/^重力[加場]/.test(m)?'a':/合力/.test(m)?'r':/^加/.test(m)?'a':/^速/.test(m)?'v':/^位/.test(m)?'x':'f',m));
 // 簡諧運動的圖：位移 x、速度 v、加速度 a、力 F 各一種顏色，式子也照著上色
 const HUE={x:'x',v:'v',a:'a',F:'f'};
 const carOn=(x,y,q)=>`<g transform="translate(${x} ${y}) rotate(${-q}) scale(1.15)" class="cargo"><rect x="-34" y="-10" width="16" height="11" rx="3" class="dkf"/><rect x="18" y="-10" width="16" height="11" rx="3" class="dkf"/><path d="M-40 -8V-24Q-40 -30 -33 -30H-28L-22 -48H22L28 -30H33Q40 -30 40 -24V-8z" class="car"/><path d="M-22 -31L-17 -44H17L22 -31z" class="win"/><rect x="-36" y="-24" width="10" height="6" class="lamp"/><rect x="26" y="-24" width="10" height="6" class="lamp"/></g>`;
