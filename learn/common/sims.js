@@ -5,7 +5,7 @@ const W=360,PI=Math.PI,rad=d=>d*PI/180,f1=(x,n=1)=>x.toFixed(n);
 // 物理量代號：文字裡寫 {T}、{F|c}（下標）、{m g}，最後一個字母上會畫向量箭頭
 const CW={T:.6,F:.56,N:.75,f:.36,m:.9,g:.59,v:.55,a:.58,x:.54},EM=ch=>CW[ch]||(ch===' '?.24:ch.charCodeAt(0)>0x2e80?1:.55);
 const mk=(x,y,t,cls,an='start',z=14)=>{const m=t.match(/^(.*)\{(.*?)(?:\|(.))?\}(.*)$/);if(!m)return`<text x="${x}" y="${y}" class="${cls}" text-anchor="${an}">${t}</text>`;
- const w=q=>[...q].reduce((p,c)=>p+EM(c),0)*z,[,a,b,sub='',d]=m,s=sub?.55*z*.72:0,W0=w(a)+w(b)+s+w(d),x0=+x-(an==='end'?W0:an==='middle'?W0/2:0),l=b.slice(-1),X=x0+w(a)+w(b)-EM(l)*z/2,h=y-(/[TFNf]/.test(l)?z*.96:z*.8),col=(cls.match(/\b(?:c)?([vafxr])$/)||[,'k'])[1];
+ const w=q=>[...q].reduce((p,c)=>p+EM(c),0)*z,[,a,b,sub='',d]=m,s=sub?.55*z*.72:0,W0=w(a)+w(b)+s+w(d),x0=+x-(an==='end'?W0:an==='middle'?W0/2:0),l=b.slice(-1),X=x0+w(a)+w(b)-EM(l)*z/2,h=y-(/[TFNfJL]/.test(l)?z*.96:l==='p'?z*.88:z*.8),col=(cls.match(/\b(?:c)?([vafxr])$/)||[,'k'])[1];
  return`<text x="${x0.toFixed(1)}" y="${y}" class="${cls}">${a}${b}${sub?`<tspan font-size="10" dy="3">${sub}</tspan>${d?`<tspan dy="-3">${d}</tspan>`:''}`:d}</text><path d="M${(X-4.5).toFixed(1)} ${h.toFixed(1)}h9m-3 -2.500l3 2.500l-3 2.500" class="ln ${col}" style="stroke-width:1.400"/>`};
 const arr=(x1,y1,x2,y2,c,lb='',dx=6,dy=4)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<3)return'';const u=(x2-x1)/L,w=(y2-y1)/L,h=Math.min(10,L*.6),bx=x2-u*h,by=y2-w*h;
  return`<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" class="ln ${c}"/><path d="M${x2} ${y2}L${bx-w*5} ${by+u*5}L${bx+w*5} ${by-u*5}z" class="hd ${c}"/>${lb?mk(x2+dx,y2+dy,lb,"lb "+c)+vecOn(x2+dx,y2+dy,lb,c):''}`};
@@ -27,7 +27,8 @@ const curve=(x0,w,y,h,f)=>{let d='';for(let i=0;i<=80;i++)d+=(i?'L':'M')+(x0+w*i
 const ink=(c,h)=>`<span class="k${c}">${h}</span>`,FW=/(?:向心)?合力(?: ΣF| F(?:<sub>.*?<\/sub>)?)?|(?:重力(?!加速度)|正向力|靜摩擦力|張力|彈力|回復力)(?: (?:mg|[NTF]))?/,KW=/(?<!重力)加速度(?: a(?:<sub>.*?<\/sub>)?)?|(?<![角加])速度(?: v(?:<sub>.*?<\/sub>)?)?|速率(?: v(?:<sub>.*?<\/sub>)?)?|位移(?: x)?|位置 x/,
  GW=/重力(?:加速度|場強度|場)(?: g)?|(?:引力|重量)(?: [FW](?![a-z]))?/, // 有重力場的單元（hue.g）才用
  HW=/(?:平衡溫度|末溫|溫度|升高的溫度)(?: Δ?[tT](?![a-z]))?|熱量(?: Q)?/g, // 熱學的單元（hue.Q）：溫度紅、熱量紫
- tint=(t,hue)=>hue?.Q?t.replace(HW,m=>ink(m[0]==='熱'?'f':'a',m)):t.replace(hue?RegExp((hue.g?GW.source+'|':'')+KW.source+'|'+FW.source,'g'):RegExp(FW.source,'g'),m=>ink(/^重力[加場]/.test(m)?'a':/合力/.test(m)?'r':/^加/.test(m)?'a':/^速/.test(m)?'v':/^位/.test(m)?'x':'f',m));
+ MW=/角動量(?: L)?|(?:總)?動量(?!變化)(?: p[₁₂]?)?|衝量(?: J)?|速率(?: v[₁₂]?)?|(?<![角加])速度(?: v)?|張力(?: T)?|力矩(?: τ)?|平均作用力(?: F)?/g, // 動量與角動量的單元（hue.p）：動量綠、衝量和力紫
+ tint=(t,hue)=>hue?.p?t.replace(MW,m=>ink(/動量/.test(m)?'x':/^速/.test(m)?'v':'f',m)):hue?.Q?t.replace(HW,m=>ink(m[0]==='熱'?'f':'a',m)):t.replace(hue?RegExp((hue.g?GW.source+'|':'')+KW.source+'|'+FW.source,'g'):RegExp(FW.source,'g'),m=>ink(/^重力[加場]/.test(m)?'a':/合力/.test(m)?'r':/^加/.test(m)?'a':/^速/.test(m)?'v':/^位/.test(m)?'x':'f',m));
 // 簡諧運動的圖：位移 x、速度 v、加速度 a、力 F 各一種顏色，式子也照著上色
 const HUE={x:'x',v:'v',a:'a',F:'f'};
 const carOn=(x,y,q)=>`<g transform="translate(${x} ${y}) rotate(${-q}) scale(1.15)" class="cargo"><rect x="-34" y="-10" width="16" height="11" rx="3" class="dkf"/><rect x="18" y="-10" width="16" height="11" rx="3" class="dkf"/><path d="M-40 -8V-24Q-40 -30 -33 -30H-28L-22 -48H22L28 -30H33Q40 -30 40 -24V-8z" class="car"/><path d="M-22 -31L-17 -44H17L22 -31z" class="win"/><rect x="-36" y="-24" width="10" height="6" class="lamp"/><rect x="26" y="-24" width="10" height="6" class="lamp"/></g>`;
