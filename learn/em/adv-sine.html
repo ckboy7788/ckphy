@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>正弦電動勢的細節｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：正弦電動勢的細節。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln3" data-unit="em-adv-sine">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b1">回到「交流發電機」</a><p class="no">進階思考</p><h1>正弦電動勢的細節</h1><p class="lead">為什麼餘弦的變化率是正弦？平均電動勢怎麼算？家裡的 110 V 指的是什麼？</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#deriv">餘弦的變化率為什麼是正弦？</a></li><li><a href="#avg">平均電動勢是多少？</a></li><li><a href="#rms">家裡的 110 V 是最大值嗎？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="deriv"><header class="h1"><h2>餘弦的變化率為什麼是正弦？</h2><p>看圓周運動</p></header>
+<p>想像一個點在半徑是 1 的圓上，以角速度 <math displaystyle="true"><mi>ω</mi></math> 轉動。它的水平位置是 <span class="nb"><math displaystyle="true"><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mi>ω</mi><mi>t</mi></math>，</span>速率是 <span class="nb"><math displaystyle="true"><mi>ω</mi></math>，</span>方向沿著切線。</p>
+<p>速度的<strong>水平分量</strong>是 <span class="nb"><math displaystyle="true"><mo>−</mo><mi>ω</mi><mspace width=".17em"></mspace><mi mathvariant="normal">sin</mi><mspace width=".17em"></mspace><mi>ω</mi><mi>t</mi></math>。</span>水平位置的變化率，就是水平速度，所以</p>
+<div class="eq" id="eq-n1"><div><math display="block"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo stretchy="false">(</mo><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>ω</mi><mspace width=".17em"></mspace><mi mathvariant="normal">sin</mi><mspace width=".17em"></mspace><mi>ω</mi><mi>t</mi></math></div><span>(1)</span></div>
+<p>代入法拉第感應定律，負號和負號抵消：</p>
+<div class="eq" id="eq-n2"><div><math display="block"><mi class="ma">ε</mi><mo>=</mo><mo>−</mo><mi>N</mi><mi class="mx">B</mi><mi>A</mi><mo>×</mo><mo stretchy="false">(</mo><mo>−</mo><mi>ω</mi><mspace width=".17em"></mspace><mi mathvariant="normal">sin</mi><mspace width=".17em"></mspace><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>N</mi><mi class="mx">B</mi><mi>A</mi><mi>ω</mi><mspace width=".17em"></mspace><mi mathvariant="normal">sin</mi><mspace width=".17em"></mspace><mi>ω</mi><mi>t</mi></math></div><span>(2)</span></div>
+<p>這和等速圓周運動投影成簡諧運動，是同一個道理。</p>
+</section><section class="chap c2" id="avg"><header class="h1"><h2>平均電動勢是多少？</h2><p>用磁通量的改變</p></header>
+<p>由線圈面垂直於磁場，轉到平行於磁場，花了四分之一週期，<span class="nb"><math displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn><mi>ω</mi></mrow></mfrac></math>，</span>磁通量由 <math displaystyle="true"><mi class="mx">B</mi><mi>A</mi></math> 變成 0：</p>
+<div class="eq" id="eq-n3"><div><math display="block"><mover accent="true" class="ma"><mrow><mi>ε</mi></mrow><mo stretchy="true">‾</mo></mover><mo>=</mo><mfrac><mrow><mi>N</mi><mi class="mx">B</mi><mi>A</mi></mrow><mrow><mi>π</mi><mo>/</mo><mo stretchy="false">(</mo><mn>2</mn><mi>ω</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>π</mi></mrow></mfrac><msub class="ma"><mrow><mi>ε</mi></mrow><mrow><mi>m</mi></mrow></msub></math></div><span>(3)</span></div>
+<p>大約是最大值的 0.64 倍，不是 0.5 倍。如果轉<strong>一整圈</strong>，磁通量回到原來的值，平均電動勢是<strong>零</strong>。</p>
+<div class="ex"><p class="tag">例題 1　<b>半圈和四分之一圈</b></p><p>由線圈面垂直於磁場的位置開始轉半圈，平均電動勢是 <math displaystyle="true"><msub class="ma"><mrow><mi>ε</mi></mrow><mrow><mi>m</mi></mrow></msub></math> 的幾倍？</p><p class="idea"><b>怎麼想</b>磁通量由 <math displaystyle="true"><mi class="mx">B</mi><mi>A</mi></math> 變成 <span class="nb"><math displaystyle="true"><mo>−</mo><mi class="mx">B</mi><mi>A</mi></math>，</span>時間是半個週期。</p><details><summary>看解答</summary><p><math displaystyle="true"><mover accent="true" class="ma"><mrow><mi>ε</mi></mrow><mo stretchy="true">‾</mo></mover><mo>=</mo><mfrac><mrow><mn>2</mn><mi>N</mi><mi class="mx">B</mi><mi>A</mi></mrow><mrow><mi>π</mi><mo>/</mo><mi>ω</mi></mrow></mfrac></math><wbr><span class="nb"><math displaystyle="true"><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>π</mi></mrow></mfrac><msub class="ma"><mrow><mi>ε</mi></mrow><mrow><mi>m</mi></mrow></msub></math>，</span>和轉四分之一圈相同。</p></details></div>
+</section><section class="chap c3" id="rms"><header class="h1"><h2>家裡的 110 V 是最大值嗎？</h2><p>有效值</p></header>
+<figure id="fig-rms"><div class="sim" data-sim="rms"></div><figcaption><b>圖 1</b>　上圖是電壓，下圖是電阻的功率。虛線是平均的功率。<span class="do"><b>動手做</b>改變最大電壓，看和它同樣熱的直流電壓。</span></figcaption></figure>
+<p>交流電的電壓一直在變，用平均值會得到零，沒有用處。所以改問：<strong>它讓電阻發熱的效果，相當於幾伏特的直流電？</strong>這個電壓稱為<strong>有效值</strong>。</p>
+<p>功率是 <span class="nb"><math displaystyle="true"><mfrac><mrow><msup><mrow><mi>V</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>R</mi></mrow></mfrac></math>，</span>而 <math displaystyle="true"><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mspace width=".17em"></mspace><mi>ω</mi><mi>t</mi></math> 的平均是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>，</span>所以</p>
+<div class="eq" id="eq-n4"><div><math display="block"><msub><mrow><mi>V</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>V</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac></math></div><span>(4)</span></div>
+<p>插座的 110 V 是有效值，最大電壓大約是 <math displaystyle="true"><mn>110</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>≈</mo><mn>156</mn></math> V。題目沒有特別說明時，交流電的電壓和電流都是指有效值。變壓器的式子用有效值或最大值都可以，因為比例相同。</p>
+<details class="pr"><summary><b>練習 3 題</b><span class="dn">點開作答</span></summary><div class="qs" data-q="講-3346 講-3350 講-1684"></div><p class="more">想練更多題，到<a href="https://ckboy7788.github.io/shiban-sect/" target="_blank" rel="noopener">格物仙境</a>登入，去考驗塔。</p></details></section>
+<p class="more"><a href="index.html#b1">讀完了，回到「交流發電機」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-em.js"></script><script src="practice.js"></script><script src="../common/app.js"></script>
+</body></html>

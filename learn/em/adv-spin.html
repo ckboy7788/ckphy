@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>轉動的棒和圓盤｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：轉動的棒和圓盤。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln3" data-unit="em-adv-spin">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#a3">回到「動生電動勢」</a><p class="no">進階思考</p><h1>轉動的棒和圓盤</h1><p class="lead">棒繞著一端轉動時，愈外面的點跑得愈快。電動勢要用平均的速度來算。法拉第最早的發電機，就是一個轉動的銅盤。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#rod">每一點的速度不同，電動勢怎麼算？</a></li><li><a href="#disk">一個金屬圓盤能當發電機嗎？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="rod"><header class="h1"><h2>每一點的速度不同，電動勢怎麼算？</h2><p>用平均速度</p></header>
+<figure id="fig-rodspin"><div class="sim" data-sim="rodspin"></div><figcaption><b>圖 1</b>　磁場穿入紙面，棒繞著 O 點逆時針轉動。藍色箭頭是各點的速度。<span class="do"><b>動手做</b>改變角速度和棒長，看電動勢怎麼變。</span></figcaption></figure>
+<p>長 <math displaystyle="true"><mi>ℓ</mi></math> 的棒繞一端轉動，角速度是 <span class="nb"><math displaystyle="true"><mi>ω</mi></math>。</span>離轉軸 <math displaystyle="true"><mi>r</mi></math> 的點，速度是 <span class="nb"><math displaystyle="true"><mi>r</mi><mi>ω</mi></math>。</span>由轉軸到外端，速度由 0 均勻增加到 <span class="nb"><math displaystyle="true"><mi>ℓ</mi><mi>ω</mi></math>，</span>平均是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ℓ</mi><mi>ω</mi></math>。</span></p>
+<div class="eq" id="eq-s1"><div><math display="block"><mi class="ma">ε</mi><mo>=</mo><mi>ℓ</mi><mo>×</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ℓ</mi><mi>ω</mi><mo>×</mo><mi class="mx">B</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi class="mx">B</mi><mi>ω</mi><msup><mrow><mi>ℓ</mi></mrow><mrow><mn>2</mn></mrow></msup></math></div><span>(1)</span></div>
+<p>用磁通量想，結果相同。棒轉一圈掃過的面積是 <span class="nb"><math displaystyle="true"><mi>π</mi><msup><mrow><mi>ℓ</mi></mrow><mrow><mn>2</mn></mrow></msup></math>，</span>花的時間是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mi>ω</mi></mrow></mfrac></math>：</span></p>
+<div class="eq" id="eq-s2"><div><math display="block"><mi class="ma">ε</mi><mo>=</mo><mfrac><mrow><mi class="mx">B</mi><mi>π</mi><msup><mrow><mi>ℓ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>π</mi><mo>/</mo><mi>ω</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi class="mx">B</mi><mi>ω</mi><msup><mrow><mi>ℓ</mi></mrow><mrow><mn>2</mn></mrow></msup></math></div><span>(2)</span></div>
+<div class="warn"><b>容易弄錯的地方</b><p>電動勢和長度的<strong>平方</strong>成正比。棒長變成 2 倍，電動勢變成 4 倍。</p></div>
+<div class="ex"><p class="tag">例題 1　<b>棒的兩段</b></p><p>長 0.40 m 的金屬棒，在 0.50 T 的磁場中繞一端轉動，角速度 20 rad/s，轉動面和磁場垂直。(1) 兩端的電動勢是多少？(2) 棒的中點和外端之間是多少？</p><p class="idea"><b>怎麼想</b>由轉軸量起，先求全長，再減去靠近轉軸的一半。</p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><mi class="ma">ε</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>×</mo><mn>0.50</mn><mo>×</mo><mn>20</mn><mo>×</mo><msup><mrow><mn>0.40</mn></mrow><mrow><mn>2</mn></mrow></msup></math><wbr><math displaystyle="true"><mo>=</mo><mn>0.80</mn></math> V。</p><p>(2) 靠近轉軸的一半是 <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>×</mo><mn>0.80</mn><mo>=</mo><mn>0.20</mn></math> V，所以外側的一半是 <math displaystyle="true"><mn>0.60</mn></math> V。</p></details></div>
+<p>如果轉軸在棒的<strong>正中央</strong>，兩端和中心的電位差相同，所以兩端之間的電位差是零。</p>
+</section><section class="chap c2" id="disk"><header class="h1"><h2>一個金屬圓盤能當發電機嗎？</h2><p>法拉第圓盤</p></header>
+<p>把銅圓盤想成許多根由圓心向外的棒，全部並聯在一起。圓盤在磁場中轉動，圓心和邊緣之間就有固定的電動勢 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi class="mx">B</mi><mi>ω</mi><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></math>，</span><math displaystyle="true"><mi>r</mi></math> 是圓盤的半徑。</p>
+<p>用兩個電刷，一個接圓心，一個接邊緣，就能得到<strong>方向不變</strong>的直流電。1831 年法拉第做的這個裝置，是最早的發電機。</p>
+<p>它的電壓很低，因為等於只有一匝。實用的發電機改用許多匝的線圈，電動勢才夠大。</p></section>
+<p class="more"><a href="index.html#a3">讀完了，回到「動生電動勢」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-em.js"></script><script src="../common/app.js"></script>
+</body></html>
