@@ -1,5 +1,5 @@
 const LS=[];
-// 週期運動「老師來教你」共用的畫圖工具。每堂課用 LS.push({...}) 加入，sec 是講義的小節代碼，順序照檔名
+// 「老師來教你」各單元共用的畫圖工具（make.js 會放在每個單元的課程前面）。每堂課用 LS.push({...}) 加入，sec 是講義的小節代碼，順序照檔名
 const pt=(c,r,p)=>[c[0]+r*Math.cos(p),c[1]-r*Math.sin(p)],tan=p=>[-Math.sin(p),-Math.cos(p)],ez=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},mix=(a,b,k)=>a+(b-a)*k;
 const auto=(c,r,p,g='',z=1)=>{const [x,y]=pt(c,r,p),d=tan(p);return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(d[1],d[0])*180/PI).toFixed(1)}) scale(${z})" class="${g}"><rect x="-13" y="-7.500" width="26" height="15" rx="4" class="kar"/><rect x="2" y="-5.500" width="5" height="11" rx="1.500" class="kwin"/><rect x="-10" y="-5" width="3" height="10" rx="1" class="kwin"/></g>`};
 const ring=(c,r,w=13)=>`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" class="rd" style="stroke-width:${2*w}"/><circle cx="${c[0]}" cy="${c[1]}" r="${r+w}" class="c1"/><circle cx="${c[0]}" cy="${c[1]}" r="${r-w}" class="c1"/><circle cx="${c[0]}" cy="${c[1]}" r="${r}" class="c2"/>`;
@@ -406,4 +406,5 @@ LS.push(
   if(k==='lift')return box(90,1,14,'加速上升')+box(290,-1,5,'加速下降')+T(90,284,'等效 g＋a，較快','bd')+T(290,284,'等效 g−a，較慢','bd');
   if(k==='try'){const T1=2*PI*Math.sqrt(s.l/s.g);s.p=(s.p||0)+dt*2*PI/T1;return{svg:pen(200,24,20+s.l*110,rad(10)*Math.cos(s.p),10)+T(385,28,s.g===9.8?'地球':'月球','bd','end'),out:val([,'週期 T',T1.toFixed(2)+' s'],['a','重力加速度 g',s.g+' m/s²'])}}
   return box(200,s.ans?-1:0,s.ans?5:9.8,s.ans?'加速下降，等效 g−a':'加速下降')}});
+const GO={"p1a":[[[0,3]],[[0,10]]],"p1b":[[[0,4]]],"p1c":[[[0,16]]],"p2a":[[[0,8]]],"p2b":[[[0,10]],[[1,20]]],"p3a":[[[0,5]],[["btn",2500]]],"p3b":[[[0,1.6]],[[0,2.25]]],"p4a":[[[0,-3]],[[1,8]]],"p5a":[[[0,14.8]],[[1,0]]],"p5b":[[[0,26],["btn",1700]],[[0,40],[1,16],["btn",1700]]],"q1a":[[[0,-8]],[[1,200]]],"q2a":[[[0,90]],[[0,180]]],"q2b":[[[0,90]],[[0,120]]],"q3a":[[[0,4]],[[1,100]]],"q4a":[[[0,10]]],"q4b":[[[0,1]],[[0,0.16]]]};LS.forEach(l=>(GO[l.id]||[]).forEach((g,i)=>l.tr.task[i].go=g));
 guide({code:'pd',book:'index.html',secs:{"p1":{"no":"一","t":"怎麼描述轉動","p":"6-1 等速圓周運動","hue":0},"p2":{"no":"二","t":"向心加速度","p":"6-1 等速圓周運動","hue":0},"p3":{"no":"三","t":"向心合力","p":"6-1 等速圓周運動","hue":0},"p4":{"no":"四","t":"曲線運動的加速度","p":"6-1 等速圓周運動","hue":0},"p5":{"no":"五","t":"車輛轉彎","p":"6-1 等速圓周運動","hue":0},"q1":{"no":"一","t":"什麼是簡諧運動","p":"6-2 簡諧運動","hue":1},"q2":{"no":"二","t":"用參考圓看簡諧運動","p":"6-2 簡諧運動","hue":1},"q3":{"no":"三","t":"彈簧的週期","p":"6-2 簡諧運動","hue":1},"q4":{"no":"四","t":"小角度單擺的週期","p":"6-2 簡諧運動","hue":1}},lessons:LS});
