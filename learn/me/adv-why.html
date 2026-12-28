@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>兩個式子怎麼來的｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：兩個式子怎麼來的。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln1" data-unit="me-adv-why">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#a4">回到「A 類評估」</a><p class="no">進階思考</p><h1>兩個式子怎麼來的</h1><p class="lead">A 類評估要除以 √n，B 類評估要除以 2√3。這兩個數字都不是隨便訂的。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#mean">為什麼是除以 √n？</a></li><li><a href="#flat">2√3 是哪裡來的？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="mean"><header class="h1"><h2>為什麼是除以 √n？</h2><p>平均會更集中</p></header>
+<p>把 <math displaystyle="true"><mi>n</mi></math> 次測量取平均，有的偏大，有的偏小，會互相抵消一部分。</p>
+<p>每一次測量的分散程度是 <span class="nb"><math displaystyle="true"><mi>s</mi></math>。</span>把 <math displaystyle="true"><mi>n</mi></math> 個互不相關的量加起來，照「平方和再開根號」的規則：</p>
+<div class="eq" id="eq-wh1"><div><math display="block"><msub><mrow><mi>u</mi></mrow><mrow><mtext>和</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msup><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msup><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mi>n</mi></mrow></msqrt><mi>s</mi></math></div><span>(1)</span></div>
+<p>平均值是總和除以 <span class="nb"><math displaystyle="true"><mi>n</mi></math>，</span>不確定度也除以 <span class="nb"><math displaystyle="true"><mi>n</mi></math>：</span></p>
+<div class="eq" id="eq-wh2"><div><math display="block"><msub><mrow><mi>u</mi></mrow><mrow><mi>A</mi></mrow></msub><mo>=</mo><mfrac><mrow><msqrt><mrow><mi>n</mi></mrow></msqrt><mi>s</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>s</mi></mrow><mrow><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mfrac></math></div><span>(2)</span></div>
+<figure id="fig-clt"><div class="sim" data-sim="clt"></div><figcaption><b>圖 1</b>　擲 n 顆骰子取平均，重複 600 次，畫出平均值出現的次數。<span class="do"><b>動手做</b>增加骰子的數目，看圖形變窄。</span></figcaption></figure>
+<p>一顆骰子時，1 到 6 出現的機會相同。骰子愈多，平均值愈集中在 3.5 附近，寬度和 <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mfrac></math> 成正比。</p>
+<div class="note"><b></b><p>標準差的分母為什麼是 <span class="nb"><math displaystyle="true"><mi>n</mi><mo>−</mo><mn>1</mn></math>？</span>因為算差值的時候，用的是<strong>這些資料自己的平均值</strong>，差值會比用真正的平均值小一點，除以 <math displaystyle="true"><mi>n</mi><mo>−</mo><mn>1</mn></math> 可以補回來。只有一個數據時，<span class="nb"><math displaystyle="true"><mi>n</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>，</span>算不出分散程度，也很合理。</p></div>
+<details class="pr"><summary><b>練習 2 題</b><span class="dn">點開作答</span></summary><div class="qs" data-q="講-2161 講-251"></div><p class="more">想練更多題，到<a href="https://ckboy7788.github.io/shiban-sect/" target="_blank" rel="noopener">格物仙境</a>登入，去考驗塔。</p></details>
+</section><section class="chap c2" id="flat"><header class="h1"><h2>2√3 是哪裡來的？</h2><p>平均分布的標準差</p></header>
+<p>儀器的最小刻度是 <span class="nb"><math displaystyle="true"><mi>d</mi></math>。</span>讀數是 <math displaystyle="true"><mi>X</mi></math> 時，真正的數值在 <math displaystyle="true"><mi>X</mi><mo>−</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> 到 <math displaystyle="true"><mi>X</mi><mo>+</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> 之間，而且每個位置的機會<strong>都相同</strong>。這樣的分布，標準差是多少？</p>
+<figure id="fig-uni"><div class="sim" data-sim="uni"></div><figcaption><b>圖 2</b>　在一格最小刻度裡隨意取很多點，算出標準差。<span class="do"><b>動手做</b>增加點的數目，看標準差接近多少。</span></figcaption></figure>
+<p>用積分可以算出離中心距離平方的平均值：</p>
+<div class="eq" id="eq-wh3"><div><math display="block"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>d</mi></mrow></mfrac><mo>∫</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>d</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>12</mn></mrow></mfrac></math></div><span>(3)</span></div>
+<p>積分的範圍是 <math displaystyle="true"><mo>−</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> 到 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi>d</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>。</span>開根號得到標準差：</p>
+<div class="eq" id="eq-wh4"><div><math display="block"><msub><mrow><mi>u</mi></mrow><mrow><mi>B</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>d</mi></mrow><mrow><msqrt><mrow><mn>12</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></mfrac></math></div><span>(4)</span></div>
+<p><span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mn>0.289</mn></math>，</span>所以最小刻度的 29% 就是 B 類不確定度。</p>
+<div class="note"><b></b><p>如果指針的位置愈靠近中間機會愈大，除的數字就不同。高中只考慮每個位置機會相同的情形。</p></div></section>
+<p class="more"><a href="index.html#a4">讀完了，回到「A 類評估」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-me.js"></script><script src="practice.js"></script><script src="../common/app.js"></script>
+</body></html>

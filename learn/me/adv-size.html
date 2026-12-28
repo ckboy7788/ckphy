@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>因次分析的威力｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：因次分析的威力。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln1" data-unit="me-adv-size">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c4">回到「因次分析法」</a><p class="no">進階思考</p><h1>因次分析的威力</h1><p class="lead">只要想清楚和哪些量有關，因次分析就能估計爆炸的能量，也能說明動物的體型為什麼不能隨便放大。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#boom">一張照片，怎麼算出爆炸的能量？</a></li><li><a href="#big">螞蟻為什麼不能放大成大象？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="boom"><header class="h1"><h2>一張照片，怎麼算出爆炸的能量？</h2><p>火球的半徑</p></header>
+<p>1945 年美國試爆第一顆原子彈，後來公布了火球的照片，照片上有時間和長度的比例尺，但是能量保密。英國的泰勒只用因次，就估出了能量。</p>
+<p>火球的半徑 <math displaystyle="true"><mi>R</mi></math> 和三個量有關：放出的能量 <span class="nb"><math displaystyle="true"><mi>E</mi></math>、</span>經過的時間 <span class="nb"><math displaystyle="true"><mi>t</mi></math>、</span>空氣的密度 <span class="nb"><math displaystyle="true"><mi>ρ</mi></math>。</span>設</p>
+<div class="eq" id="eq-bo1"><div><math display="block"><mi>R</mi><mo>=</mo><mi>k</mi><msup><mrow><mi>E</mi></mrow><mrow><mi>a</mi></mrow></msup><msup><mrow><mi>t</mi></mrow><mrow><mi>b</mi></mrow></msup><msup><mrow><mi>ρ</mi></mrow><mrow><mi>c</mi></mrow></msup></math></div><span>(1)</span></div>
+<p>代入因次，<span class="nb"><math displaystyle="true"><mo>[</mo><mi>E</mi><mo>]</mo><mo>=</mo><mtext>M</mtext><msup><mrow><mtext>L</mtext></mrow><mrow><mn>2</mn></mrow></msup><msup><mrow><mtext>T</mtext></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup></math>、</span><span class="nb"><math displaystyle="true"><mo>[</mo><mi>ρ</mi><mo>]</mo><mo>=</mo><mtext>M</mtext><msup><mrow><mtext>L</mtext></mrow><mrow><mo>−</mo><mn>3</mn></mrow></msup></math>：</span></p>
+<ul class="li"><li>M：<math displaystyle="true"><mn>0</mn><mo>=</mo><mi>a</mi><mo>+</mo><mi>c</mi></math></li><li>L：<math displaystyle="true"><mn>1</mn><mo>=</mo><mn>2</mn><mi>a</mi><mo>−</mo><mn>3</mn><mi>c</mi></math></li><li>T：<math displaystyle="true"><mn>0</mn><mo>=</mo><mo>−</mo><mn>2</mn><mi>a</mi><mo>+</mo><mi>b</mi></math></li></ul>
+<p>解出 <span class="nb"><math displaystyle="true"><mi>a</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>、</span><span class="nb"><math displaystyle="true"><mi>c</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>、</span><span class="nb"><math displaystyle="true"><mi>b</mi><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>，</span>所以</p>
+<div class="eq" id="eq-bo2"><div><math display="block"><mi>R</mi><mo>=</mo><mi>k</mi><mo stretchy="false">(</mo><mfrac><mrow><mi>E</mi><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>ρ</mi></mrow></mfrac><msup><mrow><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mn>5</mn></mrow></msup></math></div><span>(2)</span></div>
+<p>係數 <math displaystyle="true"><mi>k</mi></math> 很接近 1。反過來求能量：</p>
+<div class="eq" id="eq-bo3"><div><math display="block"><mi>E</mi><mo>≈</mo><mfrac><mrow><mi>ρ</mi><msup><mrow><mi>R</mi></mrow><mrow><mn>5</mn></mrow></msup></mrow><mrow><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div><span>(3)</span></div>
+<figure id="fig-boom"><div class="sim" data-sim="boom"></div><figcaption><b>圖 1</b>　<span class="do in"><b>動手做</b>改變照片上的時間和能量，看火球有多大。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>用照片的數字估算</b></p><p><math displaystyle="true"><mi>t</mi><mo>=</mo><mn>0.025</mn></math> s 時，火球半徑約 140 m。空氣密度取 1.2 kg/m³，估計能量。</p><p class="idea"><b>怎麼想</b>直接代入。</p><details><summary>看解答</summary><p><math displaystyle="true"><mi>E</mi><mo>≈</mo><mfrac><mrow><mn>1.2</mn><mo>×</mo><msup><mrow><mn>140</mn></mrow><mrow><mn>5</mn></mrow></msup></mrow><mrow><msup><mrow><mn>0.025</mn></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>1.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>14</mn></mrow></msup></math> J。</p><p>一噸黃色炸藥約 <math displaystyle="true"><mn>4.2</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>9</mn></mrow></msup></math> J，相當於兩萬多噸。</p></details></div>
+<details class="pr"><summary><b>練習 2 題</b><span class="dn">點開作答</span></summary><div class="qs" data-q="講-288 講-2178"></div><p class="more">想練更多題，到<a href="https://ckboy7788.github.io/shiban-sect/" target="_blank" rel="noopener">格物仙境</a>登入，去考驗塔。</p></details>
+</section><section class="chap c2" id="big"><header class="h1"><h2>螞蟻為什麼不能放大成大象？</h2><p>面積和體積</p></header>
+<p>把一隻動物的長、寬、高都放大成 <math displaystyle="true"><mi>k</mi></math> 倍：</p>
+<ul class="li"><li>腳的截面積是 <span class="nb"><math displaystyle="true"><mo>[</mo><msup><mrow><mtext>L</mtext></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo></math>，</span>變成 <math displaystyle="true"><msup><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msup></math> 倍。腳能撐住多重，由截面積決定。</li><li>體積是 <span class="nb"><math displaystyle="true"><mo>[</mo><msup><mrow><mtext>L</mtext></mrow><mrow><mn>3</mn></mrow></msup><mo>]</mo></math>，</span>變成 <math displaystyle="true"><msup><mrow><mi>k</mi></mrow><mrow><mn>3</mn></mrow></msup></math> 倍，體重也變成 <math displaystyle="true"><msup><mrow><mi>k</mi></mrow><mrow><mn>3</mn></mrow></msup></math> 倍。</li></ul>
+<p>每平方公分的腳要撐的重量，變成 <math displaystyle="true"><mfrac><mrow><msup><mrow><mi>k</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><msup><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mi>k</mi></math> 倍。</p>
+<figure id="fig-big"><div class="sim" data-sim="big"></div><figcaption><b>圖 2</b>　<span class="do in"><b>動手做</b>改變放大的倍數，看截面積和體重各變成幾倍。</span></figcaption></figure>
+<p>所以體型愈大的動物，腳的比例要愈粗。大象的腳像柱子，螞蟻的腳卻可以像細線。電影裡放大一百倍的螞蟻，腳承受的壓力也變成一百倍，會站不起來。</p>
+<p>反過來，小動物的表面積和體積的比很大，熱散失得快，所以老鼠要一直吃東西。</p></section>
+<p class="more"><a href="index.html#c4">讀完了，回到「因次分析法」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-me.js"></script><script src="practice.js"></script><script src="../common/app.js"></script>
+</body></html>
