@@ -5,7 +5,7 @@ const W=360,PI=Math.PI,rad=d=>d*PI/180,f1=(x,n=1)=>x.toFixed(n);
 // 物理量代號：文字裡寫 {T}、{F|c}（下標）、{m g}，最後一個字母上會畫向量箭頭
 const CW={T:.6,F:.56,N:.75,f:.36,m:.9,g:.59,v:.55,a:.58,x:.54},EM=ch=>CW[ch]||(ch===' '?.24:ch.charCodeAt(0)>0x2e80?1:.55);
 const mk=(x,y,t,cls,an='start',z=14)=>{const m=t.match(/^(.*)\{(.*?)(?:\|(.))?\}(.*)$/);if(!m)return`<text x="${x}" y="${y}" class="${cls}" text-anchor="${an}">${t}</text>`;
- const w=q=>[...q].reduce((p,c)=>p+EM(c),0)*z,[,a,b,sub='',d]=m,s=sub?.55*z*.72:0,W0=w(a)+w(b)+s+w(d),x0=+x-(an==='end'?W0:an==='middle'?W0/2:0),l=b.slice(-1),X=x0+w(a)+w(b)-EM(l)*z/2,h=y-(/[TFNfJL]/.test(l)?z*.96:l==='p'?z*.88:z*.8),col=(cls.match(/\b(?:c)?([vafxr])$/)||[,'k'])[1];
+ const w=q=>[...q].reduce((p,c)=>p+EM(c),0)*z,[,a,b,sub='',d]=m,s=sub?.55*z*.72:0,W0=w(a)+w(b)+s+w(d),x0=+x-(an==='end'?W0:an==='middle'?W0/2:0),l=b.slice(-1),X=x0+w(a)+w(b)-EM(l)*z/2,h=y-(/[TFNfJL]/.test(l)?z*.96:l==='p'?z*.88:z*.8),col=(cls.match(/\b(?:c)?([vafxr])$/)||[,'dkl'])[1];
  return`<text x="${x0.toFixed(1)}" y="${y}" class="${cls}">${a}${b}${sub?`<tspan font-size="10" dy="3">${sub}</tspan>${d?`<tspan dy="-3">${d}</tspan>`:''}`:d}</text><path d="M${(X-4.5).toFixed(1)} ${h.toFixed(1)}h9m-3 -2.500l3 2.500l-3 2.500" class="ln ${col}" style="stroke-width:1.400"/>`};
 const arr=(x1,y1,x2,y2,c,lb='',dx=6,dy=4)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<3)return'';const u=(x2-x1)/L,w=(y2-y1)/L,h=Math.min(10,L*.6),bx=x2-u*h,by=y2-w*h;
  return`<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" class="ln ${c}"/><path d="M${x2} ${y2}L${bx-w*5} ${by+u*5}L${bx+w*5} ${by-u*5}z" class="hd ${c}"/>${lb?mk(x2+dx,y2+dy,lb,"lb "+c)+vecOn(x2+dx,y2+dy,lb,c):''}`};
@@ -35,7 +35,7 @@ const ink=(c,h)=>`<span class="k${c}">${h}</span>`,FW=/(?:向心)?合力(?: ΣF|
  SW=/靜電力(?: F)?|合力|合?電場(?!中|裡|力)(?: E(?!₀))?|電位能(?: U)?|電位(?!差)(?: V)?|(?:(?<!加)速[度率]|初速|末速)(?: v₀?)?/g, // 靜電學的單元（hue.el）：靜電力紫、電場紅、電位與電位能綠、速度藍
  CWR=/(?:端)?電壓(?!計)(?: V)?|電動勢(?: ε)?|電位差?(?!能)|電流(?!天平)(?: I(?![₁₂′]))?|電功率(?: P)?|電能/g, // 電路學（hue.ci）：電流紅、電壓和電動勢綠、電功率紫
  QWR=/光子(?:的)?能量(?: E)?|功函數(?: W)?|最大動能|截止電壓|電場(?!中|裡)(?: E)?|磁場(?!中|裡)(?: B)?|電力|磁力|(?<!加)速[度率](?: v)?/g, // 量子現象（hue.qu）：光子能量和電場紅、截止電壓和磁場綠、最大動能和速率藍、功函數和力紫
- XWR=/加速度(?:時間圖| [ag](?![a-z]))?|(?:速[度率]|初速|末速)(?: v₀?)?|位移(?: Δx)?|高度 y/g, // 直線運動（hue.x1）：位移綠、速度藍、加速度紅
+ XWR=/加速度(?:時間圖| [ag](?![a-z]))?|(?:速[度率]|初速(?!度)|末速(?!度))(?: v₀?)?|位移(?: Δx)?|高度 y/g, // 直線運動（hue.x1）：位移綠、速度藍、加速度紅
  MEW=/A 類不確定度|B 類不確定度|組合不確定度/g, // 測量（hue.me）：A 類藍、B 類綠、組合紅
  ATW=/光子(?:的)?能量|總能量(?: E)?|(?:總)?動能(?: K)?|位能(?: U)?|靜電力|排斥力|速率(?: v)?(?!比)/g, // 原子結構（hue.at）：總能量、光子能量紅，動能、速率藍，位能綠，力紫
  MGW=/磁通量(?: φ)?|(?:感應)?電動勢(?: ε)?|端電壓(?: V)?|合?磁場(?!中|裡)(?: B(?![₀₁₂]))?|磁力(?!線|矩)(?: F)?|合力|靜電力|電場(?!中|裡)(?: E)?|(?<!加)速[度率](?: v)?|電流(?!天平)(?: I(?![₁₂′]))?/g, // 電流的磁效應、電磁感應（hue.ma）：磁場與磁通量綠、電流、電動勢和電場紅、力紫、速度藍
