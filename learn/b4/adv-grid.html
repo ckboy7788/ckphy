@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>為什麼用高壓輸電？｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：為什麼用高壓輸電？。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln0" data-unit="b4-adv-grid">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b4">回到「變壓器與電磁爐」</a><p class="no">進階思考</p><h1>為什麼用高壓輸電？</h1><p class="lead">高壓電塔很危險，為什麼不直接用 110 V 送電？答案藏在電線的發熱裡。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#loss">電壓提高 10 倍，損失變成多少？</a></li><li><a href="#way">從電廠到你家，電壓變了幾次？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="loss"><header class="h1"><h2>電壓提高 10 倍，損失變成多少？</h2><p>輸電線會發熱</p></header>
+<p>輸電線有電阻，電流通過時會發熱，這些能量就浪費了。</p>
+<p>電廠要送出的功率 <math displaystyle="true"><mi>P</mi></math> 是固定的，<span class="nb"><math displaystyle="true"><mi>P</mi><mo>=</mo><mi>V</mi><mi class="ma">I</mi></math>。</span>電壓 <math displaystyle="true"><mi>V</mi></math> 愈高，需要的電流 <math displaystyle="true"><mi class="ma">I</mi></math> 就愈小：</p>
+<div class="eq" id="eq-gi"><div><math display="block"><mi class="ma">I</mi><mo>=</mo><mfrac><mrow><mi>P</mi></mrow><mrow><mi>V</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p>輸電線的電阻是 <span class="nb"><math displaystyle="true"><mi>r</mi></math>，</span>每秒損失的能量是：</p>
+<div class="eq" id="eq-gp"><div><math display="block"><mi>P</mi><mi>′</mi><mo>=</mo><msup class="ma"><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>r</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>P</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow><mrow><msup><mrow><mi>V</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div><span>(2)</span></div>
+<p>損失和<strong>電壓的平方成反比</strong>。</p>
+<figure id="fig-grid"><div class="sim" data-sim="grid"></div><figcaption><b>圖 1</b>　電廠送出 1.0 MW 的功率，輸電線的總電阻是 5.0 Ω。<span class="do"><b>動手做</b>改變輸電的電壓，看電流和損失的功率。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>算算看</b></p><p>送出 1.0 MW 的功率，輸電線的總電阻 5.0 Ω。用 10 kV 和 100 kV 輸電，損失各是多少？</p><p class="idea"><b>怎麼想</b>先求電流，再求發熱的功率。</p><details><summary>看解答</summary><p>10 kV：<math displaystyle="true"><mi class="ma">I</mi><mo>=</mo><mfrac><mrow><mn>1.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>6</mn></mrow></msup></mrow><mrow><mn>1.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>4</mn></mrow></msup></mrow></mfrac></math><wbr><math displaystyle="true"><mo>=</mo><mn>100</mn></math> A，損失 <math displaystyle="true"><msup><mrow><mn>100</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>×</mo><mn>5.0</mn><mo>=</mo><mn>5.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>4</mn></mrow></msup></math> W，占 5.0 %。</p><p>100 kV：<math displaystyle="true"><mi class="ma">I</mi><mo>=</mo><mn>10</mn></math> A，損失 <math displaystyle="true"><msup><mrow><mn>10</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>×</mo><mn>5.0</mn><mo>=</mo><mn>500</mn></math> W，占 0.050 %。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>這裡的 <math displaystyle="true"><mi>V</mi></math> 是<strong>輸電的電壓</strong>，不是輸電線兩端的電壓差。不能用 <math displaystyle="true"><mfrac><mrow><msup><mrow><mi>V</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></math> 計算輸電線的損失。</p></div>
+</section><section class="chap c2" id="way"><header class="h1"><h2>從電廠到你家，電壓變了幾次？</h2><p>先升再降</p></header>
+<p>高壓電適合長距離傳送，但是不適合直接使用。所以要用變壓器<strong>先升壓，再一段一段降壓</strong>：</p>
+<div class="scroll"><table><thead><tr><th>位置</th><th>大約的電壓</th></tr></thead><tbody><tr><th scope="row">發電機</th><td>一萬多到兩萬多伏特</td></tr><tr><th scope="row">主要的輸電線</th><td>345 kV 或 161 kV</td></tr><tr><th scope="row">進入市區</th><td>69 kV，再降到 22.8 kV 或 11.4 kV</td></tr><tr><th scope="row">路邊的變壓器之後</th><td>220 V 和 110 V</td></tr></tbody></table></div>
+<p>變壓器只能用在交流電，這也是電力系統採用<strong>交流電</strong>的重要原因。</p>
+<p>現在電子技術進步，已經能把很高電壓的直流電轉換回來。一些跨海或特別長的線路，會改用高壓<strong>直流</strong>輸電。</p></section>
+<p class="more"><a href="index.html#b4">讀完了，回到「變壓器與電磁爐」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-b4.js"></script><script src="../common/app.js"></script>
+</body></html>
