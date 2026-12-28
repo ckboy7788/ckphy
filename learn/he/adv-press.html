@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>推導氣體的壓力｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：推導氣體的壓力。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln1" data-unit="he-adv-press">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b1">回到「壓力的來源」</a><p class="no">進階思考</p><h1>推導氣體的壓力</h1><p class="lead">從一個分子撞牆開始，只用動量變化和平均的想法，就可以推導出氣體壓力的式子。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#one">一個分子撞擊器壁的平均力是多少？</a></li><li><a href="#all">怎麼把所有分子加起來？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="one"><header class="h1"><h2>一個分子撞擊器壁的平均力是多少？</h2><p>動量變化除以時間</p></header>
+<p>設容器是邊長 <math displaystyle="true"><mi>L</mi></math> 的正立方體。先看一個質量 <math displaystyle="true"><mi>m</mi></math> 的分子，它的速度可以拆成三個方向的分量 <span class="nb"><math displaystyle="true"><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow></msub></math>、</span><span class="nb"><math displaystyle="true"><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>y</mi></mrow></msub></math>、</span><span class="nb"><math displaystyle="true"><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>z</mi></mrow></msub></math>。</span></p>
+<p>它撞上右邊的器壁時，只有 <math displaystyle="true"><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow></msub></math> 反向，另外兩個分量不變。動量變化的大小是</p>
+<div class="eq" id="eq-p1"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi>p</mi><mo>=</mo><mn>2</mn><mi>m</mi><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow></msub></math></div><span>(1)</span></div>
+<p>撞完以後，它要跑到左邊的器壁再回來，才會再撞右邊一次。來回的距離是 <span class="nb"><math displaystyle="true"><mn>2</mn><mi>L</mi></math>，</span>途中撞到上下前後的器壁，都不會改變 <math displaystyle="true"><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow></msub></math> 的大小，所以兩次撞擊的間隔是</p>
+<div class="eq" id="eq-p2"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi class="ma">t</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>L</mi></mrow><mrow><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow></msub></mrow></mfrac></math></div><span>(2)</span></div>
+<p>平均力等於動量變化除以時間：</p>
+<div class="eq" id="eq-p3"><div><math display="block"><mi class="mf">F</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>p</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi class="ma">t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msubsup class="mv"><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow><mrow><mi>L</mi></mrow></mfrac></math></div><span>(3)</span></div>
+<figure id="fig-one"><div class="sim" data-sim="one"></div><figcaption><b>圖 1</b>　一個分子在邊長 L 的盒子裡運動，只計算它撞擊右邊器壁的次數。<span class="do"><b>動手做</b>把水平方向的速度加倍，看間隔的時間、動量變化和平均力各變成幾倍。</span></figcaption></figure>
+<p>速度的分量加倍，每次撞擊的動量變化加倍，間隔的時間又減半，所以平均力變成 <strong>4 倍</strong>。這就是式子裡出現平方的原因。</p>
+</section><section class="chap c2" id="all"><header class="h1"><h2>怎麼把所有分子加起來？</h2><p>平均的想法</p></header>
+<p><math displaystyle="true"><mi>N</mi></math> 個分子的平均力加起來，等於 <math displaystyle="true"><mi>N</mi></math> 乘以平均值：</p>
+<div class="eq" id="eq-p4"><div><math display="block"><mi class="mf">F</mi><mo>=</mo><mfrac><mrow><mi>N</mi><mi>m</mi><mover accent="true" class="mv"><mrow><msubsup><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow><mo stretchy="true">‾</mo></mover></mrow><mrow><mi>L</mi></mrow></mfrac></math></div><span>(4)</span></div>
+<p>壓力是力除以面積 <span class="nb"><math displaystyle="true"><msup><mrow><mi>L</mi></mrow><mrow><mn>2</mn></mrow></msup></math>，</span>體積是 <span class="nb"><math displaystyle="true"><mi class="mx">V</mi><mo>=</mo><msup><mrow><mi>L</mi></mrow><mrow><mn>3</mn></mrow></msup></math>：</span></p>
+<div class="eq" id="eq-p5"><div><math display="block"><mi class="mf">P</mi><mo>=</mo><mfrac><mrow><mi class="mf">F</mi></mrow><mrow><msup><mrow><mi>L</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>N</mi><mi>m</mi><mover accent="true" class="mv"><mrow><msubsup><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow><mo stretchy="true">‾</mo></mover></mrow><mrow><mi class="mx">V</mi></mrow></mfrac></math></div><span>(5)</span></div>
+<p>分子往每個方向運動的機會都相同，三個方向的平均值一樣大。又因為 <span class="nb"><math displaystyle="true"><msup class="mv"><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msubsup class="mv"><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>+</mo><msubsup class="mv"><mrow><mi>v</mi></mrow><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>+</mo><msubsup class="mv"><mrow><mi>v</mi></mrow><mrow><mi>z</mi></mrow><mrow><mn>2</mn></mrow></msubsup></math>，</span>所以</p>
+<div class="eq" id="eq-p6"><div><math display="block"><mover accent="true" class="mv"><mrow><msubsup><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow><mo stretchy="true">‾</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mover accent="true" class="mv"><mrow><msup><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mo stretchy="true">‾</mo></mover></math></div><span>(6)</span></div>
+<p>代進式 <a class="ref" href="#eq-p5">(5)</a>，就得到</p>
+<div class="eq" id="eq-p7"><div><math display="block"><mi class="mf">P</mi><mi class="mx">V</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mi>N</mi><mi>m</mi><mover accent="true" class="mv"><mrow><msup><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mo stretchy="true">‾</mo></mover></math></div><span>(7)</span></div>
+<p>式子裡的 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>，</span>來自空間有<strong>三個方向</strong>。</p>
+<div class="note"><b></b><p>真正的分子會互相碰撞，不會一路跑到對面。但是質量相同的分子發生彈性碰撞，動量會由另一個分子繼續帶下去，整體的結果相同。容器不是正立方體時，結論也一樣。</p></div></section>
+<p class="more"><a href="index.html#b1">讀完了，回到「壓力的來源」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-he.js"></script><script src="../common/app.js"></script>
+</body></html>
