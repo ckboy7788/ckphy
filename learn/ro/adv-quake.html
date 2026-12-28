@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>地震波與測站｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：地震波與測站。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln2" data-unit="ro-adv-quake">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#a2">回到「橫波與縱波」</a><p class="no">進階思考</p><h1>地震波與測站</h1><p class="lead">手機響起地震警報時，搖晃有時還沒到。氣象署是怎麼搶先一步的？關鍵是地震會同時送出兩種跑得不一樣快的波。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#gap">時間差和距離有什麼關係？</a></li><li><a href="#find">為什麼至少要三個測站？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="gap"><header class="h1"><h2>時間差和距離有什麼關係？</h2><p>愈遠，差得愈多</p></header>
+<p>地震發生時，震源同時送出 P 波和 S 波。P 波是縱波，速率大約 6 到 8 km/s；S 波是橫波，速率大約 3.5 到 4.5 km/s。</p>
+<p>兩個波走相同的距離 <span class="nb"><math displaystyle="true"><mi>d</mi></math>，</span>到達的時間差是</p>
+<div class="eq" id="eq-q1"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mfrac><mrow><mi>d</mi></mrow><mrow><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>S</mi></mrow></msub></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>d</mi></mrow><mrow><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>P</mi></mrow></msub></mrow></mfrac></math></div><span>(1)</span></div>
+<p>整理以後可以由時間差求出距離：</p>
+<div class="eq" id="eq-q2"><div><math display="block"><mi>d</mi><mo>=</mo><mfrac><mrow><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>P</mi></mrow></msub><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>S</mi></mrow></msub></mrow><mrow><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>P</mi></mrow></msub><mo>−</mo><msub class="mv"><mrow><mi>v</mi></mrow><mrow><mi>S</mi></mrow></msub></mrow></mfrac><mi mathvariant="normal">Δ</mi><mi>t</mi></math></div><span>(2)</span></div>
+<figure id="fig-quake"><div class="sim" data-sim="quake"></div><figcaption><b>圖 1</b>　P 波的速率取 6.0 km/s，S 波取 4.0 km/s。下方是測站記錄到的搖晃。<span class="do"><b>動手做</b>改變測站到震源的距離，看兩個波到達的時間差。</span></figcaption></figure>
+<p>距離和時間差成正比。先感覺到上下輕微震動，過了好幾秒才大力搖晃，表示震源比較遠。</p>
+<div class="ex"><p class="tag">例題 1　<b>計算震源的距離</b></p><p>P 波和 S 波的速率分別是 6.0 km/s 和 4.0 km/s。測站在 P 波到達後 15 s 收到 S 波。測站離震源多遠？地震發生後多久收到 P 波？</p><p class="idea"><b>怎麼想</b>代入式 <a class="ref" href="#eq-q2">(2)</a>。</p><details><summary>看解答</summary><p><math displaystyle="true"><mi>d</mi><mo>=</mo><mfrac><mrow><mn>6.0</mn><mo>×</mo><mn>4.0</mn></mrow><mrow><mn>6.0</mn><mo>−</mo><mn>4.0</mn></mrow></mfrac><mo>×</mo><mn>15</mn></math><wbr><math displaystyle="true"><mo>=</mo><mn>180</mn></math> km。</p><p>P 波走了 <math displaystyle="true"><mfrac><mrow><mn>180</mn></mrow><mrow><mn>6.0</mn></mrow></mfrac><mo>=</mo><mn>30</mn></math> s。</p></details></div>
+</section><section class="chap c2" id="find"><header class="h1"><h2>為什麼至少要三個測站？</h2><p>三個圓交在一點</p></header>
+<p>一個測站只知道距離，不知道方向。以測站為圓心、距離為半徑畫圓，震央在圓周的某一處。兩個測站的圓通常交在兩點，加上第三個測站，才能確定是哪一點。</p>
+<h4>為什麼來得及預警</h4>
+<p>離震央最近的測站收到 P 波後，幾秒內就能估計地震的大小，再用電信訊號送出警報。電信訊號的速率接近光速，比地震波快幾萬倍，所以遠處的人可以在 S 波到達前收到。離震央很近的地方，S 波幾乎同時到達，警報就可能來不及。</p>
+<details class="pr"><summary><b>練習 3 題</b><span class="dn">點開作答</span></summary><div class="qs" data-q="講-2753 講-2754 講-2755"></div><p class="more">想練更多題，到<a href="https://ckboy7788.github.io/shiban-sect/" target="_blank" rel="noopener">格物仙境</a>登入，去考驗塔。</p></details></section>
+<p class="more"><a href="index.html#a2">讀完了，回到「橫波與縱波」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ro.js"></script><script src="practice.js"></script><script src="../common/app.js"></script>
+</body></html>
