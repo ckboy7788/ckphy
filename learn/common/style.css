@@ -99,7 +99,7 @@ main strong{font-weight:700;background:linear-gradient(transparent 58%,light-dar
 /* 小節標題：黃底橫跨整個內容區（老師 2026-12-26） */
 main{overflow-x:clip}h3{color:#17303f;border-image:conic-gradient(#ffc62e 0 0) fill 0//0 100vmax;padding:.42em 0;margin:16px 0 1em;align-items:center}h3 span{margin-top:0}
 /* 版面色跟著 ckphy 的線（冊別）：--c 線色、--cf 線色上的字、--cd 深色字、--hs 封面圖的底。物理量的顏色不跟著變 */
-.ln0{--c:#00798c;--cf:#fff;--cd:light-dark(#004f5c,#8dd0db)}.ln1{--c:#d7263d;--cf:#fff;--cd:light-dark(#981026,#f6a5b0)}.ln2{--c:#f08a00;--cf:#2b1700;--cd:light-dark(#9c4600,#ffcf87)}.ln3{--c:#0f8040;--cf:#fff;--cd:light-dark(#0a5229,#93d9b1)}.ln4{--c:#1769c9;--cf:#fff;--cd:light-dark(#0b3f80,#9ccaf7)}
+.ln0{--c:#00798c;--cf:#fff;--cd:light-dark(#004f5c,#8dd0db)}.ln1{--c:#d7263d;--cf:#fff;--cd:light-dark(#981026,#f6a5b0)}.ln2{--c:#f08a00;--cf:#2b1700;--cd:light-dark(#9c4600,#ffcf87)}.ln3{--c:#0f8040;--cf:#fff;--cd:light-dark(#0a5229,#93d9b1)}.ln4{--c:#1769c9;--cf:#fff;--cd:light-dark(#0b3f80,#9ccaf7)}.ln5{--c:#7a3fa3;--cf:#fff;--cd:light-dark(#4f2270,#d0b0e6)}
 body{--sky:light-dark(color-mix(in srgb,var(--c) 13%,#fff),color-mix(in srgb,var(--c) 26%,#10202e));--hs:light-dark(color-mix(in srgb,var(--c) 22%,#fff),color-mix(in srgb,var(--c) 45%,#10202e));--red:var(--cd);--redbg:var(--c)}
 #hero{background:var(--c);color:var(--cf)}#hero svg{background:var(--hs)}#hero .btn{background:var(--yel);color:#17303f}
 h3 span,.qty .sym,.btn{color:var(--cf)}.nd.hot text{fill:var(--cf)}.map .lane{background:var(--sky)}
@@ -118,3 +118,6 @@ h3 span,.qty .sym,.btn{color:var(--cf)}.nd.hot text{fill:var(--cf)}.map .lane{ba
 details.pr{border:2px solid var(--ink);border-radius:12px;padding:0 18px}details.pr>summary{display:flex;align-items:center;gap:12px;min-height:54px;cursor:pointer;list-style:none;font-size:18px}details.pr>summary::-webkit-details-marker{display:none}details.pr>summary::after{content:"";width:10px;height:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);flex:none}details.pr[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}.pr .dn{margin-left:auto;font-size:15px;color:var(--soft)}details.pr>.qs{border-top:2px solid var(--line);padding-top:18px}details.pr>.more{margin-bottom:12px}details.pr>summary:hover{color:var(--red)}
 /* 通往「老師來教你」的連結 */
 .tch{margin:-.4em 0 1.2em}.tch a{display:inline-block;border:2px solid var(--redbg);border-radius:999px;padding:6px 18px;min-height:44px;line-height:1.7;text-decoration:none;color:var(--red);font-size:17px}.tch a::before{content:"▶";margin-right:.5em;font-size:.8em}.tch a:hover{background:var(--sky)}#hero .btn.tb{background:none;color:inherit;border:2px solid currentColor;margin-left:10px}@media(max-width:480px){#hero .btn.tb{margin:10px 0 0}}
+
+/* 熱與物態變化：溫度計液柱、分子、三相圖的區域、熱量箭頭 */
+.b1h{fill:light-dark(#cf3222,#ff8a78)}.mol{fill:light-dark(#4b94d8,#5ea3e2);stroke:light-dark(#1d5fa8,#cfe5fb);stroke-width:1.2}.phs{fill:light-dark(#cfe3f5,#28496b)}.phl{fill:light-dark(#9fd3c4,#1f5e55)}.phg{fill:light-dark(#fbe3c6,#5d4527)}.htf .f{stroke:var(--f)}.htf .hd{stroke:none}
