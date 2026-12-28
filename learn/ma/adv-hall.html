@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>霍爾效應｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：霍爾效應。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln3" data-unit="ma-adv-hall">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#d5">回到「速度選擇器」</a><p class="no">進階思考</p><h1>霍爾效應</h1><p class="lead">載流的導體放在磁場中，兩側會出現小小的電壓。由電壓的方向，可以知道裡面移動的是正電荷還是負電荷。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#volt">導體的兩側為什麼出現電壓？</a></li><li><a href="#sign">怎麼知道移動的是正電荷還是負電荷？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="volt"><header class="h1"><h2>導體的兩側為什麼出現電壓？</h2><p>自動形成的速度選擇器</p></header>
+<figure id="fig-hall"><div class="sim" data-sim="hall"></div><figcaption><b>圖 1</b>　電流向右，磁場穿入紙面。上下兩側的電荷會累積。<span class="do"><b>動手做</b>切換移動的電荷，比較上下兩側的電性。</span></figcaption></figure>
+<p>導體裡移動的電荷受到磁力，偏向一側，在那裡累積起來。另一側就多出相反的電荷，兩側之間產生電場。</p>
+<p>電荷愈積愈多，電場愈來愈強，直到靜電力和磁力<strong>一樣大</strong>，後面的電荷就能直直地通過。這正是速度選擇器的條件：</p>
+<div class="eq" id="eq-v1"><div><math display="block"><mi>q</mi><mi class="ma">E</mi><mo>=</mo><mi>q</mi><mi class="mv">v</mi><mi class="mx">B</mi></math></div><span>(1)</span></div>
+<p>導體的寬度是 <span class="nb"><math displaystyle="true"><mi>w</mi></math>，</span>兩側的電位差稱為霍爾電壓：</p>
+<div class="eq" id="eq-v2"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi>V</mi><mo>=</mo><mi class="ma">E</mi><mi>w</mi><mo>=</mo><mi class="mv">v</mi><mi class="mx">B</mi><mi>w</mi></math></div><span>(2)</span></div>
+<p>霍爾電壓和磁場成正比，所以可以用來做<strong>測量磁場的儀器</strong>。手機裡的電子羅盤、筆電掀蓋的感應，有很多就是用這個方法。</p>
+<div class="ex"><p class="tag">例題 1　<b>由電壓求速度</b></p><p>寬 2.0 cm 的金屬片，磁場 0.50 T 和它垂直，霍爾電壓是 5.0 μV。電子移動的平均速度是多少？</p><p class="idea"><b>怎麼想</b><math displaystyle="true"><mi class="mv">v</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>V</mi></mrow><mrow><mi class="mx">B</mi><mi>w</mi></mrow></mfrac></math><wbr><math displaystyle="true"><mo>=</mo><mfrac><mrow><mn>5.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mrow><mn>0.50</mn><mo>×</mo><mn>0.020</mn></mrow></mfrac></math><wbr><math displaystyle="true"><mo>=</mo><mn>5.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>4</mn></mrow></msup></math> m/s，每秒只前進半公釐。電燈一開就亮，是因為電場傳得很快，不是電子跑得快。</p><details><summary>看解答</summary></details></div>
+</section><section class="chap c2" id="sign"><header class="h1"><h2>怎麼知道移動的是正電荷還是負電荷？</h2><p>兩者偏向同一側</p></header>
+<p>電流的方向相同時，正電荷往右移動，負電荷往左移動。速度相反，電性也相反，<strong>受到的磁力卻同方向</strong>，都偏向同一側。</p>
+<div class="scroll"><table><thead><tr><th>移動的電荷</th><th>累積的一側</th><th>那一側的電位</th></tr></thead><tbody><tr><th scope="row">正電荷</th><td>帶正電</td><td>比較高</td></tr><tr><th scope="row">負電荷</th><td>帶負電</td><td>比較低</td></tr></tbody></table></div>
+<p>所以只看導線受的磁力，分不出是哪一種電荷在動。量出<strong>哪一側的電位比較高</strong>，就能分辨。大部分的金屬是電子在動，p 型半導體則像是正電荷在動。</p></section>
+<p class="more"><a href="index.html#d5">讀完了，回到「速度選擇器」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ma.js"></script><script src="../common/app.js"></script>
+</body></html>

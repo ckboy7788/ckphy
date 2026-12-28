@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>安培定律｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：安培定律。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln3" data-unit="ma-adv-ampere">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b2">回到「長直導線」</a><p class="no">進階思考</p><h1>安培定律</h1><p class="lead">把一小段一小段的磁場加起來很麻煩。沿著磁力線走一圈，可以更快得到直導線和螺線管的磁場。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#law">沿著磁力線走一圈，會發現什麼？</a></li><li><a href="#inside">粗導線內部的磁場是多少？</a></li><li><a href="#sole">螺線管的磁場怎麼來？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="law"><header class="h1"><h2>沿著磁力線走一圈，會發現什麼？</h2><p>走一圈，看圈住多少電流</p></header>
+<p>長直導線的磁力線是同心圓。沿著半徑 <math displaystyle="true"><mi>r</mi></math> 的圓走一圈，處處的磁場都是 <span class="nb"><math displaystyle="true"><mi class="mx">B</mi></math>，</span>方向都和前進方向相同。把磁場乘以走過的長度：</p>
+<div class="eq" id="eq-l1"><div><math display="block"><mi class="mx">B</mi><mo>×</mo><mn>2</mn><mi>π</mi><mi>r</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub><mi class="ma">I</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></mfrac><mo>×</mo><mn>2</mn><mi>π</mi><mi>r</mi><mo>=</mo><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub><mi class="ma">I</mi></math></div><span>(1)</span></div>
+<p><math displaystyle="true"><mi>r</mi></math> 消掉了！不管走大圈還是小圈，結果都一樣，<strong>只看圈住多少電流</strong>。</p>
+<p>安培發現，走任何形狀的封閉路線都成立。把每一小段的長度，乘以沿著前進方向的磁場，全部加起來，就等於 <math displaystyle="true"><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub></math> 乘以圈住的電流：</p>
+<div class="eq" id="eq-l2"><div><math display="block"><mi mathvariant="normal">Σ</mi><mi class="mx">B</mi><mi mathvariant="normal">Δ</mi><mi>ℓ</mi><mspace width=".17em"></mspace><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mi>θ</mi><mo>=</mo><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub><mi class="ma">I</mi></math></div><span>(2)</span></div>
+<figure id="fig-ampere"><div class="sim" data-sim="ampere"></div><figcaption><b>圖 1</b>　虛線是我們走的路線，<svg class="ioc" viewBox="0 0 20 20" role="img" aria-label="穿出紙面"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="2.6" class="d"/></svg> 是流出紙面的電流。<span class="do"><b>動手做</b>換不同的路線，看走一圈加起來的結果。</span></figcaption></figure>
+<div class="warn"><b>容易弄錯的地方</b><p>圈外的電流也會在路線上產生磁場，但是走完一圈，有正有負，<strong>加起來是零</strong>。所以總和是零，不代表路線上沒有磁場。</p></div>
+</section><section class="chap c2" id="inside"><header class="h1"><h2>粗導線內部的磁場是多少？</h2><p>只算圈住的那一部分</p></header>
+<p>半徑 <math displaystyle="true"><mi>R</mi></math> 的粗導線，電流 <math displaystyle="true"><mi class="ma">I</mi></math> 均勻分布在截面上。在內部走半徑 <math displaystyle="true"><mi>r</mi></math> 的圓，圈住的電流和面積成正比，是 <span class="nb"><math displaystyle="true"><mi class="ma">I</mi><mo>×</mo><mfrac><mrow><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>：</span></p>
+<div class="eq" id="eq-i1"><div><math display="block"><mi class="mx">B</mi><mo>×</mo><mn>2</mn><mi>π</mi><mi>r</mi><mo>=</mo><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub><mi class="ma">I</mi><mfrac><mrow><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div><span>(3)</span></div>
+<div class="eq" id="eq-i2"><div><math display="block"><mi class="mx">B</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub><mi class="ma">I</mi><mi>r</mi></mrow><mrow><mn>2</mn><mi>π</mi><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div><span>(4)</span></div>
+<div class="scroll"><table><thead><tr><th>位置</th><th>磁場</th></tr></thead><tbody><tr><th scope="row">中心，<math displaystyle="true"><mi>r</mi><mo>=</mo><mn>0</mn></math></th><td>0</td></tr><tr><th scope="row">導線內部</th><td>和 <math displaystyle="true"><mi>r</mi></math> 成正比</td></tr><tr><th scope="row">表面，<math displaystyle="true"><mi>r</mi><mo>=</mo><mi>R</mi></math></th><td>最大，<math displaystyle="true"><mfrac><mrow><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub><mi class="ma">I</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>R</mi></mrow></mfrac></math></td></tr><tr><th scope="row">導線外部</th><td>和 <math displaystyle="true"><mi>r</mi></math> 成反比</td></tr></tbody></table></div>
+<div class="ex"><p class="tag">例題 1　<b>同軸電纜</b></p><p>內導線和外層金屬網的電流一樣大，方向相反。電纜外面的磁場是多少？</p><p class="idea"><b>怎麼想</b>在電纜外面走一圈，圈住的電流是 <span class="nb"><math displaystyle="true"><mi class="ma">I</mi><mo>−</mo><mi class="ma">I</mi><mo>=</mo><mn>0</mn></math>，</span>所以磁場是<strong>零</strong>。電視的訊號線用同軸電纜，就是為了不影響旁邊的電器，也不受它們干擾。</p><details><summary>看解答</summary></details></div>
+</section><section class="chap c3" id="sole"><header class="h1"><h2>螺線管的磁場怎麼來？</h2><p>走一個長方形</p></header>
+<p>長方形的一邊在管內，長度是 <span class="nb"><math displaystyle="true"><mi>ℓ</mi></math>，</span>對邊在管外。</p>
+<div class="scroll"><table><thead><tr><th>哪一段</th><th>磁場乘以長度</th></tr></thead><tbody><tr><th scope="row">管內的一邊</th><td><math displaystyle="true"><mi class="mx">B</mi><mi>ℓ</mi></math></td></tr><tr><th scope="row">管外的一邊</th><td>0，管外磁場很弱</td></tr><tr><th scope="row">兩條垂直的邊</th><td>0，和磁場垂直</td></tr></tbody></table></div>
+<p>這個長方形圈住 <math displaystyle="true"><mi>n</mi><mi>ℓ</mi></math> 條導線，每條的電流都是 <span class="nb"><math displaystyle="true"><mi class="ma">I</mi></math>：</span></p>
+<div class="eq" id="eq-s1"><div><math display="block"><mi class="mx">B</mi><mi>ℓ</mi><mo>=</mo><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub><mi>n</mi><mi>ℓ</mi><mi class="ma">I</mi></math></div><span>(5)</span></div>
+<p>所以 <span class="nb"><math displaystyle="true"><mi class="mx">B</mi><mo>=</mo><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub><mi>n</mi><mi class="ma">I</mi></math>。</span><math displaystyle="true"><mi>ℓ</mi></math> 可以放在管內任何位置，結果都相同，這就是管內磁場<strong>處處相等</strong>的原因。</p>
+<details class="pr"><summary><b>練習 3 題</b><span class="dn">點開作答</span></summary><div class="qs" data-q="講-1524 講-1529 講-1528"></div><p class="more">想練更多題，到<a href="https://ckboy7788.github.io/shiban-sect/" target="_blank" rel="noopener">格物仙境</a>登入，去考驗塔。</p></details></section>
+<p class="more"><a href="index.html#b2">讀完了，回到「長直導線」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ma.js"></script><script src="practice.js"></script><script src="../common/app.js"></script>
+</body></html>

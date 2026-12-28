@@ -124,3 +124,5 @@ details.pr{border:2px solid var(--ink);border-radius:12px;padding:0 18px}details
 /* 牛頓運動定律的延伸補充：車廂、車輪、路面標線 */
 .cab{fill:light-dark(#ffffffcc,#22384acc);stroke:var(--ink);stroke-width:2.2}.spk{stroke:light-dark(#fff,#10202e);stroke-width:2}.mk0{fill:light-dark(#fff,#8b99a3)}
 .ln.el-n{stroke:#0c8599}.hd.el-n{fill:#0c8599}.ln.el-o{stroke:#d9480f;stroke-width:2}.hd.el-o{fill:#d9480f}
+/* 內文裡的 ⊙、⊗（電流的磁效應） */
+svg.ioc{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.8;margin:0 .1em}svg.ioc .d{fill:currentColor;stroke:none}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>迴旋加速器與極光｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：迴旋加速器與極光。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln3" data-unit="ma-adv-cyclo">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#d2">回到「圓周運動」</a><p class="no">進階思考</p><h1>迴旋加速器與極光</h1><p class="lead">週期和速率無關，這個性質可以用來加速粒子。同樣的道理，也讓太陽來的粒子聚集到地球的兩極。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#cyc">迴旋加速器為什麼用固定的頻率？</a></li><li><a href="#aurora">極光為什麼出現在兩極？</a></li><li><a href="#eb">電場和磁場平行時，粒子怎麼運動？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="cyc"><header class="h1"><h2>迴旋加速器為什麼用固定的頻率？</h2><p>每半圈加速一次</p></header>
+<p>迴旋加速器有兩個 D 形的金屬空盒，中間留一條縫。整個裝置放在均勻磁場中，縫的兩側接上交流電壓。</p>
+<figure id="fig-cyclo"><div class="sim" data-sim="cyclo"></div><figcaption><b>圖 1</b>　粒子在盒子裡作半圓運動，每次通過中間的縫都被加速。<span class="do"><b>動手做</b>改變磁場，看交流電的頻率和離開時的動能怎麼變。</span></figcaption></figure>
+<p>盒子裡沒有電場，粒子只作半圓運動。通過縫的時候，電場使它變快，下一個半圓就比較大。</p>
+<p>粒子愈來愈快，但是<strong>每半圈的時間都一樣</strong>。所以交流電只要用固定的頻率，每次粒子到達縫時，電場剛好換到正確的方向：</p>
+<div class="eq" id="eq-c1"><div><math display="block"><mi>f</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>q</mi><mi class="mx">B</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>m</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p>粒子到達盒子的邊緣時離開，這時半徑是 <span class="nb"><math displaystyle="true"><mi>R</mi></math>：</span></p>
+<div class="eq" id="eq-c2"><div><math display="block"><mi>K</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>q</mi><mi class="mx">B</mi><mi>R</mi><msup><mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></math></div><span>(2)</span></div>
+<p>最大動能由<strong>磁場和盒子的大小</strong>決定，和縫的電壓無關。電壓比較小時，只是要多轉幾圈。</p>
+<div class="ex"><p class="tag">例題 1　<b>質子的動能</b></p><p>質子在 1.0 T 的磁場中加速，盒子的半徑是 0.30 m。離開時的動能大約是多少？質子的質量是 <math displaystyle="true"><mn>1.67</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>27</mn></mrow></msup></math> kg。</p><p class="idea"><b>怎麼想</b><math displaystyle="true"><mi>K</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>1.6</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>×</mo><mn>1.0</mn><mo>×</mo><mn>0.30</mn><msup><mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mo>×</mo><mn>1.67</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>27</mn></mrow></msup></mrow></mfrac><mo>≈</mo><mn>6.9</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>13</mn></mrow></msup></math> J，除以 <span class="nb"><math displaystyle="true"><mn>1.6</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>19</mn></mrow></msup></math>，</span>大約是 <math displaystyle="true"><mn>4.3</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>6</mn></mrow></msup></math> eV。</p><details><summary>看解答</summary></details></div>
+<div class="note"><b></b><p>粒子的速率接近光速時，相對論效應使週期變長，固定的頻率就跟不上了。更高能量的加速器要改變頻率或磁場。</p></div>
+</section><section class="chap c2" id="aurora"><header class="h1"><h2>極光為什麼出現在兩極？</h2><p>沿著磁力線旋轉前進</p></header>
+<p>太陽不斷吹出帶電粒子。它們靠近地球時，被地球磁場影響，一面繞著磁力線轉，一面沿著磁力線前進。</p>
+<p>磁力線在兩極附近進入大氣，所以粒子容易在<strong>高緯度</strong>的地方撞上空氣。空氣中的原子和分子獲得能量，再以光的形式放出來，就是極光。氧原子發出綠光和紅光，氮分子發出藍光和紫光。</p>
+<p>赤道附近的磁力線大致和地面平行，粒子要橫越磁力線才能到達地面，會被偏轉開。地球磁場因此保護了地面上的生物。</p>
+</section><section class="chap c3" id="eb"><header class="h1"><h2>電場和磁場平行時，粒子怎麼運動？</h2><p>愈來愈寬的螺旋線</p></header>
+<p>均勻電場和均勻磁場平行，粒子垂直射入。分成兩個方向來看：</p>
+<div class="scroll"><table><thead><tr><th>方向</th><th>受力</th><th>運動</th></tr></thead><tbody><tr><th scope="row">和磁場垂直</th><td>磁力</td><td>等速圓周運動，半徑和週期都不變</td></tr><tr><th scope="row">和磁場平行</th><td>靜電力</td><td>等加速度運動，愈來愈快</td></tr></tbody></table></div>
+<p>合起來是螺距<strong>愈來愈大</strong>的螺旋線。粒子如果沿著磁場的方向射入，磁力是零，只剩下靜電力，就作直線的等加速或減速運動。</p>
+<details class="pr"><summary><b>練習 3 題</b><span class="dn">點開作答</span></summary><div class="qs" data-q="講-3261 講-3262 講-3263"></div><p class="more">想練更多題，到<a href="https://ckboy7788.github.io/shiban-sect/" target="_blank" rel="noopener">格物仙境</a>登入，去考驗塔。</p></details></section>
+<p class="more"><a href="index.html#d2">讀完了，回到「圓周運動」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ma.js"></script><script src="practice.js"></script><script src="../common/app.js"></script>
+</body></html>
