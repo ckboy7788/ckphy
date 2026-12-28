@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>電池的進階問題｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：電池的進階問題。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln4" data-unit="ci-adv-batt">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b2">回到「端電壓」</a><p class="no">進階思考</p><h1>電池的進階問題</h1><p class="lead">電池也可以被充電。很多顆電池怎麼接、外電阻選多大，都會影響得到的功率。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#charge">電流倒著流進電池會怎樣？</a></li><li><a href="#many">很多顆電池，串聯好還是並聯好？</a></li><li><a href="#maxp">外電阻多大時，得到的功率最大？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="charge"><header class="h1"><h2>電流倒著流進電池會怎樣？</h2><p>充電</p></header>
+<p>用較高的電壓推電流，使電流由正極<strong>流進</strong>電池，電能就變成化學能，這就是充電。</p>
+<p>這時電流在內電阻上也要消耗電壓，所以充電器的電壓要比電動勢<strong>更高</strong>：</p>
+<div class="eq" id="eq-chg"><div><math display="block"><mi class="mx">V</mi><mo>=</mo><mi class="mx">ε</mi><mo>+</mo><mi class="ma">I</mi><mi>r</mi></math></div><span>(1)</span></div>
+<figure id="fig-charge"><div class="sim" data-sim="charge"></div><figcaption><b>圖 1</b>　電動勢 12 V、內電阻 0.50 Ω 的蓄電池接到充電器。<span class="do"><b>動手做</b>改變充電器的電壓，看電流的方向和能量的去向。</span></figcaption></figure>
+<div class="scroll"><table><thead><tr><th>狀態</th><th>電流的方向</th><th>端電壓</th></tr></thead><tbody><tr><th scope="row">供電</th><td>由正極流出</td><td><span class="nb"><math displaystyle="true"><mi class="mx">ε</mi><mo>−</mo><mi class="ma">I</mi><mi>r</mi></math>，</span>比電動勢小</td></tr><tr><th scope="row">沒有電流</th><td>沒有</td><td>等於 <math displaystyle="true"><mi class="mx">ε</mi></math></td></tr><tr><th scope="row">充電</th><td>由正極流入</td><td><span class="nb"><math displaystyle="true"><mi class="mx">ε</mi><mo>+</mo><mi class="ma">I</mi><mi>r</mi></math>，</span>比電動勢大</td></tr></tbody></table></div>
+<p>充電時供給的功率是 <span class="nb"><math displaystyle="true"><mi class="ma">I</mi><mi class="mx">V</mi><mo>=</mo><mi class="ma">I</mi><mi class="mx">ε</mi><mo>+</mo><msup class="ma"><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>r</mi></math>，</span>前一項變成化學能，後一項變成熱。所以快速充電時，電池會發燙。</p>
+</section><section class="chap c2" id="many"><header class="h1"><h2>很多顆電池，串聯好還是並聯好？</h2><p>電池組</p></header>
+<p>把 <math displaystyle="true"><mi>m</mi></math> 顆串聯成一列，再把 <math displaystyle="true"><mi>n</mi></math> 列並聯。每一列的電動勢是 <span class="nb"><math displaystyle="true"><mi>m</mi><mi class="mx">ε</mi></math>，</span>內電阻是 <span class="nb"><math displaystyle="true"><mi>m</mi><mi>r</mi></math>，</span><math displaystyle="true"><mi>n</mi></math> 列並聯後的內電阻是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi>m</mi><mi>r</mi></mrow><mrow><mi>n</mi></mrow></mfrac></math>：</span></p>
+<div class="eq" id="eq-mn"><div><math display="block"><mi class="ma">I</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi class="mx">ε</mi></mrow><mrow><mi>R</mi><mo>+</mo><mfrac><mrow><mi>m</mi><mi>r</mi></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></mfrac></math></div><span>(2)</span></div>
+<figure id="fig-mnb"><div class="sim" data-sim="mnb"></div><figcaption><b>圖 2</b>　12 顆相同的電池，每顆 1.5 V、1.0 Ω。<span class="do"><b>動手做</b>改變每列的顆數和外電阻，找出電流最大的接法。</span></figcaption></figure>
+<ul class="li"><li>外電阻比內電阻<strong>大很多</strong>時，多串聯比較好，因為需要較高的電壓。</li><li>外電阻比內電阻<strong>小很多</strong>時，多並聯比較好，因為要減少內電阻。</li></ul>
+</section><section class="chap c3" id="maxp"><header class="h1"><h2>外電阻多大時，得到的功率最大？</h2><p>最大功率</p></header>
+<p>外電阻的功率是 <math displaystyle="true"><mi class="mf">P</mi><mo>=</mo><msup class="ma"><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>R</mi></math><wbr><span class="nb"><math displaystyle="true"><mo>=</mo><mfrac><mrow><msup class="mx"><mrow><mi>ε</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>R</mi></mrow><mrow><mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><mi>r</mi><msup><mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>。</span>電阻太小時電壓太小，電阻太大時電流太小，中間有一個最大值。</p>
+<figure id="fig-maxp"><div class="sim" data-sim="maxp"></div><figcaption><b>圖 3</b>　電動勢 12 V、內電阻 2.0 Ω 的電池。<span class="do"><b>動手做</b>改變外電阻，找出功率最大的位置。</span></figcaption></figure>
+<p>把分母整理一下：</p>
+<div class="eq" id="eq-mp"><div><math display="block"><mi class="mf">P</mi><mo>=</mo><mfrac><mrow><msup class="mx"><mrow><mi>ε</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mo stretchy="false">(</mo><msqrt><mrow><mi>R</mi></mrow></msqrt><mo>−</mo><mfrac><mrow><mi>r</mi></mrow><mrow><msqrt><mrow><mi>R</mi></mrow></msqrt></mrow></mfrac><msup><mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn><mi>r</mi></mrow></mfrac></math></div><span>(3)</span></div>
+<p>平方那一項等於零時，功率最大，也就是 <span class="nb"><math displaystyle="true"><mi>R</mi><mo>=</mo><mi>r</mi></math>，</span>這時</p>
+<div class="eq" id="eq-mpv"><div><math display="block"><mi class="mf">P</mi><mo>=</mo><mfrac><mrow><msup class="mx"><mrow><mi>ε</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><mi>r</mi></mrow></mfrac></math></div><span>(4)</span></div>
+<div class="warn"><b>容易弄錯的地方</b><p>功率最大時，<strong>效率只有 50 %</strong>，另一半都在電池裡變成熱。家裡供電要的是效率高，所以電源的內電阻愈小愈好。</p></div>
+<details class="pr"><summary><b>練習 3 題</b><span class="dn">點開作答</span></summary><div class="qs" data-q="講-1732 講-3454 講-1783"></div><p class="more">想練更多題，到<a href="https://ckboy7788.github.io/shiban-sect/" target="_blank" rel="noopener">格物仙境</a>登入，去考驗塔。</p></details></section>
+<p class="more"><a href="index.html#b2">讀完了，回到「端電壓」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ci.js"></script><script src="practice.js"></script><script src="../common/app.js"></script>
+</body></html>

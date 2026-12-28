@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>惠司同電橋｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：惠司同電橋。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln4" data-unit="ci-adv-bridge">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b8">回到「等電位與短路」</a><p class="no">進階思考</p><h1>惠司同電橋</h1><p class="lead">不用知道電流多大，只要讓檢流計的指針停在零，就能準確地量出未知的電阻。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#bridge">什麼時候中間沒有電流？</a></li><li><a href="#slide">怎麼用一條電阻線測電阻？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="bridge"><header class="h1"><h2>什麼時候中間沒有電流？</h2><p>電橋平衡</p></header>
+<p>四個電阻排成菱形，中間接一個檢流計，這種電路稱為<strong>惠司同電橋</strong>。</p>
+<figure id="fig-wheat"><div class="sim" data-sim="wheat"></div><figcaption><b>圖 1</b>　上排是 R₁、R₂，下排是 R₃、R₄，中間接檢流計。<span class="do"><b>動手做</b>改變 R₄，讓指針停在零。</span></figcaption></figure>
+<p>檢流計沒有電流時，C、D 兩點的電位相同，稱為電橋<strong>平衡</strong>。這時上排的電流是 <span class="nb"><math displaystyle="true"><msub class="ma"><mrow><mi>I</mi></mrow><mrow><mn>1</mn></mrow></msub></math>，</span>下排的電流是 <span class="nb"><math displaystyle="true"><msub class="ma"><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msub></math>，</span>左半邊的電壓相等，右半邊的電壓也相等：</p>
+<div class="eq" id="eq-wh1"><div><math display="block"><msub class="ma"><mrow><mi>I</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><msub class="ma"><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>R</mi></mrow><mrow><mn>3</mn></mrow></msub></math></div><span>(1)</span></div>
+<div class="eq" id="eq-wh2"><div><math display="block"><msub class="ma"><mrow><mi>I</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>=</mo><msub class="ma"><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>R</mi></mrow><mrow><mn>4</mn></mrow></msub></math></div><span>(2)</span></div>
+<p>兩式相除，電流消掉：</p>
+<div class="eq" id="eq-wh3"><div><math display="block"><mfrac><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>4</mn></mrow></msub></mrow></mfrac></math></div><span>(3)</span></div>
+<p>也可以記成<strong>交叉相乘相等</strong>：<span class="nb"><math displaystyle="true"><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>R</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>=</mo><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>R</mi></mrow><mrow><mn>3</mn></mrow></msub></math>。</span></p>
+<div class="ex"><p class="tag">例題 1　<b>電橋不平衡時</b></p><p>上排是 40 Ω 和 160 Ω，下排是 480 Ω 和 120 Ω，接在 10 V 的理想電池上，左邊是正極。中間沒有接導線，C、D 哪一點的電位高？相差多少？</p><p class="idea"><b>怎麼想</b>分別算出 C、D 到右端（負極）的電壓，再比較。</p><details><summary>看解答</summary><p>C 點：<math displaystyle="true"><mn>10</mn><mo>×</mo><mfrac><mrow><mn>160</mn></mrow><mrow><mn>40</mn><mo>+</mo><mn>160</mn></mrow></mfrac><mo>=</mo><mn>8.0</mn></math> V。D 點：<math displaystyle="true"><mn>10</mn><mo>×</mo><mfrac><mrow><mn>120</mn></mrow><mrow><mn>480</mn><mo>+</mo><mn>120</mn></mrow></mfrac><mo>=</mo><mn>2.0</mn></math> V。</p><p>C 點比較高，相差 6.0 V。接上檢流計時，電流由 C 流向 D。</p></details></div>
+<h4>平衡時，中間的電阻有沒有都一樣</h4>
+<p>C、D 的電位相同時，中間不論接什麼電阻都沒有電流。所以可以直接<strong>拿掉</strong>它，剩下的就是單純的串聯和並聯。看到五個電阻的電路，先檢查交叉相乘是不是相等。</p>
+</section><section class="chap c2" id="slide"><header class="h1"><h2>怎麼用一條電阻線測電阻？</h2><p>滑線電橋</p></header>
+<p>把其中兩個電阻換成一條均勻的電阻線，用接點在線上滑動。均勻的線，電阻和長度成正比，所以電阻的比就是<strong>長度的比</strong>：</p>
+<div class="eq" id="eq-sl"><div><math display="block"><mfrac><mrow><msub><mrow><mi>R</mi></mrow><mrow><mi>x</mi></mrow></msub></mrow><mrow><msub><mrow><mi>R</mi></mrow><mrow><mi>s</mi></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mrow><mi>L</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mrow><mi>L</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math></div><span>(4)</span></div>
+<figure id="fig-wire"><div class="sim" data-sim="wire"></div><figcaption><b>圖 2</b>　左邊是未知的電阻，右邊是 6.0 Ω 的標準電阻，下方是 100 cm 的均勻電阻線。<span class="do"><b>動手做</b>移動接點，找出指針停在零的位置。</span></figcaption></figure>
+<p>這個方法準確，是因為只需要判斷「有沒有電流」，不必讀出電流的大小，檢流計本身的電阻也沒有影響。</p>
+<details class="pr"><summary><b>練習 3 題</b><span class="dn">點開作答</span></summary><div class="qs" data-q="講-3426 講-3427 講-3443"></div><p class="more">想練更多題，到<a href="https://ckboy7788.github.io/shiban-sect/" target="_blank" rel="noopener">格物仙境</a>登入，去考驗塔。</p></details></section>
+<p class="more"><a href="index.html#b8">讀完了，回到「等電位與短路」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ci.js"></script><script src="practice.js"></script><script src="../common/app.js"></script>
+</body></html>

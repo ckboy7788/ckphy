@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>電子在導線裡走得多快？｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：電子在導線裡走得多快？。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln4" data-unit="ci-adv-micro">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#a3">回到「電阻」</a><p class="no">進階思考</p><h1>電子在導線裡走得多快？</h1><p class="lead">開關一按，燈馬上就亮。其實導線裡的電子走得比蝸牛還慢。這一頁由電子的觀點看電流和電阻。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#drift">電子跑得很快嗎？</a></li><li><a href="#temp">溫度會影響電阻嗎？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="drift"><header class="h1"><h2>電子跑得很快嗎？</h2><p>飄移速率</p></header>
+<p>沒有加電壓時，自由電子以大約 <math displaystyle="true"><msup><mrow><mn>10</mn></mrow><mrow><mn>6</mn></mrow></msup></math> m/s 的速率到處亂撞，但是往各個方向都有，平均起來沒有移動，所以沒有電流。</p>
+<p>加上電壓後，導線裡出現電場。電子一面亂撞，一面<strong>慢慢地</strong>往高電位的方向移動，這個平均的速率稱為<strong>飄移速率</strong> <span class="nb"><math displaystyle="true"><msub><mrow><mi>v</mi></mrow><mrow><mi>d</mi></mrow></msub></math>。</span></p>
+<figure id="fig-elec"><div class="sim" data-sim="elec"></div><figcaption><b>圖 1</b>　導線放大的樣子。大的是金屬離子，小的是自由電子。<span class="do"><b>動手做</b>改變電壓，看紅色電子的路徑有沒有整體往左移。</span></figcaption></figure>
+<p>設每單位體積有 <math displaystyle="true"><mi>n</mi></math> 個自由電子，截面積是 <span class="nb"><math displaystyle="true"><mi>A</mi></math>。</span>在 <math displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>t</mi></math> 內，長度 <math displaystyle="true"><msub><mrow><mi>v</mi></mrow><mrow><mi>d</mi></mrow></msub><mi mathvariant="normal">Δ</mi><mi>t</mi></math> 裡面的電子都會通過截面：</p>
+<div class="eq" id="eq-nev"><div><math display="block"><mi class="ma">I</mi><mo>=</mo><mi>n</mi><mi>e</mi><mi>A</mi><msub><mrow><mi>v</mi></mrow><mrow><mi>d</mi></mrow></msub></math></div><span>(1)</span></div>
+<div class="ex"><p class="tag">例題 1　<b>銅線裡的電子</b></p><p>截面積 1.0 mm² 的銅線，每立方公尺有 <math displaystyle="true"><mn>8.5</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>28</mn></mrow></msup></math> 個自由電子。電流是 1.0 A 時，飄移速率是多少？</p><p class="idea"><b>怎麼想</b>面積要換成 m²，再用上面的式子。</p><details><summary>看解答</summary><p><math displaystyle="true"><msub><mrow><mi>v</mi></mrow><mrow><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1.0</mn></mrow><mrow><mn>8.5</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>28</mn></mrow></msup><mo>×</mo><mn>1.6</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>×</mo><mn>1.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></mfrac></math><wbr><math displaystyle="true"><mo>=</mo><mn>7.4</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>5</mn></mrow></msup></math> m/s。</p><p>走 1 公尺大約要 4 小時。</p></details></div>
+<h4>那為什麼燈馬上就亮？</h4>
+<p>接通開關時，<strong>電場</strong>以接近光速的速率傳遍整條導線，各處的電子幾乎同時開始移動。就像裝滿水的水管，水龍頭一開，出口的水立刻流出來，不必等水由水庫流過來。</p>
+</section><section class="chap c2" id="temp"><header class="h1"><h2>溫度會影響電阻嗎？</h2><p>溫度與電阻率</p></header>
+<p>金屬的溫度升高時，離子振動得更劇烈，電子更容易撞上，所以<strong>電阻率變大</strong>。在室溫附近，大約是一條直線：</p>
+<div class="eq" id="eq-rt"><div><math display="block"><mi>ρ</mi><mo>=</mo><msub><mrow><mi>ρ</mi></mrow><mrow><mn>0</mn></mrow></msub><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi mathvariant="normal">Δ</mi><mi>T</mi><mo stretchy="false">)</mo></math></div><span>(2)</span></div>
+<p><math displaystyle="true"><mi>α</mi></math> 稱為電阻的溫度係數。銅的 <math displaystyle="true"><mi>α</mi></math> 大約是 0.0039 /℃，溫度升高 100 ℃，電阻增加約 40 %。</p>
+<figure id="fig-temp"><div class="sim" data-sim="temp"></div><figcaption><b>圖 2</b>　三種材料的電阻率和溫度的關係。<span class="do"><b>動手做</b>改變溫度，比較金屬、半導體和超導體。</span></figcaption></figure>
+<div class="scroll"><table><thead><tr><th>材料</th><th>溫度升高時</th><th>原因</th></tr></thead><tbody><tr><th scope="row">金屬</th><td>電阻變大</td><td>離子振動，碰撞更頻繁</td></tr><tr><th scope="row">半導體</th><td>電阻變小</td><td>能自由移動的電荷變多</td></tr><tr><th scope="row">超導體</th><td>低於臨界溫度時是零</td><td>電流可以一直流，不會發熱</td></tr></tbody></table></div>
+<p>燈絲在發光時大約 2500 ℃，電阻是室溫時的十幾倍。所以鎢絲燈泡常在<strong>剛開燈的瞬間</strong>燒斷，因為那時電阻最小，電流最大。</p>
+<details class="pr"><summary><b>練習 3 題</b><span class="dn">點開作答</span></summary><div class="qs" data-q="講-3149 講-1726 講-3146"></div><p class="more">想練更多題，到<a href="https://ckboy7788.github.io/shiban-sect/" target="_blank" rel="noopener">格物仙境</a>登入，去考驗塔。</p></details></section>
+<p class="more"><a href="index.html#a3">讀完了，回到「電阻」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ci.js"></script><script src="practice.js"></script><script src="../common/app.js"></script>
+</body></html>

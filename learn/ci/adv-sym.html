@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>看起來沒辦法合併的電路｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：看起來沒辦法合併的電路。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln4" data-unit="ci-adv-sym">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b8">回到「等電位與短路」</a><p class="no">進階思考</p><h1>看起來沒辦法合併的電路</h1><p class="lead">正立方體的邊、無限長的梯子，看起來沒有串聯也沒有並聯。利用對稱和重複，還是可以算出等效電阻。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#cube">立方體的對角，等效電阻是多少？</a></li><li><a href="#ladder">一直重複下去的電路呢？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="cube"><header class="h1"><h2>立方體的對角，等效電阻是多少？</h2><p>利用對稱</p></header>
+<p>正立方體的 12 條邊都是電阻 <span class="nb"><math displaystyle="true"><mi>R</mi></math>，</span>電流由一個角 A 流進，由最遠的對角 B 流出。</p>
+<figure id="fig-cube"><div class="sim" data-sim="cube"></div><figcaption><b>圖 1</b>　顏色相同的頂點，電位相同。<span class="do"><b>動手做</b>切換步驟，看電流怎麼分。</span></figcaption></figure>
+<p>從 A 出發的三條邊完全對稱，每條分到 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi class="ma">I</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>。</span>每一條再分成兩條，各是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi class="ma">I</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>。</span>最後三條邊匯合到 B，各是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi class="ma">I</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>。</span></p>
+<p>沿著任何一條路由 A 走到 B，電壓都是</p>
+<div class="eq" id="eq-cb"><div><math display="block"><mi class="mx">V</mi><mo>=</mo><mfrac><mrow><mi class="ma">I</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mi>R</mi><mo>+</mo><mfrac><mrow><mi class="ma">I</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mi>R</mi><mo>+</mo><mfrac><mrow><mi class="ma">I</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mi>R</mi><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mi class="ma">I</mi><mi>R</mi></math></div><span>(1)</span></div>
+<p>所以等效電阻是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mi>R</mi></math>。</span></p>
+<p>也可以把電位相同的頂點併在一起：3 個並聯、6 個並聯、3 個並聯，再串聯起來，<span class="nb"><math displaystyle="true"><mfrac><mrow><mi>R</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>R</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>R</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mi>R</mi></math>。</span></p>
+</section><section class="chap c2" id="ladder"><header class="h1"><h2>一直重複下去的電路呢？</h2><p>無限長的梯子</p></header>
+<p>每一節都是一個串聯的 <math displaystyle="true"><mi>R</mi></math> 加上一個並聯的 <span class="nb"><math displaystyle="true"><mi>R</mi></math>，</span>一直重複下去。</p>
+<figure id="fig-ladder"><div class="sim" data-sim="ladder"></div><figcaption><b>圖 2</b>　每個電阻都是 1.0 Ω。<span class="do"><b>動手做</b>增加節數，看等效電阻趨近多少。</span></figcaption></figure>
+<p>無限長的梯子，<strong>拿掉第一節以後，還是一樣長</strong>。設等效電阻是 <span class="nb"><math displaystyle="true"><mi>X</mi></math>，</span>那麼後面全部也是 <span class="nb"><math displaystyle="true"><mi>X</mi></math>：</span></p>
+<div class="eq" id="eq-ld"><div><math display="block"><mi>X</mi><mo>=</mo><mi>R</mi><mo>+</mo><mfrac><mrow><mi>R</mi><mi>X</mi></mrow><mrow><mi>R</mi><mo>+</mo><mi>X</mi></mrow></mfrac></math></div><span>(2)</span></div>
+<p>整理成 <span class="nb"><math displaystyle="true"><msup><mrow><mi>X</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mi>R</mi><mi>X</mi><mo>−</mo><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>0</mn></math>，</span>取正的解：</p>
+<div class="eq" id="eq-ld2"><div><math display="block"><mi>X</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mrow><mn>5</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mi>R</mi><mo>=</mo><mn>1.62</mn><mi>R</mi></math></div><span>(3)</span></div>
+<p>這正好是<strong>黃金比例</strong>。</p>
+<details class="pr"><summary><b>練習 3 題</b><span class="dn">點開作答</span></summary><div class="qs" data-q="講-1751 講-1752 講-3449"></div><p class="more">想練更多題，到<a href="https://ckboy7788.github.io/shiban-sect/" target="_blank" rel="noopener">格物仙境</a>登入，去考驗塔。</p></details></section>
+<p class="more"><a href="index.html#b8">讀完了，回到「等電位與短路」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ci.js"></script><script src="practice.js"></script><script src="../common/app.js"></script>
+</body></html>
