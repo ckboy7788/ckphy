@@ -82,7 +82,7 @@ area:{side:1,cmp:1,hue:HG,h:250,ctl:[{k:'e',n:'軌道扁的程度（離心率，
   return{svg:night(250,g),out:[['和太陽的距離',f1(p[2],2)+' AU'],['速率 v',f1(29.8*v,1)+' km/s'],['1 個月掃過的面積',f1(PI*Math.sqrt(1-s.e**2)/12,3)+' AU²']],say:s.e?'近日點的扇形短而寬，遠日點的扇形長而窄，面積一樣大。':'軌道是圓時，距離不變，速率也不變。'}}},
 kep3:{h:348,bare:1,ctl:[],step(s,dt){s.t=(s.t||0)+dt},
  draw(s){const P=[['水星',.387,.241,'merc',5],['金星',.723,.615,'venus',7],['地球',1,1,'ea',7.500],['火星',1.524,1.881,'mars',6]],t=(s.t||0)/7,c=[180,122],u=74,X=i=>142+62*i;let o=ball(...c,12,'sunb');
-  P.forEach(([n,R,T0,k,r],i)=>{const a=2*PI*t/T0+[.6,2.4,4.2,5.6][i],x=c[0]+R*u*Math.cos(a),y=c[1]-R*u*Math.sin(a);o+=ell(...c,R*u,R*u)+ball(x,y,r,k)+T(x,y-r-5,n,'sm')});
+  P.forEach(([n,R,T0,k,r],i)=>{const a=2*PI*t/T0+[.6,2.4,4.2,5.6][i],x=c[0]+R*u*Math.cos(a),y=c[1]-R*u*Math.sin(a);o+=ell(...c,R*u,R*u)+ball(x,y,r,k)+T(x,y<30?y+r+15:y-r-5,n,'sm')});
   let g=night(244,o);P.forEach(([n,R,T0],i)=>{const x=X(i)+4;g+=T(x,264,n,'bd')+T(x,290,R.toFixed(3))+T(x,316,T0.toFixed(3))+T(x,342,(R**3/T0**2).toFixed(2),'bd')});
   g+=rows([264,290,316,342],['行星','平均半徑 R（AU）','週期 T（年）','R³÷T²']).replace(/平均半徑 R（AU）/,'半徑 R（AU）')+[271,297,323].map(y=>seg2(2,y,358,y,'gl thin')).join('');
   return{svg:g,out:[]}}},
