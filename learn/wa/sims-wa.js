@@ -20,7 +20,7 @@ const pic=(u,x,y,w,h)=>u?`<image href="${u}" x="${x}" y="${y}" width="${w}" heig
 // 波程差是 q 個波長的雙曲線（波源在 cx±c，水平線 y0，只畫上半部到 y1），長度單位是像素
 const hyp=(cx,y0,c,dl,y1,sgn,st)=>{const a=dl/2;if(a<.01)return ln(cx,y0,cx,y1,st);if(a>c-.01)return ln(cx+sgn*c,y0,cx+sgn*400,y0,st);const b=Math.sqrt(c*c-a*a);let d='';for(let i=0;i<=40;i++){const Y=(y0-y1)*i/40;d+=(i?'L':'M')+(cx+sgn*a*Math.sqrt(1+Y*Y/b/b)).toFixed(1)+' '+(y0-Y).toFixed(1)}return`<path d="${d}" style="fill:none;${st}"/>`};
 const AL='stroke:#d9480f;stroke-width:2.6',NL='stroke:var(--ink);stroke-width:2.2;stroke-dasharray:6 5';
-const two=(s,flip,P)=>{const lam=44,c=s.d*lam/2,cx=180,y0=226,y1=40,id=`${flip}-${s.d}`,k=2*PI/lam,u=field(id,176,100,(i,j)=>{const x=4+i*2-cx,y=y0-(y1+j*2);return .5*(Math.cos(k*Math.hypot(x+c,y)-.4)+(flip?-1:1)*Math.cos(k*Math.hypot(x-c,y)-.4))});
+const twoS=(s,flip,P)=>{const lam=44,c=s.d*lam/2,cx=180,y0=226,y1=40,id=`${flip}-${s.d}`,k=2*PI/lam,u=field(id,176,100,(i,j)=>{const x=4+i*2-cx,y=y0-(y1+j*2);return .5*(Math.cos(k*Math.hypot(x+c,y)-.4)+(flip?-1:1)*Math.cos(k*Math.hypot(x-c,y)-.4))});
  let g=pic(u,4,40,352,200),L='',lb='';const nm=(q,sg_)=>{const a=q*lam/2;if(a>c-.5)return;const b=Math.sqrt(Math.max(0,c*c-a*a)),x=cx+sg_*a*Math.sqrt(1+186*186/b/b);if(x>14&&x<346){const an=Number.isInteger(q)!==!!flip,n=an?(flip?q+.5:q):(flip?q:q+.5);lb+=T(x.toFixed(1),32,(an?'A':'N')+`<tspan dy="4" font-size="10">${n}</tspan>`,an?'':'bd')}};
  for(let q=0;q<=s.d+1e-9;q+=.5){const an=Number.isInteger(q)!==!!flip;for(const e of q?[1,-1]:[1]){L+=hyp(cx,y0,c,q*lam,y1,e,an?AL:NL);nm(q,e)}}
  g+=clipR('two'+(flip?'b':'a'),4,40,352,200,L)+lb+ball(cx-c,y0,6,'dkf')+ball(cx+c,y0,6,'dkf')+T(cx-c,258,'S₁','bd')+T(cx+c,258,'S₂','bd');return g};
@@ -77,9 +77,9 @@ pair:{side:1,cmp:1,hue:HA,h:330,ctl:[{k:'x',n:'P 點的位置',u:'cm',min:-7,max
 lines:{side:1,cmp:1,still:1,hue:HA,h:268,ctl:[{k:'x',n:'P 點的位置（波長的倍數）',u:'',min:-3.5,max:3.5,step:.05,v:1.2,fmt:x=>sg(x,2)},{k:'d',n:'兩波源的距離（波長的倍數）',u:'',min:1,max:4,step:.5,v:3,fmt:x=>x.toFixed(1)}],
  draw(s){const L=44,c=s.d*L/2,xp=180+s.x*L,yp=112,r1=Math.hypot(xp-180+c,226-yp),r2=Math.hypot(xp-180-c,226-yp),q=Math.abs(r1-r2)/L,n=Math.round(q),m=Math.round(q+.5),N=['中央','第一','第二','第三','第四','第五'];
   const w=Math.abs(q-n)<.06?N[n]+'腹線':Math.abs(q-m+.5)<.06?N[m]+'節線':'兩條線之間';
-  return{svg:two(s,0)+seg2(180-c,226,xp,yp,'gl')+seg2(180+c,226,xp,yp,'gl')+ball(xp,yp,7,'b1')+T(xp+(xp>330?-15:15),yp-8,'P','bd'),out:[['波程差',q.toFixed(2)+' λ','\\Delta\\ell'],['P 點在',w]],say:w.includes('腹')?'波程差是整數個波長，兩個波步調相同。':w.includes('節')?'波程差是半波長的奇數倍，兩個波互相抵銷。':'波源的距離愈大，線的條數愈多。A 是腹線，N 是節線。'}}},
+  return{svg:twoS(s,0)+seg2(180-c,226,xp,yp,'gl')+seg2(180+c,226,xp,yp,'gl')+ball(xp,yp,7,'b1')+T(xp+(xp>330?-15:15),yp-8,'P','bd'),out:[['波程差',q.toFixed(2)+' λ','\\Delta\\ell'],['P 點在',w]],say:w.includes('腹')?'波程差是整數個波長，兩個波步調相同。':w.includes('節')?'波程差是半波長的奇數倍，兩個波互相抵銷。':'波源的距離愈大，線的條數愈多。A 是腹線，N 是節線。'}}},
 swap:{side:1,cmp:1,still:1,hue:HA,h:268,seg:{k:'m',v:'1',o:[['0','同相'],['1','反相']]},ctl:[{k:'d',n:'兩波源的距離（波長的倍數）',u:'',min:.6,max:4,step:.2,v:2.2,fmt:x=>x.toFixed(1)}],
- draw(s){const f=+s.m,i=2*Math.floor(s.d+1e-9)+1,h=2*Math.floor(s.d+.5+1e-9);return{svg:two(s,f),out:[['腹線',(f?h:i)+' 條'],['節線',(f?i:h)+' 條']],say:f?'反相時，中央線是節線，節線的總數是奇數。':'同相時，中央線是腹線，腹線的總數是奇數。'}}},
+ draw(s){const f=+s.m,i=2*Math.floor(s.d+1e-9)+1,h=2*Math.floor(s.d+.5+1e-9);return{svg:twoS(s,f),out:[['腹線',(f?h:i)+' 條'],['節線',(f?i:h)+' 條']],say:f?'反相時，中央線是節線，節線的總數是奇數。':'同相時，中央線是腹線，腹線的總數是奇數。'}}},
 count:{side:1,cmp:1,hue:HA,h:220,ctl:[{k:'d',n:'兩波源的距離（波長的倍數）',u:'',min:.5,max:5,step:.1,v:2.5,pm:0,fmt:x=>x.toFixed(1)}],
  step(s,dt){s.p=((s.p||0)+dt*3)%(2*PI)},
  draw(s){const K=60,cx=180,y=96,c=s.d*K/2,co=Math.cos(s.p||0);let g='',w=(q,st)=>{let d='';for(let i=0;i<=120;i++){const x=-c+2*c*i/120;d+=(i?'L':'M')+(cx+x).toFixed(1)+' '+(y-34*q*Math.cos(2*PI*x/K)).toFixed(1)}return`<path d="${d}" style="fill:none;${st}"/>`};
