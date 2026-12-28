@@ -44,7 +44,7 @@ rough:{side:1,cmp:1,hue:HE,h:240,on(k,s){s.c=0},ctl:[{k:'h',n:'出發的高度 h
 lift2:{side:1,cmp:1,hue:HE,h:236,on(k,s){s.c=0},ctl:[{k:'a',n:'甲馬達的功率',u:'W',min:50,max:250,step:25,v:200},{k:'b',n:'乙馬達的功率',u:'W',min:50,max:250,step:25,v:100}],
  step(s,dt){s.c=(s.c||0)+dt*3;if(s.c>1000/Math.min(s.a,s.b)+3)s.c=0},
  draw(s){const c=s.c??3,H=126,y=206,col=(x,P,n)=>{const t=Math.min(c,1000/P),h=t*P/1000,Y=y-22-H*h;return`<rect x="${x-30}" y="24" width="60" height="16" rx="3" class="dkf"/>`+ball(x,46,9,'plate gl')+seg2(x,54,x,Y,'gl')+`<path d="M${x-15} ${Y.toFixed(1)}h30l-4 22h-22z" class="b2"/>`+T(x,18,n+'　'+P+' W','bd')+T(x+44,(Y+16).toFixed(1),f1(t)+' s','bd','start')};
-  let g=seg2(20,y,340,y,'gl')+seg2(20,y-22-H,340,y-22-H,'gl thin dash')+col(90,s.a,'甲')+col(244,s.b,'乙')+T(166,y-22-H+16,'5.0 m','sm')+T(180,228,'地面','sm');
+  let g=seg2(20,y,340,y,'gl')+seg2(20,y-22-H,340,y-22-H,'gl thin dash')+col(90,s.a,'甲')+col(244,s.b,'乙')+T(166,y-28-H,'5.0 m','sm')+T(180,228,'地面','sm');
   return{svg:g,out:[['各自要作的功','1000 J','W=mgh'],['甲花的時間',f1(1000/s.a)+' s','\\Delta t=\\frac{W}{P}'],['乙花的時間',f1(1000/s.b)+' s']],say:s.a===s.b?'功率相同，同時吊到。':'兩台作的功一樣多，功率大的'+(s.a>s.b?'甲':'乙')+'先吊到。'}}},
 spE:{side:1,cmp:1,still:1,hue:HE,h:266,ctl:[{k:'x',n:'伸長量 x',u:'cm',min:0,max:20,step:1,v:10},{k:'k',n:'彈性常數 k',u:'N/m',min:100,max:300,step:50,v:200}],
  draw(s){const x=s.x/100,F=s.k*x,U=.5*s.k*x*x,ox=60,X=c=>ox+c*13,Y=f=>222-f*2.1;
