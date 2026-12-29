@@ -67,7 +67,7 @@ footer{padding:40px 0 10px;font-size:14px;color:var(--soft)}
 /* 進階思考：正文只列問題，點了才到另一頁 */
 .adv{border:2px solid var(--v);border-radius:14px;padding:14px 20px 8px;margin:2em auto!important}.adv>b{display:block;font:22px/1.5 Huninn,"Noto Sans TC",sans-serif;color:var(--v)}.adv p{font-size:16px;margin:0 0 6px}.adv ul{list-style:none;margin:0;padding:0}.adv li+li{border-top:1px solid var(--line)}.adv a{display:block;padding:11px 0;line-height:1.5;color:var(--v);font-weight:700}
 .advp #hero .wrap{padding-bottom:20px}.advp h1{font-size:clamp(32px,5vw,48px)}.advp .back{font-size:16px}
-.out dt .ka,.out dt .kf{display:inline!important;font-size:inherit!important;margin:0!important}sub{line-height:0}sub.sb{font-size:.74em;vertical-align:-.22em}
+.out dt .ka,.out dt .kf{display:inline!important;font-size:inherit!important;margin:0!important}sub{line-height:0}sub.sb,.sim label sub,.sim .out dt>b sub{font-size:.74em;vertical-align:-.22em}
 .rider{fill:light-dark(#7fa9c9,#2f526d)}.arm{fill:none;stroke:light-dark(#7fa9c9,#2f526d);stroke-width:11;stroke-linecap:round}.bar{stroke:#17303f;stroke-width:6;stroke-linecap:round}.tread{stroke:#8d979d;stroke-width:2}.helm{fill:#e9a100}
 /* 機車圖的背景與成功畫面 */
 .sky{fill:light-dark(#dff2fb,#1b2c3a)}.hill{fill:light-dark(#c3dfb6,#27402f)}.grass{fill:light-dark(#d9ebbd,#22352a)}.tar{fill:light-dark(#d3d9dc,#3b4852)}.edge{fill:none;stroke:light-dark(#fff,#8b99a3);stroke-width:2}.mid{fill:none;stroke:light-dark(#f2b705,#b98d1c);stroke-width:3;stroke-dasharray:16 14}.trk{fill:light-dark(#a98a68,#6d573f)}.leaf{fill:light-dark(#8dbf78,#3f6b47)}.tsh{fill:#17303f;opacity:.16}
