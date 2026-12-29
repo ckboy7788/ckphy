@@ -322,6 +322,7 @@ const pipe=(s,q,shut,len)=>{const x0=26,w=len,x1=x0+w,y=78,H=30,k=q*PI/2/w,f=x=>
  return g+(shut?`<rect x="${x0-8}" y="${y+74}" width="7" height="40" class="dkf"/>`:'')};
 const WVF=[[[1,1]],[[1,1],[2,.6],[3,.35]],[[1,1],[3,.75],[5,.4]]],wsum=(h,x)=>h.reduce((a,[n,b])=>a+b*Math.sin(2*PI*n*x),0);
 
+const chW=x=>Math.abs(x)<.01?'不動':(x>0?'朝向 ':'背向 ')+Math.abs(x).toFixed(1)+' 倍';
 Object.assign(SIMS,{
 dop:{side:1,cmp:1,hue:HS,h:240,ctl:[{k:'u',n:'聲源的速率（聲速的倍數）',u:'',min:0,max:.8,step:.05,v:.4,fmt:x=>x.toFixed(2)+' 倍'}],
  step(s,dt){s.t=((s.t??0)+dt*.9)%1},
@@ -329,6 +330,34 @@ dop:{side:1,cmp:1,hue:HS,h:240,ctl:[{k:'u',n:'聲源的速率（聲速的倍數�
   g=`<clipPath id="so-dop"><rect x="8" y="8" width="344" height="200"/></clipPath><g clip-path="url(#so-dop)">${g}</g>`;if(s.u>1.01){const a=Math.asin(1/s.u),l=230;for(const d of[1,-1])g+=`<g clip-path="url(#so-dop)">${seg2(x0,y,x0-l*Math.cos(a),y+d*l*Math.sin(a),'ln a')}</g>`}
   g+=(s.u?arr(x0,y,x0+20+40*s.u,y,'dkl'):'')+ball(x0,y,7,'b1')+T(14,230,'後方','sm','start')+T(346,230,'前方','sm','end');
   const F=s.u<1?1/(1-s.u):0;return{svg:g,out:[['前方的波長',s.u<1?(1-s.u).toFixed(2)+' 倍':'波前重疊'],['前方聽到的頻率',s.u<.999?F.toFixed(2)+' 倍':'無法計算',''],['後方聽到的頻率',(1/(1+s.u)).toFixed(2)+' 倍','']],say:!s.u?'聲源不動，波前是同心圓，前後聽到的頻率相同。':s.u<.999?'前方的波前擠在一起，波長短，音調高；後方的波前拉開，音調低。':s.u<1.01?'聲源和自己發出的波前一樣快，波前全部擠在正前方。':'聲源比聲音快，波前疊成錐形的震波，用紅線標示。'}}},
-ears:{side:1,cmp:1,hue:HS,h:216,ctl:[{k:'u',n:'觀察者的速度（聲速的倍數）',u:'',min:-.5,max:.5,step:.25,v:.5,pm:1,fmt:x=>x?(x>0?'靠近 ':'遠離 ')+Math.abs(x).toFixed(2)+' 倍':'0'}],step(s,dt){if(s.u!==s.o){s.o=s.u;s.t=0}s.t=((s.t??2.6)+dt*.8)%5.4},draw(s){const L=36,y=86,xs=34,p=Math.min(4,s.t??2.6),X0=xs+L*(s.u>0?8:s.u<0?5:6),xo=X0-s.u*L*p,n=Math.floor((1+s.u)*p+1e-6);let g='';for(let k=0;k<14;k++){const r=(k+p%1)*L;if(r>4&&r<330)g+=`<circle cx="${xs}" cy="${y}" r="${r.toFixed(1)}" style="fill:none;${ls('v',2.4)};opacity:.7"/>`}g=`<clipPath id="so-ear"><rect x="8" y="8" width="344" height="136"/></clipPath><g clip-path="url(#so-ear)">${g}</g>`+ball(xs,y,8,'b1')+T(xs,y+28,'聲源','sm')+person(xo.toFixed(1),y+26,'#0a7a55')+(s.u?arr(xo,y-34,xo-s.u*84,y-34,'dkl'):'');for(let i=0;i<6;i++)g+=`<circle cx="${130+i*32}" cy="172" r="10" style="fill:${i<n?'var(--v)':'none'};stroke:var(--v);stroke-width:2"/>`;g+=T(18,177,'遇到的波前','sm','start')+T(18,206,`經過 ${p.toFixed(1)} 個週期`,'sm','start');return{svg:g,out:[['觀察到的頻率',(1+s.u).toFixed(2)+' 倍',''],['空氣中的波長','不變','']],say:!s.u?'觀察者不動，4 個週期遇到 4 個波前，頻率不變。':s.u>0?`迎著波走，4 個週期遇到 ${4+4*s.u} 個波前，頻率變高。`:`離開聲源，4 個週期只遇到 ${4+4*s.u} 個波前，頻率變低。`}}},
+chase:{side:1,cmp:1,hue:HS,h:176,ctl:[{k:'a',n:'聲源的速率（聲速的倍數）',u:'',min:-.4,max:.4,step:.1,v:-.2,fmt:chW},{k:'b',n:'觀察者的速率（聲速的倍數）',u:'',min:-.4,max:.4,step:.1,v:.4,fmt:chW}],on(k,s){s.t=0},step(s,dt){s.t=(s.t??1.4)+dt*.8;if(s.t>4.6)s.t=0},
+ // 正的是朝向對方移動。觀察者在左、聲源在右；λ₀ 畫成 36，聲速每單位時間 60
+ draw(s){const c=60,P=.6,t=Math.min(4,s.t??1.4),y=88,vs=-s.a*c,vo=s.b*c,S0=vs<0?334:334-vs*4,O0=vo>=0?26:26-vo*4,xs=S0+vs*t,xo=O0+vo*t,q=n=>S0+vs*n*P-c*(t-n*P);let g='';
+  for(let n=Math.floor(t/P);n>-20;n--){const r=c*(t-n*P);if(r>3)g+=`<circle cx="${(S0+vs*n*P).toFixed(1)}" cy="${y}" r="${r.toFixed(1)}" style="fill:none;${ls('v',2.4)};opacity:.6"/>`}
+  g=`<clipPath id="so-chase"><rect x="8" y="42" width="344" height="86"/></clipPath><g clip-path="url(#so-chase)">${g}</g>`;
+  const w=(1-s.a)*36,m=(xo+xs)/2;let n=Math.floor(t/P);while(q(n)>m+w/2&&n>-30)n--;const x1=q(n),x2=q(n+1);
+  g+=arr((x1+x2)/2,y,x1,y,'x')+arr((x1+x2)/2,y,x2,y,'x')+T((x1+x2)/2,y-9,'λ′','cx');
+  g+=person(xo.toFixed(1),y+26,'#0a7a55')+ball(xs.toFixed(1),y,9,'b1');
+  const cx=x=>Math.min(326,Math.max(34,x)).toFixed(1);g+=T(cx(xo),16,'觀察者','bd')+T(cx(xs),16,'聲源','bd');
+  if(s.b)g+=arr(xo-vo*.8,30,xo+vo*.8,30,'v');if(s.a)g+=arr(xs-vs*.8,30,xs+vs*.8,30,'v');
+  g+=arr(m,146,xo,146,'dkl')+arr(m,146,xs,146,'dkl')+T(m,167,s.a+s.b>.01?'距離減少':s.a+s.b<-.01?'距離增加':'距離不變','bd');
+  const l=1-s.a,v=1+s.b,f=v/l,W=(x,a,b)=>x>1.001?a:x<.999?b:'不變',d=s.a+s.b;
+  return{svg:g,out:[['視波長 λ′（看聲源）',W(l,'變長','變短'),''],['視波速 v′（看觀察者）',W(v,'變大','變小'),''],['視頻率 f′（看兩者相對）',W(f,'變高','變低'),'']],
+   say:(s.a?`聲源${s.a>0?'朝向觀察者移動，視波長變短':'背向觀察者移動，視波長變長'}。`:'聲源不動，視波長不變。')+(s.b?`觀察者${s.b>0?'朝向聲源移動，視波速變大':'背向聲源移動，視波速變小'}。`:'觀察者不動，視波速不變。')+(d>.01?'距離減少，視頻率變高。':d<-.01?'距離增加，視頻率變低。':'兩者的距離不變，視頻率也不變。')}}},
+cases:{bare:1,hue:HS,h:462,al:'六種情形同時播放，',ctl:[],step(s,dt){s.t=(s.t??2)+dt*.8;if(s.t>4.6)s.t=0},
+ // 每列一種情形：聲源、觀察者的速度（正的是朝向對方），聲速每單位時間 36，λ₀ 畫成 20
+ draw(s){const c=36,P=20/36,t=Math.min(4,s.t??2);let g='';
+  [['只有聲源動，朝向觀察者',.35,0],['只有聲源動，背向觀察者',-.35,0],['只有觀察者動，朝向聲源',0,.35],['只有觀察者動，背向聲源',0,-.35],['聲源背向觀察者，觀察者追得更快',-.25,.5],['聲源朝向觀察者，觀察者逃得更快',.25,-.5]].forEach(([n,a,b],i)=>{
+   const Y=i*77,y=Y+48,vs=-a*c,vo=b*c,S0=vs<0?212:212-vs*4,O0=vo>=0?18:18-vo*4,xs=S0+vs*t,xo=O0+vo*t,q=k=>S0+vs*k*P-c*(t-k*P);
+   if(i>3)g+=`<rect x="2" y="${Y+1}" width="356" height="75" rx="8" style="fill:var(--sky);opacity:.55"/>`;
+   let w='';for(let k=Math.floor(t/P);k>-20;k--){const r=c*(t-k*P);if(r>2)w+=`<circle cx="${(S0+vs*k*P).toFixed(1)}" cy="${y}" r="${r.toFixed(1)}" style="fill:none;${ls('v',1.8)};opacity:.6"/>`}
+   g+=`<clipPath id="so-c${i}"><rect x="8" y="${Y+24}" width="216" height="48"/></clipPath><g clip-path="url(#so-c${i})">${w}</g>`;
+   const m=(xo+xs)/2,L=(1-a)*20;let k=Math.floor(t/P);while(q(k)>m+L/2&&k>-30)k--;const x1=q(k),x2=q(k+1),h=(x1+x2)/2;
+   g+=arr(h,y,x1,y,'x')+arr(h,y,x2,y,'x')+T(8,Y+17,n,'bd','start')+`<g transform="translate(${xo.toFixed(1)} ${y+16}) scale(.62)">${person(0,0,'#0a7a55')}</g>`+ball(xs.toFixed(1),y,6,'b1');
+   const V=(x,v)=>v?arr(x-Math.sign(v)*11,y+23,x+Math.sign(v)*11,y+23,'v'):'';g+=V(xs,vs)+V(xo,vo);
+   const d=a+b,R=(x,yy,nm,u,cl)=>T(x,yy,nm+u,u==='不變'?'sm':cl,'start');
+   g+=R(234,y-6,'波長',a?(a>0?'變短':'變長'):'不變','cx')+R(298,y-6,'波速',b?(b>0?'變大':'變小'):'不變','cv')+R(234,y+16,'距離',d>0?'減少':'增加','bd')+R(298,y+16,'頻率',d>0?'變高':'變低','ca')});
+  return{svg:g,out:[]}}},
+ears:{side:1,cmp:1,hue:HS,h:216,ctl:[{k:'u',n:'觀察者的速度（聲速的倍數）',u:'',min:-.5,max:.5,step:.25,v:.5,pm:1,fmt:x=>x?(x>0?'朝向 ':'背向 ')+Math.abs(x).toFixed(2)+' 倍':'0'}],step(s,dt){if(s.u!==s.o){s.o=s.u;s.t=0}s.t=((s.t??2.6)+dt*.8)%5.4},draw(s){const L=36,y=86,xs=34,p=Math.min(4,s.t??2.6),X0=xs+L*(s.u>0?8:s.u<0?5:6),xo=X0-s.u*L*p,n=Math.floor((1+s.u)*p+1e-6);let g='';for(let k=0;k<14;k++){const r=(k+p%1)*L;if(r>4&&r<330)g+=`<circle cx="${xs}" cy="${y}" r="${r.toFixed(1)}" style="fill:none;${ls('v',2.4)};opacity:.7"/>`}g=`<clipPath id="so-ear"><rect x="8" y="8" width="344" height="136"/></clipPath><g clip-path="url(#so-ear)">${g}</g>`+ball(xs,y,8,'b1')+T(xs,y+28,'聲源','sm')+person(xo.toFixed(1),y+26,'#0a7a55')+(s.u?arr(xo,y-34,xo-s.u*84,y-34,'dkl'):'');for(let i=0;i<6;i++)g+=`<circle cx="${130+i*32}" cy="172" r="10" style="fill:${i<n?'var(--v)':'none'};stroke:var(--v);stroke-width:2"/>`;g+=T(18,177,'遇到的波前','sm','start')+T(18,206,`經過 ${p.toFixed(1)} 個週期`,'sm','start');return{svg:g,out:[['觀察到的頻率',(1+s.u).toFixed(2)+' 倍',''],['空氣中的波長','不變','']],say:!s.u?'觀察者不動，4 個週期遇到 4 個波前，頻率不變。':s.u>0?`朝向聲源移動，4 個週期遇到 ${4+4*s.u} 個波前，頻率變高。`:`背向聲源移動，4 個週期只遇到 ${4+4*s.u} 個波前，頻率變低。`}}},
 });
 })();

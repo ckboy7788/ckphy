@@ -16,6 +16,7 @@ const pipe=(s,q,shut,len)=>{const x0=26,w=len,x1=x0+w,y=78,H=30,k=q*PI/2/w,f=x=>
  const n=Math.round(w/8),am=Math.min(16,.65/k)/H;for(let i=0;i<=n;i++){const x=x0+w*i/n+c*f(x0+w*i/n)*am;if(x>x0-1||!shut)for(const r of[0,1,2])g+=ball(x.toFixed(1),y+82+r*12,2.6,'dkf')}
  return g+(shut?`<rect x="${x0-8}" y="${y+74}" width="7" height="40" class="dkf"/>`:'')};
 const WVF=[[[1,1]],[[1,1],[2,.6],[3,.35]],[[1,1],[3,.75],[5,.4]]],wsum=(h,x)=>h.reduce((a,[n,b])=>a+b*Math.sin(2*PI*n*x),0);
+const chW=x=>Math.abs(x)<.01?'不動':(x>0?'朝向 ':'背向 ')+Math.abs(x).toFixed(1)+' 倍';
 Object.assign(SIMS,{
 tube:{side:1,cmp:1,hue:HS,h:200,ctl:[{k:'A',n:'音量（振幅）',u:'',min:1,max:5,step:1,v:4,fmt:x=>x+' 格'},{k:'w',n:'波長',u:'cm',min:60,max:140,step:10,v:100}],
  step(s,dt){s.t=(s.t||0)+dt},
@@ -84,6 +85,20 @@ dop:{side:1,cmp:1,hue:HS,h:240,ctl:[{k:'u',n:'聲源的速率（聲速的倍數�
   g=`<clipPath id="so-dop"><rect x="8" y="8" width="344" height="200"/></clipPath><g clip-path="url(#so-dop)">${g}</g>`;if(s.u>1.01){const a=Math.asin(1/s.u),l=230;for(const d of[1,-1])g+=`<g clip-path="url(#so-dop)">${seg2(x0,y,x0-l*Math.cos(a),y+d*l*Math.sin(a),'ln a')}</g>`}
   g+=(s.u?arr(x0,y,x0+20+40*s.u,y,'dkl'):'')+ball(x0,y,7,'b1')+T(14,230,'後方','sm','start')+T(346,230,'前方','sm','end');
   const F=s.u<1?1/(1-s.u):0;return{svg:g,out:[['前方的波長',s.u<1?(1-s.u).toFixed(2)+' 倍':'波前重疊'],['前方聽到的頻率',s.u<.999?F.toFixed(2)+' 倍':'無法計算','f\'=\\frac{v}{v-v_s}f'],['後方聽到的頻率',(1/(1+s.u)).toFixed(2)+' 倍','f\'=\\frac{v}{v+v_s}f']],say:!s.u?'聲源不動，波前是同心圓，前後聽到的頻率相同。':s.u<.999?'前方的波前擠在一起，波長短，音調高；後方的波前拉開，音調低。':s.u<1.01?'聲源和自己發出的波前一樣快，波前全部擠在正前方。':'聲源比聲音快，波前疊成錐形的震波，用紅線標示。'}}},
+chase:{side:1,cmp:1,hue:HS,h:176,ctl:[{k:'a',n:'聲源的速率（聲速的倍數）',u:'',min:-.4,max:.4,step:.1,v:-.2,fmt:chW},{k:'b',n:'觀察者的速率（聲速的倍數）',u:'',min:-.4,max:.4,step:.1,v:.4,fmt:chW}],on(k,s){s.t=0},step(s,dt){s.t=(s.t??1.4)+dt*.8;if(s.t>4.6)s.t=0},
+ // 正的是朝向對方移動。觀察者在左、聲源在右；λ₀ 畫成 36，聲速每單位時間 60
+ draw(s){const c=60,P=.6,t=Math.min(4,s.t??1.4),y=88,vs=-s.a*c,vo=s.b*c,S0=vs<0?334:334-vs*4,O0=vo>=0?26:26-vo*4,xs=S0+vs*t,xo=O0+vo*t,q=n=>S0+vs*n*P-c*(t-n*P);let g='';
+  for(let n=Math.floor(t/P);n>-20;n--){const r=c*(t-n*P);if(r>3)g+=`<circle cx="${(S0+vs*n*P).toFixed(1)}" cy="${y}" r="${r.toFixed(1)}" style="fill:none;${ls('v',2.4)};opacity:.6"/>`}
+  g=`<clipPath id="so-chase"><rect x="8" y="42" width="344" height="86"/></clipPath><g clip-path="url(#so-chase)">${g}</g>`;
+  const w=(1-s.a)*36,m=(xo+xs)/2;let n=Math.floor(t/P);while(q(n)>m+w/2&&n>-30)n--;const x1=q(n),x2=q(n+1);
+  g+=arr((x1+x2)/2,y,x1,y,'x')+arr((x1+x2)/2,y,x2,y,'x')+T((x1+x2)/2,y-9,'λ′','cx');
+  g+=person(xo.toFixed(1),y+26,'#0a7a55')+ball(xs.toFixed(1),y,9,'b1');
+  const cx=x=>Math.min(326,Math.max(34,x)).toFixed(1);g+=T(cx(xo),16,'觀察者','bd')+T(cx(xs),16,'聲源','bd');
+  if(s.b)g+=arr(xo-vo*.8,30,xo+vo*.8,30,'v');if(s.a)g+=arr(xs-vs*.8,30,xs+vs*.8,30,'v');
+  g+=arr(m,146,xo,146,'dkl')+arr(m,146,xs,146,'dkl')+T(m,167,s.a+s.b>.01?'距離減少':s.a+s.b<-.01?'距離增加':'距離不變','bd');
+  const l=1-s.a,v=1+s.b,f=v/l,W=(x,a,b)=>x.toFixed(2)+' 倍，'+(x>1.001?a:x<.999?b:'不變'),d=s.a+s.b;
+  return{svg:g,out:[['視波長 λ′（看聲源）',W(l,'變長','變短'),`\\lambda'=\\frac{v${s.a?(s.a>0?'-v_s':'+v_s'):''}}{f}`],['視波速 v′（看觀察者）',W(v,'變大','變小'),`v'=v${s.b?(s.b>0?'+v_o':'-v_o'):''}`],['視頻率 f′（看兩者相對）',W(f,'變高','變低'),"f'=\\frac{v'}{\\lambda'}"]],
+   say:(s.a?`聲源${s.a>0?'朝向觀察者移動，視波長變短':'背向觀察者移動，視波長變長'}。`:'聲源不動，視波長不變。')+(s.b?`觀察者${s.b>0?'朝向聲源移動，視波速變大':'背向聲源移動，視波速變小'}。`:'觀察者不動，視波速不變。')+(d>.01?'距離減少，視頻率變高。':d<-.01?'距離增加，視頻率變低。':'兩者的距離不變，視頻率也不變。')}}},
 beat:{side:1,cmp:1,hue:HS,h:290,btn:LISTEN,on(k,s){if(k==='snd'&&s.snd){s.st=0;const h=[[440,1],[440+s.d,1]];h.len=3;play(h)}},still:1,ctl:[{k:'d',n:'頻率差',u:'Hz',min:0,max:5,step:1,v:2}],
  step(s,dt){stopSnd(s,dt,3.1)},
  draw(s){const x0=20,w=320,f=20,a=x=>Math.sin(2*PI*f*(x-x0)/w),b=x=>Math.sin(2*PI*(f+s.d)*(x-x0)/w);let g=T(x0,16,'第一個聲音','sm','start')+wv(x=>17*a(x),x0,x0+w,42,ls('v',2),600)+T(x0,82,'第二個聲音','sm','start')+wv(x=>17*b(x),x0,x0+w,108,ls('f',2),600)+T(x0,150,'疊加以後','bd','start')+wv(x=>19*(a(x)+b(x)),x0,x0+w,206,ls('x',2.4),600);if(s.d)for(const q of[1,-1])g+=wv(x=>q*38*Math.cos(PI*s.d*(x-x0)/w),x0,x0+w,206,TH);
