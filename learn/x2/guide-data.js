@@ -26,7 +26,7 @@ const arc=(c,r,a,b,k='c1')=>b-a>=2*PI-.001?`<circle cx="${c[0]}" cy="${c[1]}" r=
 // dot(x,y,顏色,半徑)、man 用 sims-x2.js 裡的
 const HB={x:'x',v:'v',a:'a',g:'a',y:'x',r:'x'};
 let CP=0;const clp=(g,vb)=>{if(!vb)return g;const [x,y,w,h]=vb.split(' '),id='gc'+(CP=(CP+1)%4000);return`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">${g}</g>`};
-const so=(key,s,pk=[],vb)=>{const r=SIMS[key].draw(s);return{svg:clp(r.svg,vb),vb:vb||`0 0 360 ${SIMS[key].h}`,out:pk.map(i=>`<span>${tint(r.out[i][0].replace('<sub>g</sub>',''),HB)} <b>${String(r.out[i][1]).replace(/<svg[^]*?<\/svg>/g,'').trim()}</b></span>`).join(' ')}};
+const so=(key,s,pk=[],vb)=>{const r=SIMS[key].draw(s);return{svg:clp(r.svg,vb),vb:vb||`0 0 360 ${SIMS[key].h}`,out:pk.filter(i=>r.out[i]).map(i=>`<span>${tint(r.out[i][0].replace('<sub>g</sub>',''),HB)} <b>${String(r.out[i][1]).replace(/<svg[^]*?<\/svg>/g,'').trim()}</b></span>`).join(' ')}};
 // 會自己動的圖：同一句話裡接著跑，換一句（tag 不同）就從頭開始
 let LV={};const lv=(key,tag,init,dt,pk,vb)=>{if(LV.k!==key+tag){LV={k:key+tag,s:{...init}};if(init.go)SIMS[key].on('go',LV.s)}if(SIMS[key].step)SIMS[key].step(LV.s,dt);return so(key,LV.s,pk,vb)};
 // 拿掉某一種箭頭和它的標籤（還沒講到，或會洩漏答案的時候用）
@@ -169,15 +169,15 @@ LS.push(
  guess:{say:'把球水平丟出去，高度不變，初速度變成 2 倍。',q:'落地的水平距離變成幾倍？',o:['2 倍','4 倍','不變'],a:0},
  cues:[
  {k:'45,20',d:10,t:'兩個方向各寫一套。鉛直方向是自由落體，水平方向是等速度運動。',b:'兩個方向各寫一套|H|水平 $x=v_0t$，鉛直 $y=\\frac{1}{2}gt^2$'},
- {k:'45,20',d:9,t:'先由鉛直方向求時間。落地時間只和高度有關。',b:'落地時間由高度決定|H|$$T=\\sqrt{\\frac{2h}{g}}$$'},
+ {k:'80,20,v',d:9,t:'先由鉛直方向求時間。三顆球初速度相同，愈高的愈晚落地，落地時間只和高度有關。',b:'落地時間由高度決定|H|$$T=\\sqrt{\\frac{2h}{g}}$$'},
  {k:'45,20',d:9,t:'再用水平方向求距離，等於初速度乘以飛行時間，稱為水平射程。',b:'水平射程|H|$$R=v_0T$$'},
- {k:'45,10',d:9,clr:1,t:'初速度減成一半，時間不變，射程就只剩一半。',b:'初速度 2 倍，射程 **2 倍**'},
+ {k:'80,30,h',d:9,clr:1,t:'高度相同的三顆球同時落地。初速度減成一半，射程就只剩一半。',b:'初速度 2 倍，射程 **2 倍**'},
  {k:'t',d:11,t:'例如鋼珠由 1.25 公尺高的桌邊，以每秒 3 公尺飛出。時間是 0.5 秒，落在 1.5 公尺外。',b:'$T=\\sqrt{\\frac{2\\times 1.25}{10}}=0.50$ s，$R=3.0\\times 0.50=1.5$ m'}],
  tr:{init:{h:45,v:15},ctl:[{k:'h',n:'拋出的高度 $h$',min:5,max:80,step:5,u:' m'},{k:'v',n:'初速度 $v_0$',min:5,max:30,step:5,u:' m/s'}],task:[
   {t:'任務一：讓飛行時間變成 2.0 s。',say:'時間只和哪一個有關？',ok:s=>s.h===20,r:'$h=\\frac{1}{2}\\times 10\\times 2^2=20$ m，**和初速度無關**。'},
   {t:'任務二：高度不變，讓水平射程變成 50 m。',say:'射程等於初速度乘以 2 秒。',ok:s=>s.h===20&&s.v===25,r:'$50=v_0\\times 2.0$，初速度 **25 m/s**。'}]},
  ck:{say:'先求時間。',q:'在 80 m 高的地方，以 15 m/s 水平拋出一球。取 $g=10$ m/s²，水平射程是多少？',o:['60 m','120 m','240 m'],a:0,h:['','時間是 $\\sqrt{\\frac{2\\times 80}{10}}$，等於 4 秒，不是 8 秒。','時間有沒有忘記開根號？'],r:'$T=4.0$ s，$R=15\\times 4.0=60$ m。'},
- draw({k,dt,s}){const S=(tag,h,v,o=[0,1])=>lw('hor',tag,{h,v},dt,o);if(k==='try')return S('t'+s.h+','+s.v,s.h,s.v);if(k==='guess')return so('hor',{h:45,v:15,t:0},[],'0 90 200 124');if(k==='check')return so('hor',{h:80,v:15,t:s.ans?4:0},s.ans?[0,1]:[],s.ans?undefined:'0 6 240 208');if(k==='t')return table('1.25 m','3.0 m/s',`<path d="M122 42Q190 44 230 152" style="fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:5 5"/>`+T(250,140,'0.50 s','bd','start'));return S(k,...k.split(',').map(Number))}},
+ draw({k,dt,s}){const S=(tag,h,v,g)=>lw('hor',tag,{h,v,g},dt,g?[1,2,3]:[0,1]);if(k==='try')return S('t'+s.h+','+s.v,s.h,s.v);if(k==='guess')return so('hor',{h:45,v:15,t:0},[],'0 90 200 112');if(k==='check')return so('hor',{h:80,v:15,t:s.ans?4:0},s.ans?[0,1]:[],s.ans?undefined:'0 6 240 198');if(k==='t')return table('1.25 m','3.0 m/s',`<path d="M122 42Q190 44 230 152" style="fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:5 5"/>`+T(250,140,'0.50 s','bd','start'));const q=k.split(',');return S(k,+q[0],+q[1],q[2])}},
 {id:'c3a',sec:'c3',s:'兩個角度',title:'速度和位移，方向一樣嗎？',
  guess:{say:'球水平拋出，飛到一半。',q:'速度的方向和位移的方向，哪一個比較往下斜？',o:['速度','位移','一樣'],a:0},
  cues:[
