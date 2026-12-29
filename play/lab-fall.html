@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>探究與實作：落體與空氣阻力｜CK師</title><link rel="stylesheet" href="lab.css"><style>
+/* 探究頁：上方四個步驟，下面一步一頁 */
+body{display:block;height:auto;min-height:100dvh;background:#f4f7fb}
+#top{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line)}
+#top>div,.pg{max-width:1240px;margin:auto;padding-inline:20px}
+#top h1{padding-top:10px}#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-block:8px 10px}
+#steps button{padding:4px 8px;min-height:46px}
+.pg{padding-block:18px 60px}.pg[hidden]{display:none}
+.two{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}.box>h2:first-child{margin-top:0}
+.view{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+#fallsvg{width:100%;height:auto;display:block}#fallsvg text{font:15px "Noto Sans TC","Microsoft JhengHei",sans-serif;fill:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem;margin:4px 0 0}.key i{display:inline-block;width:24px;border-top:4px solid var(--c);vertical-align:middle;margin-right:6px}.key i.d{border-top-style:dashed}.key i.o{width:11px;height:11px;border:0;border-radius:50%;background:var(--c)}
+input[type=text],input[type=number],select,textarea{font:inherit;width:100%;min-height:42px;border:2px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:88px;resize:vertical}#raw{min-height:180px;font-family:Consolas,Menlo,monospace;font-size:.95rem}
+.q{display:block;font-weight:700;margin:12px 0 0}.q[hidden]{display:none}.q small{display:block;font-weight:400}.q>input,.q>textarea,.q>select{margin-top:4px;font-weight:400}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 12px}
+.msg{list-style:none;padding:0;margin:0}.msg li{padding:10px 0 10px 34px;border-top:1px solid var(--line);position:relative}.msg li:first-child{border-top:0}
+.msg li::before{content:"✓";position:absolute;left:0;top:11px;width:23px;height:23px;border-radius:50%;background:var(--ok);color:#fff;font-weight:700;font-size:.85rem;line-height:23px;text-align:center}
+.msg li.no::before{content:"!";background:#a33c00}.msg li.hm::before{content:"?";background:var(--main)}.msg b{display:block}
+.scroll{overflow-x:auto}#sheet h2{border-bottom:2px solid var(--main);padding-bottom:3px}#sheet dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;margin:0}#sheet dt{font-weight:700}#sheet dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}#sheet .empty{color:var(--mut)}#sheet svg{max-width:560px}
+.nx{display:flex;justify-content:flex-end}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#top>div,.pg{padding-inline:12px}#steps{gap:5px}#steps button{font-size:.88rem;line-height:1.25;padding:3px}.view{grid-template-columns:92px minmax(0,1fr)}#sheet dl{grid-template-columns:minmax(0,1fr);gap:0}#sheet dd{margin-bottom:8px}}
+@media print{body{background:#fff}#top,.noprint{display:none!important}.pg{padding:0}.box{border:0;padding:0}#sheet svg{max-width:430px}#sheet section{break-inside:avoid}}
+</style></head><body>
+<div id="top"><div><h1>落體與空氣阻力</h1><nav id="steps" aria-label="步驟"><button data-p="0">1 先預測</button><button data-p="1">2 數據檢查</button><button data-p="2">3 下一個問題</button><button data-p="3">4 整理成一頁</button></nav></div></div>
+
+<main>
+<div class="pg" id="p0"><div class="two">
+<div><div class="box"><h2>你要丟什麼？</h2><p class="mut">動手之前先猜：它會愈掉愈快，還是到後來速度不變？</p>
+<label class="q" for="obj" style="margin-top:0">物體</label><select id="obj"></select>
+<div id="sm"></div><div id="sd"></div><div id="sh"></div>
+<details><summary>阻力係數與影片設定</summary><div id="sc"></div><p class="mut">阻力係數和形狀有關。表面平滑的球大約 0.4 到 0.5，扁平、開口的東西大約 1。</p><label class="q" for="fps" style="margin-bottom:8px">手機每秒拍幾張</label><select id="fps"><option>30</option><option>60</option><option selected>120</option><option>240</option></select></details></div>
+</div>
+<div><div class="box"><div class="view"><svg id="fallsvg" viewBox="0 0 150 340" role="img" aria-label="落下動畫"></svg><div><svg class="plot" id="g0" role="img" aria-label="預測的速度時間圖"></svg></div></div>
+<p class="key"><span style="--c:#d9540b"><i></i>有空氣阻力</span><span style="--c:#566479"><i class="d"></i>沒有空氣阻力</span><span style="--c:#0b3d91" id="keepkey" hidden><i></i><span id="keepname"></span></span></p>
+<div class="row"><button id="drop" class="go">放手</button><button id="keep">留住這條曲線來比較</button><button id="unkeep" hidden>清掉比較</button></div>
+<div class="res" id="pr"></div><ul class="msg" id="pj"></ul></div>
+<div class="box"><h2>拍攝前確認</h2><div id="shoot"></div><p class="mut" style="margin:8px 0 0">從高處丟東西之前，先確定下面沒有人，並請老師同意。</p></div>
+<div class="nx"><button class="go" data-p="1">拍完了，檢查數據</button></div></div>
+</div></div>
+
+<div class="pg" id="p1" hidden><div class="two">
+<div><div class="box"><h2>貼上數據</h2><p class="mut">從 Tracker 或 Excel 複製時間和位置兩欄，貼在下面。有標題列、多幾欄都可以。</p>
+<textarea id="raw" aria-label="數據" spellcheck="false" placeholder="t	y&#10;0.000	0.000&#10;0.033	0.006&#10;0.067	0.022"></textarea>
+<div class="cols"><label class="q">時間欄<select id="ct"></select></label><label class="q">位置欄<select id="cy"></select></label><label class="q">位置單位<select id="uy"><option value="1">公尺</option><option value="0.01">公分</option><option value="0.001">公釐</option></select></label></div>
+<p id="info" class="mut" style="margin:8px 0 0"></p></div>
+<div class="box"><h2>還沒有數據？</h2><p class="mut">先用示範數據練習。有的正常，有的有問題，自己先看圖找找看。</p><div class="row" id="demo"></div></div>
+</div>
+<div id="out1" hidden><div class="box"><h2>速度時間圖</h2><svg class="plot" id="g1" role="img" aria-label="實測的速度時間圖"></svg>
+<p class="key"><span style="--c:#d9540b"><i class="o"></i>實測</span><span style="--c:#0b3d91"><i></i>趨勢線</span><span style="--c:#566479"><i class="d"></i>沒有空氣阻力</span><span style="--c:#0f7a3f"><i></i><span id="mdl"></span></span></p>
+<div id="s1"></div><div id="s2"></div><div class="res" id="r1"></div></div>
+<div class="box"><h2>檢查結果</h2><p id="hide" class="mut"><button id="showmsg">我看完圖了，看檢查結果</button></p><ul class="msg" id="msgs" hidden></ul></div>
+<div class="box"><h2>寫下你的解釋</h2><label class="q" for="why" style="margin-top:0"><span id="whyq"></span></label><textarea id="why"></textarea></div>
+<details class="box"><summary>每一點的數值</summary><div class="scroll" id="tb"></div><p class="mut" style="margin-top:8px">速度用前後兩點的位移除以時間算出，所以頭尾兩點沒有速度。</p></details>
+<div class="nx"><button class="go" data-p="2">想下一個問題</button></div></div>
+</div></div>
+
+<div class="pg" id="p2" hidden><div class="two">
+<div><div class="box"><h2>下一步想問什麼？</h2>
+<label class="q">我想知道<textarea id="f-q" placeholder="例：球的直徑會不會影響落地時間？"></textarea></label>
+<label class="q">我要改變的（操縱變因）<select id="f-iv"><option value="">請選一個</option><option value="h">落下高度（m）</option><option value="m">質量（g）</option><option value="d">直徑（cm）</option><option value="x">其他</option></select></label>
+<label class="q" id="ivx" hidden>是什麼？要寫單位<input type="text" id="f-ivx" placeholder="例：紙杯模疊幾個（個）"></label>
+<label class="q" id="fixl" hidden>改變直徑時，什麼保持一樣？<select id="f-fix"><option value="">請選一個</option><option value="m">質量一樣</option><option value="r">材質一樣（質量會跟著變）</option></select></label>
+<label class="q">打算取哪幾個值<input type="text" id="f-vals" placeholder="例：0.5、1.0、1.5、2.0、2.5"></label>
+<label class="q">每個值重複幾次<input type="number" id="f-rep" min="1" max="50" inputmode="numeric"></label>
+<label class="q">我要量的（應變變因），要寫單位<input type="text" id="f-dv" placeholder="例：落地時間（s）"></label>
+<label class="q">用什麼量<input type="text" id="f-tool" placeholder="例：手機慢動作錄影和 Tracker"></label>
+<label class="q">要保持一樣的（控制變因）<textarea id="f-cv" placeholder="例：同一顆球、同一個高度、關窗沒有風"></textarea></label></div>
+<div class="box"><h2>假設</h2><label class="q" style="margin-top:0">如果<input type="text" id="f-if" placeholder="例：球的質量一樣而直徑變大"></label><label class="q">那麼<input type="text" id="f-then" placeholder="例：落地時間會變長"></label><label class="q">因為<input type="text" id="f-bc" placeholder="例：截面積變大，空氣阻力變大"></label></div></div>
+<div><div class="box"><h2>做得到嗎？</h2><ul class="msg" id="idea"></ul></div>
+<div class="box" id="fore" hidden><h2>先用預測看差別</h2><p class="mut" id="forep"></p><div class="scroll" id="foret"></div><p id="forej" style="margin:10px 0 0;font-weight:700"></p></div>
+<div class="box"><h2>拿去問 AI</h2><p class="mut">這段文字請 AI 挑問題，不請它代寫。它的回答也要自己判斷。</p><div class="row"><button id="ai">複製提問</button></div></div>
+<div class="nx"><button class="go" data-p="3">整理成一頁</button></div></div>
+</div></div>
+
+<div class="pg" id="p3" hidden><div class="row noprint"><button class="go" id="print">列印或存成 PDF</button><button id="copy">複製文字</button><button id="wipe">全部清掉</button></div><p class="mut noprint">內容只存在這台裝置的瀏覽器裡。用學校的平板，離開前記得存檔再按「全部清掉」。</p><div class="box" id="sheet"></div></div>
+</main>
+<details class="pg noprint" style="padding-top:0"><summary>原理、模型的限制與給老師的用法</summary>
+<p>阻力大小用 <span class="v">F</span> = ½<span class="v">CρAv</span>²，空氣密度 <span class="v">ρ</span> 取 1.2 kg/m³，<span class="v">g</span> 取 9.8 m/s²。阻力等於重量時速度不再增加，就是終端速度。</p>
+<p>質量填秤上的讀數。模型另外算進物體裡的空氣，以及被物體帶著一起加速的空氣，氣球特別明顯：它很輕，要被加速的空氣卻很多，所以一開始的加速度遠小於 <span class="v">g</span>。</p>
+<p>這個模型假設直直落下、沒有風、阻力係數固定。會飄、會轉的東西，結果只能參考。各物體的質量是常見的大約值，請用自己秤的數字。</p>
+<p>檢查規則是提醒，不是判決。門檻是設計這一頁時定的，真的有道理時可以不照做，但要寫出理由。</p>
+<p><b>給老師：</b>一節課可以只做第 2 步，用示範數據讓各組比賽找問題；完整做一次大約需要兩到三節課（預測與拍攝、追蹤與檢查、選題）。</p></details>
+<script src="lab.js"></script><script>
+{
+const G=9.8,RHO=1.2,KEY='ck-fall',OB=[['乒乓球',2.7,4,.44,0],['保麗龍球',1.3,5,.44,0],['氣球（下面黏一顆乒乓球）',5,25,.44,0],['蛋糕紙模（開口朝上）',.4,7,1,1],['網球',58,6.6,.55,0],['鋼珠',33,2,.44,0]];
+const BOX=['手機固定好，鏡頭和落下的平面垂直','手機離遠一點，整段路徑都在畫面中間','尺或已知長度的東西，放在物體落下的那個平面','背景和物體顏色差很多，光線夠亮','用慢動作錄影，放手之前就開始錄'];
+let S={obj:0,m:2.7,d:4,h:2,c:.44,fps:'120',keep:null,raw:'',ct:0,cy:1,uy:'1',a:1,b:0,why:'',f:{},shoot:[],seen:false,p:0};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+// ---------- 模型：m 公克（秤上讀數）、d 公分、c 阻力係數、flat 是不是扁平開口 ----------
+function model(o){const m=o.m/1000,r=o.d/200,A=Math.PI*r*r,V=o.flat?0:4/3*Math.PI*r**3,add=o.flat?8/3*RHO*r**3:RHO*V/2,M=m+RHO*V+add,a0=m*G/M,vt=Math.sqrt(2*m*G/(RHO*o.c*A));
+  return{a0,vt,v:t=>vt*Math.tanh(a0*t/vt),y:t=>{const z=a0*t/vt;return vt*vt/a0*(z+Math.log1p(Math.exp(-2*z))-Math.LN2)},T:h=>{const z=h*a0/vt/vt;return vt/a0*(z>20?z+Math.LN2:Math.acosh(Math.exp(z)))},h95:-Math.log(1-.95**2)/2*vt*vt/a0}}
+const cur=(x={})=>({m:S.m,d:S.d,c:S.c,flat:!!OB[S.obj][4],...x}),name=()=>OB[S.obj][0];
+// ---------- 圖：多條線＋點 ----------
+function chart(svg,ser,xl,yl,xmax,ymax,wide){const sm=innerWidth<=560,W=sm?(wide?350:250):wide?620:480,H=sm?(wide?250:300):300,l=50,b=42,t=28,r=14,X=x=>l+x/xmax*(W-l-r),Y=y=>H-b-y/ymax*(H-b-t),dx=nice(xmax),dy=nice(ymax),f=(v,d)=>+v.toFixed(Math.max(0,2-Math.floor(Math.log10(d))));let h='';
+  for(let x=0;x<=xmax*1.001;x+=dx)h+=`<path d="M${X(x)} ${t}V${H-b}" stroke="#dbe3ee"/><text x="${X(x)}" y="${H-b+18}" text-anchor="middle">${f(x,dx)}</text>`;
+  for(let y=0;y<=ymax*1.001;y+=dy)h+=`<path d="M${l} ${Y(y)}H${W-r}" stroke="#dbe3ee"/><text x="${l-6}" y="${Y(y)+5}" text-anchor="end">${f(y,dy)}</text>`;
+  const id='c'+svg.id;h+=`<clipPath id="${id}"><rect x="${l}" y="${t-6}" width="${W-l-r+6}" height="${H-b-t+6}"/></clipPath><path d="M${l} ${t}V${H-b}H${W-r}" fill="none" stroke="#15233b" stroke-width="1.5"/><text x="${W-r}" y="${H-5}" text-anchor="end">${xl}</text><text x="4" y="16">${yl}</text><g clip-path="url(#${id})">`;
+  for(const s of ser)h+=s.dot?s.p.map(p=>`<circle cx="${X(p[0])}" cy="${Y(Math.max(0,p[1]))}" r="4.5" fill="${p[2]?'#b9c4d2':s.c}" stroke="#fff"/>`).join(''):`<path d="M${s.p.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="${s.c}" stroke-width="${s.w||3}" ${s.dash?'stroke-dasharray="7 6"':''}/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h+'</g>'}
+const line=(f,T,n=80)=>Array.from({length:n+1},(_,i)=>[T*i/n,f(T*i/n)]);
+// ---------- 1 預測 ----------
+const sl={};let anim=0;
+function predict(){S.m=sl.m.value;S.d=sl.d.value;S.h=sl.h.value;S.c=sl.c.value;S.fps=$('fps').value;cancelAnimationFrame(anim);$('drop').disabled=false;const M=model(cur()),T=M.T(S.h),T0=Math.sqrt(2*S.h/G),v=M.v(T),K=S.keep&&model(S.keep),TK=K?K.T(S.keep.h):0,tm=Math.max(T,TK);
+  chart($('g0'),[{c:'#566479',dash:1,p:[[0,0],[T0,G*T0]]},...(K?[{c:'#0b3d91',p:line(K.v,TK)}]:[]),{c:'#d9540b',p:line(M.v,T)}],'t (s)','v (m/s)',tm*1.05,Math.max(G*T0,K?K.v(TK):0)*1.08);
+  $('pr').innerHTML=`落下 ${S.h.toFixed(1)} m 要 <b>${T.toFixed(2)}</b> 秒，落地速度 <b>${v.toFixed(1)}</b> m/s。<br>沒有空氣阻力時是 ${T0.toFixed(2)} 秒、${(G*T0).toFixed(1)} m/s。<br>終端速度 <b>${M.vt.toFixed(1)}</b> m/s，落下約 <b>${M.h95<10?M.h95.toFixed(1):M.h95.toFixed(0)}</b> m 才會到它的 95%。`;
+  const fr=Math.round((T-T0)*S.fps*10)/10,n=Math.floor(T*S.fps),pc=v/M.vt*100;
+  $('pj').innerHTML=li(n>=10,`整段大約拍到 ${n} 張`,n>=10?'畫圖夠用。':'點太少，改用更高的每秒張數，或加長高度。')+li(fr>=4,`空氣阻力讓它晚 ${fr<1?'不到 1':fr<10?fr.toFixed(1):fr.toFixed(0)} 張影格落地`,fr>=4?'影片裡看得出差別。':'影片裡幾乎看不出差別。想研究空氣阻力，要換輕一點、大一點的東西，或加高。')+li(pc>=95?1:2,`落地時到終端速度的 ${Math.min(99.9,pc).toFixed(pc>99?1:0)}%`,pc>=95?'v-t 圖後段會變平，可以量終端速度。':'還沒到終端速度就落地了，v-t 圖不會變平。');
+  still(0);$('keepkey').hidden=$('unkeep').hidden=!S.keep;if(S.keep)$('keepname').textContent=S.keep.name;save()}
+const li=(ok,b,t)=>`<li class="${ok===2?'hm':ok?'':'no'}"><b>${b}</b>${t}</li>`;
+function still(t){const M=model(cur()),y=Math.min(1,M.y(t)/S.h),z=Math.min(1,G*t*t/2/S.h),Y=q=>34+q*262,r=Math.max(5,Math.min(22,4+S.d*.75)),ob=(x,q,f,s,d)=>OB[S.obj][4]?`<path d="M${x-r} ${Y(q)-6}l5 12h${2*r-10}l5 -12" fill="${f}" stroke="${s}" stroke-width="2" ${d}/>`:`<circle cx="${x}" cy="${Y(q)}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2" ${d}/>`;
+  $('fallsvg').innerHTML=`<rect width="150" height="340" rx="8" fill="#eef5fa"/><rect y="${Y(1)+r+1}" width="150" height="40" fill="#c9a77c"/><path d="M12 34V296M12 34h8M12 165h8M12 296h8" stroke="#566479" stroke-width="2" fill="none"/><text x="24" y="39">0</text><text x="24" y="292">${S.h.toFixed(1)} m</text>${ob(62,z,'none','#566479','stroke-dasharray="4 4"')}${ob(115,y,'#d9540b','#8f3604','')}<text x="75" y="18" text-anchor="middle">${t.toFixed(2)} s</text>`}
+$('drop').onclick=()=>{const T=model(cur()).T(S.h),k=T>1.5?1:2;let t0=0;$('drop').disabled=true;const go=n=>{t0||=n;const t=Math.min(T,(n-t0)/1000/k);still(t);if(t<T)anim=requestAnimationFrame(go);else $('drop').disabled=false};anim=requestAnimationFrame(go)};
+$('keep').onclick=()=>{S.keep={...cur(),h:S.h,name:`${name().replace(/（.*/,'')} ${+S.m.toFixed(1)} g、${+S.d.toFixed(1)} cm、${S.h.toFixed(1)} m`};predict()};$('unkeep').onclick=()=>{S.keep=null;predict()};
+$('obj').innerHTML=OB.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join('');$('obj').onchange=()=>{S.obj=+$('obj').value;const o=OB[S.obj];sl.m.set(o[1]);sl.d.set(o[2]);sl.c.set(o[3]);predict()};$('fps').onchange=predict;
+function setup1(){$('obj').value=S.obj;sl.m=slider('sm','質量（秤上讀數）',.1,100,.1,S.m,'g',1,predict);sl.d=slider('sd','直徑',1,40,.1,S.d,'cm',1,predict);sl.h=slider('sh','落下高度',.5,12,.1,S.h,'m',1,predict);sl.c=slider('sc','阻力係數 C',.1,2,.01,S.c,'',2,predict);$('fps').value=S.fps;
+  $('shoot').innerHTML=BOX.map((b,i)=>`<label class="c"><input type="checkbox" data-i="${i}" ${S.shoot.includes(i)?'checked':''}>${b}</label>`).join('')}
+$('shoot').onchange=()=>{S.shoot=[...$('shoot').querySelectorAll(':checked')].map(e=>+e.dataset.i);save()};
+// ---------- 2 數據檢查 ----------
+function parse(s){let head=null,skip=0;const rows=[];for(const l of s.split(/\r?\n/)){if(!l.trim())continue;const c=(/\t/.test(l)?l.split('\t'):/[,，;]/.test(l)?l.split(/[,，;]/):l.trim().split(/\s+/)).map(x=>x.trim().replace(/−/g,'-')),v=c.map(x=>x!==''&&isFinite(x)?+x:NaN);if(v.filter(x=>!isNaN(x)).length>=2)rows.push(v);else if(!rows.length)head=c.length>1?c:head;else skip++}
+  return{rows,head,skip,n:Math.max(0,...rows.map(r=>r.length))}}
+function guess(P){const h=P.head||[],f=re=>h.findIndex(x=>re.test(x));let t=f(/^\s*(t\b|t[（(]|時間)/i),y=f(/^\s*(y\b|y[（(]|位置|高度|位移)/i);if(t<0)t=0;if(y<0){const R=k=>{const a=P.rows.map(r=>r[k]).filter(x=>!isNaN(x));return a.length?Math.max(...a)-Math.min(...a):0};y=P.n===3&&!P.head&&R(2)>5*R(1)?2:1}if(y===t)y=t?0:1;return[t,y]}
+// 最小平方：v = c0 + c1 t (+ c2 t²)，t 先平移
+function quad(p){const n=p.length,x0=mean(p.map(q=>q[0])),s=k=>p.reduce((a,q)=>a+(q[0]-x0)**k,0),u=k=>p.reduce((a,q)=>a+q[1]*(q[0]-x0)**k,0),A=[[n,s(1),s(2),u(0)],[s(1),s(2),s(3),u(1)],[s(2),s(3),s(4),u(2)]];
+  for(let i=0;i<3;i++){let m=i;for(let j=i+1;j<3;j++)if(Math.abs(A[j][i])>Math.abs(A[m][i]))m=j;[A[i],A[m]]=[A[m],A[i]];for(let j=0;j<3;j++)if(j!==i){const k=A[j][i]/A[i][i];for(let c=i;c<4;c++)A[j][c]-=k*A[i][c]}}
+  const c=A.map((r,i)=>r[3]/r[i]);return t=>c[0]+c[1]*(t-x0)+c[2]*(t-x0)**2}
+const med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n%2?b[n>>1]:(b[n/2-1]+b[n/2])/2};
+function speeds(d){return d.slice(1,-1).map((p,i)=>[p[0],(d[i+2][1]-d[i][1])/(d[i+2][0]-d[i][0])])}
+// 分析一段數據 [[t,y]...]（公尺、向下為正），回傳數值與提醒
+function analyse(d,o){const R={msg:[]},say=(k,ok,b,t)=>R.msg.push({k,ok,b,t}),n=d.length,dt=d.slice(1).map((p,i)=>p[0]-d[i][0]);
+  if(n<5){say('few',0,`只有 ${n} 點`,'至少要 5 點才能分析，10 點以上比較可靠。');return R}
+  if(dt.some(x=>x<=0)){say('order',0,'時間沒有由小到大',`第 ${dt.findIndex(x=>x<=0)+2} 點的時間沒有比前一點大。先回表格把順序排好，或檢查是不是貼到兩次實驗。`);return R}
+  const D=med(dt);if(D>=.9)say('time',0,'時間間隔看起來太大',`每點相隔 ${+D.toFixed(3)} 秒。這一欄可能是影格編號，不是秒數。`);
+  else if(dt.some(x=>Math.abs(x-D)>.3*D)){const k=dt.findIndex(x=>Math.abs(x-D)>.3*D);say('gap',2,'時間間隔不一樣長',`第 ${k+1} 點到第 ${k+2} 點之間可能漏追蹤了。速度還是能算，但要確認沒有漏點。`)}
+  if(n<10)say('few',0,`只有 ${n} 點`,'趨勢線容易被一兩點帶著跑。改用慢動作錄影，或加長高度。');else say('few',1,`共 ${n} 點`,'點數夠畫趨勢線。');
+  const V=R.V=speeds(d),L=fit(V),vm=Math.max(...V.map(p=>p[1])),t0=d[0][0];R.fit=L;R.a=L.a;R.vm=vm;
+  if(vm<=0||L.a<=0){say('dir',0,'物體沒有愈掉愈快','檢查位置欄是不是選對了，座標軸有沒有轉錯方向。');return R}
+  const m=V.length,sd=L=>Math.sqrt(L.reduce((s,x)=>s+x*x,0)/Math.max(1,L.length-3));
+  // 開頭：還沒放手
+  let still=0;while(still<m&&V[still][1]<.04*vm)still++;
+  // 結尾：用前面的曲線往後推，最後幾點突然慢很多
+  let tail=0;if(m>=9){const core=V.slice(still,-3),q=quad(core),s=sd(core.map(p=>p[1]-q(p[0])));for(let i=1;i<=3;i++){const p=V[m-i],pm=Math.max(...core.map(x=>x[1]));if(Math.min(q(p[0]),pm)-p[1]>Math.max(5*s,.12*pm))tail=i;}}
+  if(tail)say('tail',0,'最後幾點突然變慢','可能已經碰到地板或被接住。把「用到第幾點」往前拉，看趨勢線怎麼變。');
+  if(still>=3)say('rest',0,`前面大約 ${still} 點還沒開始動`,'把「從第幾點開始」往後拉，從放手那一格算起。');
+  const U=V.slice(still>=3?still:0,tail?m-tail:m),u=U.length;
+  if(u>=6){const um=Math.max(...U.map(p=>p[1])),s=Math.sqrt(U.slice(2).reduce((a,p,i)=>a+(p[1]-2*U[i+1][1]+U[i][1])**2,0)/(u-2)/6),j=U.findIndex(p=>p[1]>.85*um),k=Math.max(4,Math.min(Math.ceil(u/3),Math.ceil(j/1.5))),F=fit(U.slice(0,k)),v0=F.a*t0+F.b;R.v0=v0;
+    const se=s*Math.sqrt(1/k+(mean(U.slice(0,k).map(p=>p[0]))-t0)**2/U.slice(0,k).reduce((a,p)=>a+(p[0]-mean(U.slice(0,k).map(z=>z[0])))**2,0));
+    if(still<3){if(v0>Math.max(.3,3*se))say('start',0,`第一點的速度已經有 ${v0.toFixed(1)} m/s`,'第一點不是放手的瞬間。往前多追蹤幾格，或在報告裡說明有初速。');else say('start',1,'從靜止開始','第一點的速度接近 0。')}
+    if(s>.08*um)say('noise',0,'速度起伏很大','追蹤點可能跳到別的地方。每次都點物體的同一個位置，或隔幾格取一點。');
+    const h=Math.floor(u/2),A=fit(U.slice(0,h)),B=fit(U.slice(-h)),es=p=>s/Math.sqrt(p.reduce((a,x)=>a+(x[0]-mean(p.map(z=>z[0])))**2,0)),dif=A.a-B.a;
+    R.curve=u>=9&&dif>3*Math.hypot(es(U.slice(0,h)),es(U.slice(-h)))&&B.a<.7*A.a;if(R.curve){const flat=B.a<.15*A.a;R.vt=flat?mean(U.slice(-Math.ceil(u/4)).map(p=>p[1])):null;say('curve',2,'後半段加速度變小了',flat?`速度快要不變，大約是 ${R.vt.toFixed(1)} m/s，可能接近終端速度。這時不要用一條直線的斜率當 g。`:'v-t 圖是彎的，可能是空氣阻力。這時不要用一條直線的斜率當 g。')}
+    // 比例尺、單位、影格率
+    const a=R.curve?A.a:fit(U).a,x=a/G;R.a1=R.curve?F.a:a;
+    if(!tail){if(x>5)say('scale',0,`加速度 ${a.toFixed(0)} m/s² 大得不合理`,x>60&&x<140?'位置可能是公分。把左邊的位置單位改成公分。':'檢查位置單位和比例尺。');
+    else if(x>1.1)say('scale',0,`加速度比 g 大 ${((x-1)*100).toFixed(0)}%`,'自由落下的東西不會超過 g。先檢查 Tracker 的比例尺：單位是公尺，10 公分要輸入 0.1；比例尺也要放在物體落下的那個平面。');
+    else{const k=[4,16,64].find(k=>Math.abs(x*k-1)<.12);if(k&&!R.curve)say('scale',2,`加速度大約是 g 的 ${k} 分之 1`,`慢動作影片的每秒張數可能設錯了。時間多算 ${Math.sqrt(k)} 倍，加速度就會剩 ${k} 分之 1。`);else if(x>=.9)say('scale',1,'加速度的大小合理','沒有超過 g，比例尺看起來沒問題。')}}}
+  return R}
+// 找出最符合數據的阻力係數（初速用數據估的）
+function bestC(V,t0,v0,o){let b=[1e9];for(let k=0;k<=400;k++){const c=.02*10**(k/400*3.4),M=model({...o,c});if(v0>=M.vt*.999)continue;const z=Math.atanh(Math.max(0,v0)/M.vt),e=V.reduce((s,p)=>s+(p[1]-M.vt*Math.tanh(z+M.a0*(p[0]-t0)/M.vt))**2,0);if(e<b[0])b=[e,c]}return b[1]}
+let all=[],DM=null,last=null;
+function read(fresh){S.raw=$('raw').value;const P=parse(S.raw);if(fresh){[S.ct,S.cy]=guess(P);S.a=1;S.b=0;S.seen=false;const h=(P.head||[])[S.cy]||'';S.uy=/cm|公分/i.test(h)?'0.01':/mm|公釐/i.test(h)?'0.001':'1'}
+  const op=k=>Array.from({length:Math.max(2,P.n)},(_,i)=>`<option value="${i}" ${i===k?'selected':''}>第 ${i+1} 欄${P.head&&P.head[i]?'：'+esc(P.head[i]):''}</option>`).join('');$('ct').innerHTML=op(S.ct);$('cy').innerHTML=op(S.cy);$('uy').value=S.uy;
+  all=P.rows.map(r=>[r[S.ct],r[S.cy]*S.uy]).filter(p=>!isNaN(p[0])&&!isNaN(p[1]));
+  if(all.length>1&&all.at(-1)[1]<all[0][1])all=all.map(p=>[p[0],-p[1]]);if(all.length){const y0=all[0][1],x0=all[0][0];all=all.map(p=>[p[0]-x0,p[1]-y0])}
+  $('info').textContent=S.raw.trim()?`讀到 ${all.length} 點${P.skip?`，跳過 ${P.skip} 列不是數字的`:''}。向下當作正，第一點當作 0。`:'';$('out1').hidden=all.length<3;if(all.length<3){save();last=null;return}
+  const n=all.length;if(!S.b||S.b>n)S.b=n;if(S.a>=S.b)S.a=1;DM={a:slider('s1','從第幾點開始',1,Math.max(1,n-4),1,S.a,'',0,trim),b:slider('s2','用到第幾點',Math.min(5,n),n,1,S.b,'',0,trim)};trim()}
+function trim(){let a=DM.a.value,b=DM.b.value;if(b-a<4){a=Math.max(1,b-4);DM.a.set(a);if(b-a<4&&all.length>=5){b=a+4;DM.b.set(b)}}S.a=a;S.b=b;draw()}
+function draw(){const d=all.slice(S.a-1,S.b),R=analyse(d,cur()),V=R.V||[];last=null;$('mdl').textContent='預測：'+name().replace(/（.*/,'');
+  const good=R.fit&&R.a>0;if(R.V){const tm=all.at(-1)[0]*1.03,AV=speeds(all).filter(p=>isFinite(p[1])),t0=d[0][0],v0=Math.max(0,R.v0||0),M=model(cur()),z=v0<M.vt?Math.atanh(v0/M.vt):5,f=t=>M.vt*Math.tanh(z+M.a0*(t-t0)/M.vt),te=d.at(-1)[0],L=R.fit;
+    chart($('g1'),[{c:'#566479',dash:1,w:2,p:[[t0,v0],[te,v0+G*(te-t0)]]},{c:'#0f7a3f',w:2.5,p:line(t=>f(t0+t),te-t0).map(p=>[p[0]+t0,p[1]])},{c:'#0b3d91',p:[[t0,L.a*t0+L.b],[te,L.a*te+L.b]]},{c:'#d9540b',dot:1,p:AV.map(p=>[p[0],p[1],p[0]<=t0||p[0]>=te])}],'t (s)','v (m/s)',tm,Math.max(.1,...AV.map(p=>p[1]))*1.15,1)}else $('g1').innerHTML='';
+  if(good){const e=(R.a-G)/G*100;last={R,e,n:d.length};let h=R.curve?`v-t 圖是彎的，不適合用一條直線算加速度。<br>一開始的加速度約 <b>${R.a1.toFixed(1)}</b> m/s²${R.vt?`，後段速度約 <b>${R.vt.toFixed(1)}</b> m/s`:''}`:`趨勢線斜率（加速度） <b>${R.a.toFixed(2)}</b> m/s²<br>和 g = 9.8 比：（${R.a.toFixed(2)} − 9.8）÷ 9.8 = <b>${Math.abs(e)<.5?'':e>0?'+':'−'}${Math.abs(e).toFixed(0)}%</b>`;
+    $('r1').innerHTML=h;const bad=R.msg.some(m=>['tail','scale','time','noise'].includes(m.k)&&m.ok!==1);
+    if(!bad&&R.v0!=null&&(e<-5||R.curve)){const c=bestC(V,d[0][0],R.v0,cur());last.C=c;const lo=S.c*.6,hi=S.c*1.7;R.msg.push({k:'c',ok:c>=lo&&c<=hi?1:2,b:`如果差距都怪空氣阻力，阻力係數要大約 ${c>40?'大於 40':c<.1?'小於 0.1':c.toFixed(c<1?2:1)}`,t:c>=lo&&c<=hi?`和第 1 步設定的 ${S.c.toFixed(2)} 差不多，這個解釋說得通。`:`和第 1 步設定的 ${S.c.toFixed(2)} 差很多。先確認第 1 步的物體、質量和直徑填對了，再找別的原因，例如比例尺、鏡頭歪了、追蹤不準。`})}
+    $('whyq').textContent=Math.abs(e)<=5&&!R.curve?'和 g 只差 '+Math.abs(e).toFixed(0)+'%。還有哪些誤差剛好互相抵消？':R.curve?'為什麼後半段加速度變小？用力的大小說明。':`和 g 差 ${Math.abs(e).toFixed(0)}%。你認為主要原因是什麼？有什麼數據支持？`}else{$('r1').textContent='先處理下面的問題，才能算加速度。';$('whyq').textContent='數據出了什麼問題？'}
+  if(last)last.R=R;$('msgs').innerHTML=[...R.msg].sort((x,y)=>[1,2,0].indexOf(y.ok)-[1,2,0].indexOf(x.ok)).map(m=>li(m.ok,m.b,m.t)).join('');$('msgs').hidden=!S.seen;$('hide').hidden=S.seen;
+  $('tb').innerHTML=`<table><tr><th>點</th><th>t (s)</th><th>y (m)</th><th>v (m/s)</th></tr>${all.map((p,i)=>`<tr${i<S.a-1||i>=S.b?' style="color:#8a96a8"':''}><td>${i+1}</td><td>${p[0].toFixed(3)}</td><td>${p[1].toFixed(3)}</td><td>${i&&i<all.length-1&&all[i+1][0]!==all[i-1][0]?((all[i+1][1]-all[i-1][1])/(all[i+1][0]-all[i-1][0])).toFixed(2):''}</td></tr>`).join('')}</table>`;save()}
+$('raw').oninput=()=>read(1);for(const k of['ct','cy','uy'])$(k).onchange=()=>{S[k]=k==='uy'?$(k).value:+$(k).value;S.a=1;S.b=0;read()};$('showmsg').onclick=()=>{S.seen=true;save();$('msgs').hidden=false;$('hide').hidden=true};
+$('why').oninput=()=>{S.why=$('why').value;save()};
+// 示範數據：固定亂數，每次按都一樣
+function demo(k){let s=7+k*13;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647},no=e=>(rnd()+rnd()+rnd()-1.5)*e,o={m:2.7,d:4,c:.44,flat:false},ball=[0,0,1,2,0][k];const b=OB[ball],M=model({m:b[1],d:b[2],c:b[3],flat:!!b[4]}),st=[1/30,1/30,1/30,1/15,1/30][k],h=[1.8,1.8,1.6,2.4,1.8][k],off=k===2?.13:0,T=M.T(h)-off,rows=[];
+  for(let i=0;;i++){const t=i*st;let y=M.y(t+off)-M.y(off);if(t>T){if(k!==4||t>T+3.2*st)break;y=h-(t-T)*1.2}rows.push([t,-(y+no(.004))*(k===1?1.6:1)])}
+  S.obj=ball;S.m=b[1];S.d=b[2];S.c=b[3];$('obj').value=ball;sl.m.set(S.m);sl.d.set(S.d);sl.c.set(S.c);predict();$('raw').value='t (s)\ty (m)\n'+rows.map(r=>r[0].toFixed(3)+'\t'+r[1].toFixed(3)).join('\n');read(1)}
+$('demo').innerHTML=['甲組','乙組','丙組','丁組','戊組'].map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');$('demo').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(S.raw.trim()&&!S.demo&&!b.dataset.ok){b.dataset.ok=1;b.textContent='再按一次，換掉現在的數據';setTimeout(()=>{delete b.dataset.ok;b.textContent=['甲組','乙組','丙組','丁組','戊組'][b.dataset.i]},4000);return}demo(+b.dataset.i);S.demo=true;save();if(innerWidth<=900)$('out1').scrollIntoView({behavior:'smooth'})};$('raw').addEventListener('input',()=>{S.demo=false;save()});
+// ---------- 3 下一個問題 ----------
+const FF=['q','iv','ivx','fix','vals','rep','dv','tool','cv','if','then','bc'],IV={h:['落下高度','m'],m:['質量','g'],d:['直徑','cm']},ivName=f=>IV[f.iv]?`${IV[f.iv][0]}（${IV[f.iv][1]}）`:f.ivx||'',hasU=s=>/[（(].+[）)]|\b(s|ms|m|cm|mm|m\/s|g|kg|N)\b|秒|公尺|公分|公克|個|張|度/.test(s||''),nums=s=>[...new Set((s||'').match(/\d+(?:\.\d+)?/g)||[])].map(Number);
+function idea(){const f=S.f;for(const k of FF)f[k]=$('f-'+k).value;$('ivx').hidden=f.iv!=='x';$('fixl').hidden=f.iv!=='d';const o=[],T=s=>(s||'').trim(),A=(done,ok,b,t)=>o.push(li(done?ok:2,b,t)),v=f.iv==='x'?T(f.vals).split(/[、,，;；\s]+/).filter(Boolean):nums(f.vals);
+  const two=f.iv==='x'&&/[和與跟、,，]/.test(f.ivx);A(f.iv&&(f.iv!=='x'||T(f.ivx)),!two,'一次只改變一件事',!f.iv?'先選要改變什麼。':two?'看起來寫了兩件事。一次只改一件，另一件放進控制變因。':'很好。');
+  if(f.iv==='d')A(f.fix,1,'直徑變了，質量有沒有跟著變？',!f.fix?'換大一點的球，通常也會變重。先決定要固定哪一個。':f.fix==='m'?'質量要固定，得加黏土之類的東西，記得每次都秤。':'報告裡要寫清楚：直徑和質量一起變，只能說同材質的球會怎樣。');
+  if(f.iv==='x'&&/大小|尺寸|直徑|面積/.test(f.ivx))A(0,1,'大小變了，質量有沒有跟著變？','要寫清楚固定的是質量，還是材質。');
+  A(T(f.vals),v.length>=5,'取 5 個以上的值',T(f.vals)?`現在有 ${v.length} 個。${v.length<5?'少於 5 個，很難看出是直線還是曲線。':''}`:'把打算取的值寫出來。');
+  A(+f.rep>0,+f.rep>=3,'每個值重複 3 次以上',+f.rep>0?(+f.rep>=3?`一共要做 ${v.length*f.rep} 次，先估一下時間。`:'重複太少，看不出是真的有差，還是剛好。'):'填上次數。');
+  A(T(f.dv),hasU(f.dv),'量得到數字，並寫出單位',!T(f.dv)?'「掉得比較慢」不是數字，「落地時間（s）」才是。':hasU(f.dv)?'很好。':'還沒看到單位，用括號寫在後面。');
+  A(T(f.tool),1,'知道用什麼量',T(f.tool)?'確認器材借得到，時間也避開段考。':'寫下工具。');A(T(f.cv),1,'寫出要保持一樣的東西',T(f.cv)?'做的時候每次都照著檢查。':'除了要改變的，其他都要盡量一樣。');
+  const hy=T(f.if)&&T(f.then)&&T(f.bc);A(hy,1,'假設有理由',hy?'做完再回來看，數據支持嗎？':'「如果、那麼、因為」三格都要寫。');$('idea').innerHTML=o.join('');fore(f,v);save()}
+let FR=null;
+function fore(f,v){v=nums(f.vals).filter(x=>x>0).sort((a,b)=>a-b);const ok=IV[f.iv]&&v.length>1&&(f.iv!=='d'||f.fix);$('fore').hidden=!ok;FR=null;if(!ok)return;
+  const R=v.map(x=>{const o=f.iv==='h'?cur():f.iv==='m'?cur({m:x}):cur({d:x,m:f.fix==='m'?S.m:S.m*(x/S.d)**(OB[S.obj][4]?2:3)}),h=f.iv==='h'?x:S.h,M=model(o),t=M.T(h);return{x,t,v:M.v(t),m:o.m}}),g=(R.at(-1).t-R[0].t),step=Math.min(...R.slice(1).map((r,i)=>Math.abs(r.t-R[i].t))),fps=+S.fps;
+  $('forep').textContent=`用第 1 步的設定算：${name()}${f.iv==='h'?'':`，高度 ${S.h.toFixed(1)} m`}，每秒 ${fps} 張。`;$('foret').innerHTML=`<table><tr><th>${ivName(f)}</th>${f.fix==='r'&&f.iv==='d'?'<th>質量 (g)</th>':''}<th>落地時間 (s)</th><th>落地速度 (m/s)</th></tr>${R.map(r=>`<tr><td>${r.x}</td>${f.fix==='r'&&f.iv==='d'?`<td>${r.m.toFixed(1)}</td>`:''}<td>${r.t.toFixed(3)}</td><td>${r.v.toFixed(2)}</td></tr>`).join('')}</table>`;
+  const F=Math.abs(g)*fps,Q=step*fps;FR=F<3?'頭尾相差不到 3 張影格，照現在的設定看不出差別。':Q<1?`頭尾相差約 ${F.toFixed(0)} 張影格，但相鄰兩個值差不到 1 張，值要拉開一點。`:`頭尾相差約 ${F.toFixed(0)} 張影格，量得到差別。`;$('forej').textContent=FR+(F<3?'換輕一點的東西、加高，或提高每秒張數。':'');$('forej').className=F<3||Q<1?'warn':''}
+for(const k of FF){$('f-'+k).addEventListener('input',idea);$('f-'+k).addEventListener('change',idea)}
+async function clip(b,t){const o=b.dataset.t||(b.dataset.t=b.textContent);let ok=true;try{await navigator.clipboard.writeText(t)}catch{const e=document.createElement('textarea');e.value=t;document.body.append(e);e.select();ok=document.execCommand('copy');e.remove()}b.textContent=ok?'已複製':'沒有複製成功，請改用列印';setTimeout(()=>b.textContent=o,2500)}
+$('ai').onclick=e=>{const f=S.f;clip(e.target,`我是高中生，正在做「探究與實作」，主題是落體與空氣阻力。\n我想知道：${f.q||'（還沒寫）'}\n操縱變因：${ivName(f)||'（還沒寫）'}，取值：${f.vals||'（還沒寫）'}，每個重複 ${f.rep||'？'} 次\n應變變因：${f.dv||'（還沒寫）'}，用 ${f.tool||'（還沒寫）'} 量\n控制變因：${f.cv||'（還沒寫）'}\n假設：如果${f.if||'…'}，那麼${f.then||'…'}，因為${f.bc||'…'}。\n\n請不要幫我改寫，也不要直接給答案。請用高中生聽得懂的話，問我三個問題，指出這個設計最可能出錯的地方，並說明你為什麼這樣問。`)};
+// ---------- 4 整理 ----------
+function sheet(){const M=model(cur()),T=M.T(S.h),f=S.f,D=[['一、預測',[['物體',`${name()}，質量 ${S.m.toFixed(1)} g，直徑 ${S.d.toFixed(1)} cm`],['落下高度',`${S.h.toFixed(1)} m`],['預測結果',`落下 ${T.toFixed(2)} s，落地速度 ${M.v(T).toFixed(1)} m/s，終端速度 ${M.vt.toFixed(1)} m/s（阻力係數用 ${S.c.toFixed(2)}）`]]]];
+  if(last){const R=last.R;D.push(['二、數據',[...(S.demo?[['數據來源','網頁的示範數據，不是自己做的']]:[]),['使用的點',`第 ${S.a} 到第 ${S.b} 點，共 ${last.n} 點${S.a>1||S.b<all.length?`（原本 ${all.length} 點）`:''}`],['加速度',R.curve?`v-t 圖是彎的，一開始約 ${R.a1.toFixed(1)} m/s²`:`${R.a.toFixed(2)} m/s²，和 9.8 相差 ${Math.abs(last.e)<.5?'':last.e>0?'+':'−'}${Math.abs(last.e).toFixed(0)}%`],...(R.vt?[['後段速度',`約 ${R.vt.toFixed(1)} m/s`]]:[]),['還要處理',R.msg.filter(m=>m.ok===0).map(m=>m.b).join('；')||'沒有'],['我的解釋',S.why]],1])}else D.push(['二、數據',[['數據','']]]);
+  D.push(['三、下一個問題',[['我想知道',f.q],['操縱變因',ivName(f)&&`${ivName(f)}${f.vals?'：'+f.vals:''}${f.rep?`，各 ${f.rep} 次`:''}${f.iv==='d'&&f.fix?(f.fix==='m'?'，質量固定':'，材質固定'):''}`],['應變變因',f.dv&&f.dv+(f.tool?`，用${f.tool}量`:'')],['控制變因',f.cv],['假設',f.if||f.then||f.bc?`如果${f.if||'…'}，那麼${f.then||'…'}，因為${f.bc||'…'}。`:''],...(FR?[['事先估計',FR]]:[])]]);
+  $('sheet').innerHTML=D.map(([h,r,g])=>`<section><h2>${h}</h2><dl>${r.map(([a,b])=>`<dt>${a}</dt><dd${b?'':' class="empty"'}>${b?esc(b):'還沒寫'}</dd>`).join('')}</dl>${g?`<svg class="plot" viewBox="${$('g1').getAttribute('viewBox')}">${$('g1').innerHTML.replace(/cg1/g,'cg9')}</svg><p class="key">橘點：實測　藍線：趨勢線　灰虛線：沒有空氣阻力　綠線：預測</p>`:''}</section>`).join('');return D}
+$('copy').onclick=e=>clip(e.target,'落體與空氣阻力\n'+sheet().map(([h,r])=>'\n'+h+'\n'+r.map(([a,b])=>`${a}：${b||'還沒寫'}`).join('\n')).join('\n'));$('print').onclick=()=>print();
+$('wipe').onclick=e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='再按一次就清掉，不能復原';setTimeout(()=>{delete b.dataset.ok;b.textContent='全部清掉'},4000);return}localStorage.removeItem(KEY);location.reload()};
+// ---------- 換頁 ----------
+function page(i){S.p=i;for(let k=0;k<4;k++)$('p'+k).hidden=k!==i;[...$('steps').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));if(i===1&&$('raw').value.trim())draw$();if(i===2)idea();if(i===3)sheet();save();scrollTo(0,0)}
+const draw$=()=>all.length>=3&&DM&&draw();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)page(+b.dataset.p)});
+setup1();predict();$('raw').value=S.raw;$('why').value=S.why;for(const k of FF)$('f-'+k).value=S.f[k]||'';read();idea();page(S.p);
+window.FALL={analyse,model,parse,guess,bestC,OB,demo};
+}
+</script></body></html>
