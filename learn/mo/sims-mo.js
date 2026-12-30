@@ -80,7 +80,7 @@ boom:{side:1,cmp:1,hue:HM,h:228,on(k,s){s.c=0},ctl:[{k:'a',n:'A 占全部質量�
   g+=ball(X(xc),Y(t),4.5,'').replace('class=""','style="fill:var(--net);stroke:var(--paper,#fff)"');
   if(e>.6&&s.u>1)g+=T(X(xa)+r(f)+4,Y(t)-10,'A','bd','start')+T(X(xb)-r(1-f)-4,Y(t)-10,'B','bd','end');
   g+=T(X(0),y0+20,'0','sm')+T(X(80),y0+20,'80 m（質心）','sm')+T(X(40),22,'最高點爆炸','sm');
-  return{svg:g,out:[['A 的落點',f1(80+s.u*(1-f)*3)+' m'],['B 的落點',f1(80-s.u*f*3)+' m'],['質心的落點','80.0 m','x_C=\\frac{m_1x_1+m_2x_2}{m_1+m_2}']],say:s.u?'爆炸力是內力。A、B 往兩邊分開，質心仍然沿著虛線前進。':'沒有爆炸，整個炮彈沿著虛線前進。'}}},
+  return{svg:g,out:[['A 的落點',f1(80+s.u*(1-f)*3)+' m'],['B 的落點',f1(80-s.u*f*3)+' m'],['質心的落點','80.0 m','x_C=\\frac{m_1x_1+m_2x_2}{m_1+m_2}']],say:s.u?'爆炸力是內力。A、B 往兩邊分開，質心仍然沿著虛線前進。':'沒有爆炸，整個砲彈沿著虛線前進。'}}},
 walk:{side:1,cmp:1,still:1,hue:HM,h:206,ctl:[{k:'s',n:'人在船上走的距離',u:'m',min:0,max:4,step:.1,v:2.5},{k:'M',n:'船的質量 M',u:'kg',min:50,max:300,step:25,v:150}],
  draw(s){const k=52,m=50,d=m*s.s/(m+s.M),x0=128,X=x0-d*k,y=128,px=X+s.s*k,xc=x0+s.M*2/(m+s.M)*k,L=4*k,hull=(x,c)=>`<path d="M${x-12} ${y}H${x+L+12}L${x+L-12} ${y+26}H${x+12}z" ${c}/>`;
   let g=`<rect x="0" y="${y+14}" width="360" height="64" class="sky"/>`+hull(x0,'class="gl thin dash" style="fill:none"')+hull(X,'fill="#a9713f"')+guy(px,y,1.15);

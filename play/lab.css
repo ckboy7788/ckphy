@@ -28,5 +28,5 @@ td button{min-height:30px;padding:0 8px;border:0;color:var(--mut);background:non
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}summary{font-weight:700;cursor:pointer;min-height:32px}
 .plot{width:100%;height:auto;display:block}.plot text{font:14px "Noto Sans TC","Microsoft JhengHei",sans-serif;fill:var(--ink)}
 sub,sup{line-height:0}.v{font-family:"Times New Roman",serif;font-style:italic;font-weight:400}
-@media(max-width:800px){body{height:auto;display:block}#stage{position:sticky;top:0;z-index:2;height:min(46dvh,330px);border-bottom:1px solid var(--line)}#stage text{font-size:25px}#side{border:0;overflow:visible;padding:14px 16px 40px}#say{left:8px;top:auto;bottom:6px;padding:3px 10px;font-size:.9rem}}
+@media(max-width:800px){body{height:auto;display:block}#stage{position:sticky;top:0;z-index:2;height:min(46dvh,330px);border-bottom:1px solid var(--line)}#stage text{font-size:25px}#side{border:0;overflow:visible;padding:14px 16px 40px}#stage{flex-direction:column}#stage svg{min-height:0}#say{position:static;flex:none;padding:5px 12px;font-size:.9rem;border-radius:0;border-width:1px 0 0;text-align:center}}
 @media(max-width:800px) and (orientation:landscape){#stage{height:62dvh}}

@@ -72,14 +72,14 @@ limit:{h:378,still:1,ctl:[{k:'q',n:'斜面的傾斜角 θ',u:'°',min:0,max:30,s
   const z=Math.max(1,18/(Math.abs(f)*k||1));r[0]=b[0]+(r[0]-b[0])*z;r[1]=b[1]+(r[1]-b[1])*z; // 太短時至少畫 18
   if(ok&&Math.abs(f)>.03)g+=arr(...b,...r,'f')+lab(...(f>0?[Math.max(r[0]-4,120),r[1]+20]:[Math.min(r[0]+6,274),r[1]-8]),'靜摩擦力 {f|s}','f',f>0?'end':'start');
   // 車速範圍尺
-  const X=v=>24+v*8.9,y=326;g+=`<rect x="${X(0)}" y="${y}" width="${8.9*35}" height="14" rx="3" class="nobar"/><rect x="${X(lo)}" y="${y}" width="${Math.max(2,X(hi)-X(lo))}" height="14" class="okbar"/>`+T(24,y-19,'不會打滑的車速範圍','sm','start')+`<path d="M${X(s.v)} ${y-1}l-7 -11h14z" class="hd v"/><line x1="${X(s.v)}" y1="${y}" x2="${X(s.v)}" y2="${y+14}" class="ln v"/>`+(hi-lo>5&&lo?T(X(lo),y+30,'下限 '+f1(lo),'sm')+T(X(hi),y+30,'上限 '+f1(hi)+' m/s','sm'):T(X(hi),y+30,(lo?'下限 '+f1(lo)+'，':'')+'上限 '+f1(hi)+' m/s','sm'));
+  const X=v=>24+v*8.9,y=326;g+=`<rect x="${X(0)}" y="${y}" width="${8.9*35}" height="14" rx="3" class="nobar"/><rect x="${X(lo)}" y="${y}" width="${Math.max(2,X(hi)-X(lo))}" height="14" class="okbar"/>`+T(24,y-19,'不會打滑的車速範圍','sm','start')+`<path d="M${X(s.v)} ${y-1}l-7 -11h14z" class="hd v"/><line x1="${X(s.v)}" y1="${y}" x2="${X(s.v)}" y2="${y+14}" class="ln v"/>`+(hi-lo>5&&lo?T(X(lo)+20,y+30,'下限 '+f1(lo),'sm','end')+T(Math.min(X(hi)-20,272),y+30,'上限 '+f1(hi)+' m/s','sm','start'):T(Math.max(lo?78:48,X(hi)),y+30,(lo?'下限 '+f1(lo)+'，':'')+'上限 '+f1(hi)+' m/s','sm'));
   const F=x=>Math.round(x*100)*10+' N';
   return{svg:g,out:[['正向力 N',F(N)],['需要的靜摩擦力 f<sub>s</sub>',F(Math.abs(f))],['最大靜摩擦力 f<sub>s,max</sub>',F(M)]],say:ok?(Math.abs(f)<.03?'這個車速不需要靜摩擦力。':'需要的靜摩擦力沒有超過最大靜摩擦力，車子可以維持同樣的半徑，靜摩擦力沿'+(s.q?'斜面':'路面')+'往'+(f>0?'內側。':'外側。')):f>0?'需要的靜摩擦力超過最大靜摩擦力，車子會往外側打滑。':'車速太慢，需要的靜摩擦力超過最大靜摩擦力，車子會沿斜面往內側滑下去。'}}},
 // ── 進階頁：摩擦角與自鎖 ──
-lock:{h:300,still:1,ctl:[{k:'q',n:'斜面的傾斜角 θ',u:'°',min:0,max:45,step:1,v:20,cls:'g1'},{k:'u',n:'靜摩擦係數 μ<sub>s</sub>',u:'',min:.1,max:1,step:.05,v:.6,pre:s=>`（${tex('\\tan\\phi=\\mu_s')}，摩擦角 ${tex('\\phi')} ＝ <b>${f1(Math.atan(s.u)*180/PI)}°</b>）`},{k:'m',n:'物體的質量 m',u:'kg',min:1.5,max:3,step:.5,v:2}],
- draw(s){const q=rad(s.q),p=Math.atan(s.u),ok=q<=p+1e-6,px=40,gy=262,S=Math.sin(q),C=Math.cos(q),D=185,x=px+D*C,y=gy-D*S,b=[x-S*20,y-C*20],L=30*s.m,N=L*C,f=Math.min(L*S,s.u*N),n=[b[0]-S*N,b[1]-C*N],r=[b[0]+C*f,b[1]-S*f],e=[n[0]+C*f,n[1]-S*f],dir=a=>[b[0]+104*Math.sin(a-q),b[1]-104*Math.cos(a-q)],c1=dir(-p),c2=dir(p),c0=dir(0);
+lock:{h:332,still:1,ctl:[{k:'q',n:'斜面的傾斜角 θ',u:'°',min:0,max:45,step:1,v:20,cls:'g1'},{k:'u',n:'靜摩擦係數 μ<sub>s</sub>',u:'',min:.1,max:1,step:.05,v:.6,pre:s=>`（${tex('\\tan\\phi=\\mu_s')}，摩擦角 ${tex('\\phi')} ＝ <b>${f1(Math.atan(s.u)*180/PI)}°</b>）`},{k:'m',n:'物體的質量 m',u:'kg',min:1.5,max:3,step:.5,v:2}],
+ draw(s){const q=rad(s.q),p=Math.atan(s.u),ok=q<=p+1e-6,px=40,gy=262,S=Math.sin(q),C=Math.cos(q),D=185,x=px+D*C,y=gy-D*S,b=[x-S*20,y-C*20],L=28*s.m,N=L*C,f=Math.min(L*S,s.u*N),n=[b[0]-S*N,b[1]-C*N],r=[b[0]+C*f,b[1]-S*f],e=[n[0]+C*f,n[1]-S*f],dir=a=>[b[0]+104*Math.sin(a-q),b[1]-104*Math.cos(a-q)],c1=dir(-p),c2=dir(p),c0=dir(0);
   let g=`<path d="M${b}L${c1}A104 104 0 0 1 ${c2}z" class="cone"/>`+seg2(...b,...c0)+`<path d="M${px} ${gy}L${px+300*C} ${gy-300*S}V${gy}z" class="road"/>`+seg2(20,gy,350,gy,'gl')+seg2(px,gy,px+300*C,gy-300*S,'gl')+slopeQ(px,gy,q)+`<g transform="translate(${x} ${y}) rotate(${-s.q})"><rect x="-26" y="-40" width="52" height="40" rx="4" class="b2 cargo"/></g>`;
-  const m=(a,z)=>[b[0]+z*Math.sin(a-q),b[1]-z*Math.cos(a-q)];g+=T(...m(p*.55,92),'φ')+T(...m(-p*.55,92),'φ');
+  const m=(a,z)=>[b[0]+z*Math.sin(a-q),b[1]-z*Math.cos(a-q)];const zf=N>56?44:92;g+=T(...m(p*.55,zf),'φ')+T(...m(-p*.55,zf),'φ');
   if(f>4)g+=para(b,n,r)+net(...b,...e);
   g+=arr(...b,b[0],b[1]+L,'f','重力 {mg}',7,2)+arr(...b,...n,'f')+lab(n[0]-8,n[1]+8,'正向力 {N}','f','end')+(f>4?arr(...b,...r,'f')+lab(r[0]+6,r[1]+(S<.3?-6:6),(ok?'靜':'')+'摩擦力 '+(ok?'{f|s}':'{f}'),'f')+lab(e[0]+9,e[1]-2,'兩力的合力','r'):'');
   return{svg:g+ball(...b,3.5,'dk'),out:[],say:ok?(f>4?`傾斜角 θ 沒有超過摩擦角 φ，正向力和靜摩擦力的合力落在綠色範圍內，剛好可以抵銷重力，物體不會滑動。改變質量，結果也一樣。`:'路面幾乎水平，物體不需要靠摩擦力就能靜止。'):'傾斜角 θ 超過摩擦角 φ，用到最大靜摩擦力也抵銷不了重力，物體會沿斜面滑下。改變質量，結果也一樣。'}}},
@@ -91,13 +91,13 @@ spin:{h:230,ctl:[{k:'T',n:'轉一圈的時間（週期 T）',u:'秒',min:3,max:1
    g+=`<path d="M${cx+r*Math.cos(b)} ${cy-r*Math.sin(b)}A${r} ${r} 0 0 0 ${x} ${y}" class="trail ${c}"/>`+arr(x,y,x-L*Math.sin(s.ph),y-L*Math.cos(s.ph),'v')+(r>60?lab(...(k=>[x-L*k*Math.sin(s.ph)+15*Math.cos(s.ph),y-L*k*Math.cos(s.ph)-15*Math.sin(s.ph)+5])(.5),'{v}','v','middle'):'')+ball(x,y,8,c)}
   g+=T(6,20,'粗線是','sm','start')+T(6,36,'1 秒內','sm','start')+T(6,52,'走過的路','sm','start');
   return{svg:g,out:[['角速度 ω（兩匹都一樣）',f1(w,2)+' rad/s','\\omega=\\frac{2\\pi}{T}'],['內圈速率 v（R＝2 m）',f1(2*w)+' m/s','v=R\\omega'],['外圈速率 v（R＝4 m）',f1(4*w)+' m/s','v=R\\omega']]}}},
-turn:{h:230,still:1,ctl:[{k:'d',n:'兩個時刻之間轉過的角度 Δθ',u:'°',min:10,max:120,step:2,v:90}],
+turn:{h:244,still:1,ctl:[{k:'d',n:'兩個時刻之間轉過的角度 Δθ',u:'°',min:10,max:120,step:2,v:90}],
  draw(s){const d=rad(s.d),cx=105,cy=135,R=78,V=62,x2=cx+R*Math.cos(d),y2=cy-R*Math.sin(d);
   let g=ball(cx,cy,R,'ring')+ball(cx,cy,3.5,'dk')+T(cx,cy+18,'圓心')+`<line x1="${cx}" y1="${cy}" x2="${cx+R}" y2="${cy}" class="gl thin"/><line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" class="gl thin"/>`;
   g+=arr(cx+R,cy,cx+R,cy-V,'v','v₁')+arr(x2,y2,x2-V*Math.sin(d),y2-V*Math.cos(d),'v','v₂',-8,-6);
   g+=ball(cx+R,cy,7,'b1')+ball(x2,y2,7,'b1 pale');
   const ox=290,oy=165,k=1.25,ax=ox,ay=oy-V*k,bx=ox-V*k*Math.sin(d),by=oy-V*k*Math.cos(d);
-  g+=arr(ox,oy,ax,ay,'v','v₁')+arr(ox,oy,bx,by,'v','v₂',-20,by>oy-12?17:0)+arr(ax,ay,bx,by,'a','Δv',(ax-bx)/2-16,(ay-by)/2-8)+T(276,218,'把兩個速度搬到一起比','sm');
+  g+=arr(ox,oy,ax,ay,'v','v₁')+arr(ox,oy,bx,by,'v','v₂',-20,by>oy-12?17:0)+arr(ax,ay,bx,by,'a','Δv',(ax-bx)/2-16,(ay-by)/2-8)+T(276,238,'把兩個速度搬到一起比','sm');
   return{svg:g,out:[['速度變化 Δv 的方向和圓心方向的夾角',f1(s.d/2,0)+'°'],['速度變化 Δv 的大小，和 vΔθ 相比',f1(2*Math.sin(d/2)/d,3)+' 倍','|\\Delta\\vec{v}|\\approx v\\Delta\\theta']],say:s.d>60?'角度還很大，速度變化 Δv 和 v₁ 不垂直，沒有對準圓心。把角度拉小看看。':s.d>14?'速度變化 Δv 愈來愈接近和 v₁ 垂直，也就是愈來愈對準圓心。再拉小一點。':'角度很小時，速度變化 Δv 幾乎和 v₁ 垂直，也就是指向圓心。'}}},
 cone:{h:260,ctl:[{k:'w',n:'轉動的角速度 ω',u:'rad/s',min:1,max:2.8,step:.05,v:2.05}],
  step(s,dt){s.ph+=s.w*dt},
@@ -138,7 +138,7 @@ lean:{h:300,still:1,seg:{k:'m',v:'fa',multi:1,o:[['f','真正的力'],['a','兩�
   g+=seg2(cx,gy,...at(204,0));
   g+=`<g transform="translate(${cx} ${gy}) rotate(${(-p*180/PI).toFixed(2)}) scale(1.15)"><g class="moto"><path d="M-33 -100Q-32 -132 0 -134Q32 -132 33 -100L22 -84H-22z" class="rider"/><path d="M-27 -120L-39 -98M27 -120L39 -98" class="arm"/><rect x="-9" y="-46" width="18" height="46" rx="8" class="dkf"/><path d="M-6 -8h12M-6 -16h12M-6 -24h12" class="tread"/><path d="M-13 -34L-25 -72Q-22 -96 0 -98Q22 -96 25 -72L13 -34Q0 -42 -13 -34z" class="fair"/><path d="M-15 -96Q-11 -113 0 -114Q11 -113 15 -96z" class="win"/><path d="M-44 -98H-17M17 -98H44" class="bar"/><circle cx="0" cy="-60" r="9" class="lamp"/><circle cx="0" cy="-149" r="15" class="helm"/><path d="M-11 -152Q0 -157 11 -152V-145Q0 -141 -11 -145z" class="win"/></g></g>`;
   g+=seg2(...at(0,p),...at(200,p));
-  if(Math.abs(p)>.05&&show)g+=`<path d="M${at(196,0)}A196 196 0 0 ${p>0?0:1} ${at(196,p)}" class="ln dkl" style="stroke-width:2"/>`+T(...at(204,Math.abs(p/2-al)<.2&&A?p*.22:p/2),'θ');
+  if(Math.abs(p)>.05&&show)g+=`<path d="M${at(196,0)}A196 196 0 0 ${p>0?0:1} ${at(196,p)}" class="ln dkl" style="stroke-width:2"/>`+T(...at(204,A&&p>.6&&p-al>.5?p*.84:Math.abs(p/2-al)<.2&&A?p*.22:p/2),'θ');
   if(A)g+=seg2(...at(0,al),...at(196,al),'ln r thin dash')+(F?para([cx,gy],n,r):'')+net(cx,gy,...e)+lab(Math.max(78,at(200,al)[0]-4),at(200,al)[1]-1,'兩力的合力','r','end');
   // 重力和正向力幾乎在同一直線上時，把重力往外側移開並排
   if(F){const m=Math.abs(c[0]-cx)<12?cx+13:c[0],L=m<cx;g+=arr(m,c[1],m,c[1]+U,'f')+lab(m+(L?-7:7),c[1]+U-12,'重力 {mg}','f',L?'end':'start')+arr(cx,gy,...n,'f')+lab(cx+(c[0]>=cx-12?20:8),n[1]-2,'正向力 {N}','f')+arr(cx,gy,...r,'f')+lab(Math.min(r[0]+8,cx-10),gy+24,'靜摩擦力 {f|s}','f','middle')}
@@ -173,7 +173,7 @@ ref:{hue:HUE,zero:'歸零',h:250,seg:{k:'m',v:'x',o:[['x','位置 x'],['v','速�
 spring:{hue:HUE,h:150,ctl:[{k:'m',n:'物體質量 m',u:'kg',min:.5,max:4,step:.5,v:1},{k:'k',n:'彈性常數 k',u:'N/m',min:10,max:100,step:5,v:25},{k:'R',n:'振幅 R',u:'cm',min:5,max:20,step:1,v:15}],
  step(s,dt){s.ph+=Math.sqrt(s.k/s.m)*dt},
  draw(s){const w=Math.sqrt(s.k/s.m),r=s.R/100,ex=215,x=ex+s.R*4.6*Math.cos(s.ph),a=24+s.m*4,b=100;
-  const g=`<rect x="8" y="42" width="10" height="${b-42}" class="dkf"/><rect x="8" y="${b}" width="344" height="4" class="dkf"/>`+spr(18,x-a/2,b-a/2)+`<rect x="${x-a/2}" y="${b-a}" width="${a}" height="${a}" rx="4" class="b1"/>`+[-1,0,1].map(i=>`<line x1="${ex+i*s.R*4.6}" y1="${b-52}" x2="${ex+i*s.R*4.6}" y2="${b+10}" class="gl dash"/>`+T(ex+i*s.R*4.6,b+26,['左端 −R','平衡點','右端 +R'][i+1],'sm')).join('');
+  const g=`<rect x="8" y="42" width="10" height="${b-42}" class="dkf"/><rect x="8" y="${b}" width="344" height="4" class="dkf"/>`+spr(18,x-a/2,b-a/2)+`<rect x="${x-a/2}" y="${b-a}" width="${a}" height="${a}" rx="4" class="b1"/>`+[-1,0,1].map(i=>`<line x1="${ex+i*s.R*4.6}" y1="${b-52}" x2="${ex+i*s.R*4.6}" y2="${b+10}" class="gl dash"/>`+T(ex+i*s.R*4.6,b+(i||s.R>10?26:43),['左端 −R','平衡點','右端 +R'][i+1],'sm')).join('');
   return{svg:g,out:[['週期 T',f1(2*PI/w,2)+' s','T=2\\pi\\sqrt{\\frac{m}{k}}'],['最大速率 v<sub>max</sub>',f1(r*w,2)+' m/s','v_{\\text{max}}=R\\omega'],['最大加速度 a<sub>max</sub>',f1(r*w*w,2)+' m/s²','a_{\\text{max}}=R\\omega^2']]}}},
 // 三個星球並排，擺長相同、同時放手，快慢依實際週期。沒有控制項，點一下圖可以暫停
 pend:{h:332,bare:1,al:'三個星球上的小角度單擺，',ctl:[],
@@ -234,7 +234,7 @@ vspring:{hue:HUE,h:326,ctl:[{k:'m',n:'物體質量 m',u:'kg',min:.2,max:.8,step:
  step(s,dt){s.ph+=Math.sqrt(40/s.m)*dt},
  draw(s){const k=40,G=10,w=Math.sqrt(k/s.m),c=5,y0=74,e=s.m*G/k*100,ye=y0+e*c,x=-s.R*Math.cos(s.ph),y=ye+x*c,X=120,h=34,Fs=k*(e+x)/100,W=s.m*G,q=14;
   const cy=y+h/2,nt=W-Fs;
-  const g=`<rect x="70" y="6" width="100" height="10" class="roof"/>`+sprV(X,16,y)+seg2(40,y0,330,y0)+T(332,y0-6,'彈簧原長的位置','sm','end')+seg2(40,ye,330,ye)+T(332,ye-6,'平衡點','sm','end')+`<rect x="${X-19}" y="${y}" width="38" height="${h}" rx="4" class="b1"/>`+arr(X,cy,X,cy+W*q,'f','重力 {mg}',8,0)+arr(X,cy,X,cy-Fs*q,'f','彈力 {F|s}',Fs>0?10:8,2)+(Math.abs(x)>.6?arr(62,ye,62,y,'x')+lab(54,(ye+y)/2+5,'{x}','x','end'):'')+net(X+66,cy,X+66,cy+nt*q,'合力 {F}',16,nt>0?-4:12,'start')+ball(X,cy,3,'dk');
+  const g=`<rect x="70" y="6" width="100" height="10" class="roof"/>`+sprV(X,16,y)+seg2(40,y0,330,y0)+T(332,y0-6,'彈簧原長的位置','sm','end')+seg2(40,ye,330,ye)+T(332,ye-6,'平衡點','sm','end')+`<rect x="${X-19}" y="${y}" width="38" height="${h}" rx="4" class="b1"/>`+arr(X,cy,X,cy+W*q,'f','重力 {mg}',8,Math.max(0,18-(W+Fs)*q))+arr(X,cy,X,cy-Fs*q,'f','彈力 {F|s}',Fs>0?10:8,2)+(Math.abs(x)>.6?arr(62,ye,62,y,'x')+lab(54,(ye+y)/2+5,'{x}','x','end'):'')+net(X+66,cy,X+66,cy+nt*q,'合力 {F}',16,nt>0?-4:12,'start')+ball(X,cy,3,'dk');
   return{svg:g,out:[['週期 T',f1(2*PI/w,2)+' s','T=2\\pi\\sqrt{\\frac{m}{k}}'],['平衡時彈簧伸長 x<sub>0</sub>',f1(e)+' cm','x_0=\\frac{mg}{k}'],['合力 F（向下為正）',mg(nt)+' N','\\res{\\vec{F}}=-k\\vec{x}']],say:Math.abs(nt)<.35?'在平衡點附近，彈力和重力幾乎抵銷，合力接近零。':nt>0?'物體在平衡點上方，合力向下。':'物體在平衡點下方，合力向上。'}}},
 // 串聯、並聯（內容依老師的補充講義 4-1，圖重新繪製）。k 的單位 N/m，伸長量的單位 cm
 ser:{hue:HUE,h:252,still:1,ctl:KF,

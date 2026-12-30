@@ -24,7 +24,7 @@ const pie=(c,r,a,b,k='wed')=>{const n=b-a>=2*PI-.001,p=pt(c,r,a),q=pt(c,r,b);ret
 const arc=(c,r,a,b,k='c1')=>b-a>=2*PI-.001?`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" class="${k}"/>`:`<path d="M${pt(c,r,a)}A${r} ${r} 0 ${b-a>PI?1:0} 0 ${pt(c,r,b)}" class="${k}"/>`;
 // 萬有引力「老師來教你」共用的畫圖工具（圖優先用講義的 sims-gr.js）
 // 用講義的圖，並把下方數值中要看的幾項（pk）顯示出來
-const so=(key,s,pk=[],vb)=>{const r=SIMS[key].draw(s);return{svg:r.svg,vb:vb||`0 0 360 ${SIMS[key].h}`,out:pk.map(i=>`<span>${tint(r.out[i][0],HG)} <b>${r.out[i][1]}</b></span>`).join(' ')}};
+const so=(key,s,pk=[],vb)=>{const r=SIMS[key].draw(s);return{svg:r.svg,vb:vb||`0 0 360 ${SIMS[key].h}`,out:pk.filter(i=>r.out[i]).map(i=>`<span>${tint(r.out[i][0],HG)} <b>${r.out[i][1]}</b></span>`).join(' ')}};
 const ng=(h,g,out='')=>({svg:night(h,g),vb:`0 0 360 ${h}`,out});
 const bdy=(x,y,k)=>man(x,y,k).replace('class="hum"','class="man" style="stroke-width:3.5"');
 // 指向某一點的力；太短時放大到 lo

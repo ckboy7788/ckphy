@@ -24,7 +24,7 @@ const pie=(c,r,a,b,k='wed')=>{const n=b-a>=2*PI-.001,p=pt(c,r,a),q=pt(c,r,b);ret
 const arc=(c,r,a,b,k='c1')=>b-a>=2*PI-.001?`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" class="${k}"/>`:`<path d="M${pt(c,r,a)}A${r} ${r} 0 ${b-a>PI?1:0} 0 ${pt(c,r,b)}" class="${k}"/>`;
 // 基礎物理 3「老師來教你」共用的畫圖工具（圖優先用講義的 sims-b3.js）
 const HB={F:'f',W:'f',Z:'a'};
-const so=(key,s,pk=[],vb)=>{const r=SIMS[key].draw(s);return{svg:r.svg,vb:vb||`0 0 360 ${SIMS[key].h}`,out:pk.map(i=>`<span>${tint(r.out[i][0],HB)} <b>${r.out[i][1]}</b></span>`).join(' ')}};
+const so=(key,s,pk=[],vb)=>{const r=SIMS[key].draw(s);return{svg:r.svg,vb:vb||`0 0 360 ${SIMS[key].h}`,out:pk.filter(i=>r.out[i]).map(i=>`<span>${tint(r.out[i][0],HB)} <b>${r.out[i][1]}</b></span>`).join(' ')}};
 // 會自己動的圖：同一句話裡接著跑，換一句（tag 不同）就從頭開始
 let LV={};const lv=(key,tag,init,dt,pk,vb)=>{if(LV.k!==key+tag){LV={k:key+tag,s:{...init}};if(init.go)SIMS[key].on('go',LV.s)}if(SIMS[key].step)SIMS[key].step(LV.s,dt);return so(key,LV.s,pk,vb)};
 // 拿掉某一種箭頭和它的標籤（還沒講到，或會洩漏答案的時候用）
