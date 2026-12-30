@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>各版本課本章節對照｜CK師 高中物理教材</title><meta name="description" content="龍騰、翰林、南一、泰宇、三民、全華的高中物理課本章節，對應到本站的哪一個單元。">
+<link rel="icon" href="https://ckboy7788.github.io/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--ink:light-dark(#17202e,#eef2f8);--mut:light-dark(#4d5b6e,#aebbcc);--line:light-dark(#cfd8e3,#35425a);--soft:light-dark(#eef3fa,#1a2333);--act:light-dark(#0b3d91,#9cc0ff);--hot:#c2410c}
+*{box-sizing:border-box;min-width:0}html{font-size:17px}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+.in{max-width:1080px;margin:auto;padding-inline:18px}header{background:#0b3d91;color:#fff}header .in{padding-block:20px 22px}header a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:clamp(1.5rem,4.6vw,2.2rem);font-weight:900;line-height:1.25;margin:4px 0 8px;text-wrap:balance}header p{margin:0;max-width:44em}
+h2{font-size:1.25rem;font-weight:900;margin:26px 0 8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}.pick button{font:inherit;font-weight:700;min-height:46px;padding:4px 18px;border:2px solid var(--act);border-radius:8px;background:none;color:var(--act);cursor:pointer}
+.pick button[aria-pressed=true]{background:#0b3d91;border-color:#0b3d91;color:#fff}:focus-visible{outline:3px solid #f2a03d;outline-offset:2px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}thead th{background:var(--soft);font-weight:700}
+tbody th{font-weight:500;width:50%}td a{color:var(--act);font-weight:700;display:inline-block;padding:3px 0;margin-right:14px}small{display:block;color:var(--mut);font-size:.86rem;font-weight:400}
+.src{color:var(--mut);font-size:.9rem;margin:30px 0 44px;border-top:1px solid var(--line);padding-top:14px}.src p{margin:.4em 0}
+</style></head><body>
+<header><div class="in"><a href="index.html">回高中物理教材</a><h1>各版本課本章節對照</h1><p>本站的章節順序照龍騰版講義排。學校用別的版本，就選自己的課本，照課本的章次找到對應的單元。</p></div></header>
+<main class="in"><div class="pick" id="pick" role="group" aria-label="選課本版本"></div><div id="out" aria-live="polite"></div>
+<div class="src"><p>章名是各版本課本的章名，內容請點右邊的單元連結看本站的教材。</p>
+<p>必修、選修 I、III、V 是 115 學年度的版本；選修 II、IV 是 114 學年度下學期的版本，115 下學期的課本如果改版，章次可能不同。</p>
+<p>整理依據：<a href="https://www.go100.com.tw/108_comparison_table.php" target="_blank" rel="noopener">升學王的 108 課綱版本對照表</a>，翰林版和三民版部分冊別另外對過三民網路書店列出的目次。和你手上的課本不同時，以課本為準。</p></div></main>
+<script>
+const U={b1:'科學的態度與方法',b2:'物體的運動',b3:'物質的組成與交互作用',b4:'電與磁的統一',b5:'能量',b6:'量子現象',me:'測量與不確定度',x1:'直線運動',x2:'平面運動',tq:'靜力平衡',nt:'牛頓運動定律',pd:'週期運動',gr:'萬有引力',mo:'動量與角動量',en:'功與能量',co:'碰撞',he:'熱學',ro:'繩波',wa:'水波',so:'聲波',op:'幾何光學',in:'物理光學',el:'靜電學',ma:'電流的磁效應',em:'電磁感應',ci:'電路學',qu:'量子現象',at:'原子結構'};
+const B=['必修物理','選修物理 I','選修物理 II','選修物理 III','選修物理 IV','選修物理 V'];
+const FR='摩擦力在「牛頓運動定律」單元',IV='靜電學:el|電流的磁效應:ma|電磁感應:em',W4='波動:ro,wa|聲波:so|幾何光學:op|物理光學:in';
+const R2='科學的態度與方法:b1|物質的組成與交互作用:b3|物體的運動:b2|電與磁的統一:b4|能量:b5|量子現象:b6',R3='科學的態度與方法:b1|物質的組成與交互作用:b3|物體的運動:b2|電與磁的統一:b4|量子現象:b6|能量:b5';
+const V={
+龍騰:['科學的態度與方法:b1|物體的運動:b2|物質的組成與交互作用:b3|電與磁的統一:b4|能量:b5|量子現象:b6','測量與不確定度:me|直線運動:x1|平面運動:x2|牛頓運動定律:nt|週期運動:pd|萬有引力:gr','靜力平衡:tq|動量與角動量:mo|功與能量:en|碰撞:co|熱學:he',W4,IV,'電路學:ci|量子現象:qu|原子結構:at'],
+翰林:[R2,'測量與不確定度:me|運動學－直線運動:x1|運動學－平面運動:x2|牛頓運動定律:nt,pd:4-5 等速圓周運動、4-6 簡諧運動在「週期運動」單元|萬有引力定律:gr','動量與角動量:mo|牛頓運動定律的應用:tq,nt:'+FR+'|功與動能:en|位能與力學能守恆定律:en,co:4-5 一維碰撞在「碰撞」單元|熱學:he','波動:ro,wa|聲波:so|光的折射及其應用:op|光的干涉與繞射:in',IV,'電流與電路:ci|近代物理的重大發現:qu|原子結構與原子核:at'],
+南一:[R2,'量測:me|直線運動:x1|平面運動:x2|牛頓運動定律:nt|週期性運動:pd|萬有引力:gr','力平衡與力矩:tq|質心與動量:mo|功與能量:en|碰撞:co|熱學:he',W4,IV,'電流:ci|近代物理的重要發現:qu|原子結構與原子核:at'],
+泰宇:[R3,'不確定度:me|直線運動:x1|平面運動:x2|力與牛頓運動定律:nt|週期運動:pd|萬有引力定律:gr','力、運動與平衡:tq|動量與角動量:mo|功與能量:en|碰撞:co|熱學:he','波與聲音:ro,wa,so|幾何光學:op|物理光學:in',IV,'電路:ci|量子現象:qu|原子結構:at'],
+三民:[R3,'測量與不確定度:me|直線運動:x1|平面運動:x2|牛頓運動定律:nt|圓周運動與簡諧運動:pd|萬有引力定律:gr','動量與角動量:mo|靜力學與摩擦力:tq,nt:'+FR+'|功與能量:en|碰撞:co|熱學:he','波動:ro,wa|聲音:so|幾何光學:op|物理光學:in',IV,'電路:ci|量子現象:qu|原子物理:at'],
+全華:[R2,'運動學:me,x1|平面運動:x2|牛頓運動定律:nt|牛頓運動定律的應用:pd|萬有引力:gr','動量與角動量:mo|靜力學:tq,nt:'+FR+'|功與能量:en,co:3-6 碰撞在「碰撞」單元|熱學:he','波動與聲音:ro,wa,so|光學:op,in',IV,'電流:ci|量子現象:qu,at:2-4 原子結構、2-6 原子核在「原子結構」單元']};
+const P=document.getElementById('pick'),O=document.getElementById('out');
+P.innerHTML=Object.keys(V).map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
+function show(k){if(!V[k])k='龍騰';for(const b of P.children)b.setAttribute('aria-pressed',b.dataset.k===k);
+ O.innerHTML=(k==='龍騰'?'<p>龍騰的選修 I、II 課本和講義章次不同：講義把「靜力平衡」放在選修 I 第 4 章，「萬有引力」放在選修 II 第 1 章。本站照講義。</p>':'')+B.map((b,i)=>`<h2>${b}</h2><table><thead><tr><th>${k}版課本</th><th>本站單元</th></tr></thead><tbody>${V[k][i].split('|').map((s,n)=>{const [t,u,m]=s.split(':');return `<tr><th scope="row">第 ${n+1} 章　${t}</th><td>${u.split(',').map(x=>`<a href="index.html#u-${x}">${U[x]}</a>`).join('')}${m?`<small>${m}</small>`:''}</td></tr>`}).join('')}</tbody></table>`).join('')}
+P.onclick=e=>{const k=e.target.dataset.k;if(k){show(k);try{history.replaceState(null,'','#'+encodeURIComponent(k))}catch{}}};
+let k='';try{k=decodeURIComponent(location.hash.slice(1))}catch{}show(k);
+</script></body></html>

@@ -28,9 +28,11 @@ const DEF={l:3,d:9,f:0,s:.5,a:true,n:true,w:false};let v={...DEF},P={x:6,y:-7},t
 const Q=4,bw=W/Q,bh=Math.ceil(H/Q),B=document.createElement('canvas');B.width=bw;B.height=bh;const bg=B.getContext('2d'),im=bg.createImageData(bw,bh);
 let R1=new Float32Array(bw*bh),R2=new Float32Array(bw*bh);
 const X=x=>W/2+x*S,Y=y=>H/2+y*S;
-const orders=half=>{const o=[],ph=v.f/360;for(let k=-60;k<=60;k++){const D=(k+(half?.5:0)+ph)*v.l;if(Math.abs(D)<v.d-1e-9)o.push([k,D])}return o};
+const orders=half=>{const o=[],ph=v.f/360;for(let k=-60;k<=60;k++){const D=(k+(half?.5:0)+ph)*v.l;if(Math.abs(D)<v.d+1e-9)o.push([k,D])}return o};
 function geo(){for(let j=0,i=0;j<bh;j++)for(let k=0;k<bw;k++,i++){const x=((k+.5)*Q-W/2)/S,y=((j+.5)*Q-H/2)/S;R1[i]=Math.hypot(x+v.d/2,y);R2[i]=Math.hypot(x-v.d/2,y)}}
-function curve(D,col,dash,txt){const a=-D/2,b=Math.sqrt(v.d*v.d-D*D)/2,um=Math.asinh(15/b);g.beginPath();for(let i=-80;i<=80;i++){const u=um*i/80;g.lineTo(X(a*Math.cosh(u)),Y(b*Math.sinh(u)))}
+const edge=D=>Math.abs(Math.abs(D)-v.d)<1e-6; // 波程差剛好等於 d：在兩波源外側的直線上
+function curve(D,col,dash,txt){if(edge(D)){const s=-Math.sign(D),x0=s*v.d/2,x1=s*20;g.beginPath();g.moveTo(X(x0),Y(0));g.lineTo(X(x1),Y(0));g.setLineDash(dash);g.strokeStyle='#0b1a22';g.lineWidth=6;g.stroke();g.strokeStyle=col;g.lineWidth=3;g.stroke();g.setLineDash([]);if(v.d<34)tag(txt,X(s*Math.min(18.6,v.d/2+4)),Y(0)-22,col);return}
+  const a=-D/2,b=Math.sqrt(v.d*v.d-D*D)/2,um=Math.asinh(15/b);g.beginPath();for(let i=-80;i<=80;i++){const u=um*i/80;g.lineTo(X(a*Math.cosh(u)),Y(b*Math.sinh(u)))}
   g.setLineDash(dash);g.strokeStyle='#0b1a22';g.lineWidth=6;g.stroke();g.strokeStyle=col;g.lineWidth=3;g.stroke();g.setLineDash([]);
   const y=-11.9,x=a*Math.sqrt(1+(y/b)**2);if(Math.abs(x)<19.2)tag(txt,X(x),Y(y),col)}
 function tag(s,x,y,col){g.font='600 17px "Noto Sans TC","Microsoft JhengHei",sans-serif';g.textAlign='center';g.textBaseline='middle';const w=g.measureText(s).width+10;g.fillStyle='#0b1a22d9';g.fillRect(x-w/2,y-13,w,26);g.fillStyle=col;g.fillText(s,x,y+1)}
@@ -46,7 +48,7 @@ function draw(){const k=2*Math.PI/v.l,w=2*Math.PI*t,f=v.f*Math.PI/180,p=im.data;
 const num=x=>String(+x.toFixed(2));
 function read(){for(const k of['l','d','f','s'])$(k).value=v[k];for(const k of['a','n','w'])$(k).checked=v[k];
   $('ol').textContent=v.l.toFixed(1)+' cm';$('od').textContent=v.d.toFixed(1)+' cm';$('of').textContent=v.f+'°';$('os').textContent=v.s.toFixed(1)+' 週期／秒';
-  $('cnt').textContent=`腹線 ${orders(0).length} 條，節線 ${orders(1).length} 條`+(((v.f*2)%360===0&&Math.abs(v.d/v.l*2-Math.round(v.d/v.l*2))<1e-6)?`（波程差剛好等於 d 的 2 條${(Math.round(v.d/v.l*2)+(v.f===180?1:0))%2?'節':'腹'}線，在兩波源外側的直線上，沒有算進來）`:'');
+  $('cnt').textContent=`腹線 ${orders(0).length} 條，節線 ${orders(1).length} 條`+(o=>o?`（其中 ${o} 條在兩波源外側的直線上）`:'')([...orders(0),...orders(1)].filter(([,D])=>edge(D)).length);
   const r1=Math.hypot(P.x+v.d/2,P.y),r2=Math.hypot(P.x-v.d/2,P.y),D=r2-r1,A=Math.abs(Math.cos(Math.PI*D/v.l-v.f*Math.PI/360));
   $('r1').textContent=`PS₁ = ${r1.toFixed(1)} cm = ${(r1/v.l).toFixed(2)} λ`;$('r2').textContent=`PS₂ = ${r2.toFixed(1)} cm = ${(r2/v.l).toFixed(2)} λ`;
   $('df').textContent=`波程差 = ${Math.abs(D).toFixed(1)} cm = ${(Math.abs(D)/v.l).toFixed(2)} λ`;
