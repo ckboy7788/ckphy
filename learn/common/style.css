@@ -126,3 +126,5 @@ details.pr{border:2px solid var(--ink);border-radius:12px;padding:0 18px}details
 .ln.el-n{stroke:#0c8599}.hd.el-n{fill:#0c8599}.ln.el-o{stroke:#d9480f;stroke-width:2}.hd.el-o{fill:#d9480f}
 /* 內文裡的 ⊙、⊗（電流的磁效應） */
 svg.ioc{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.8;margin:0 .1em}svg.ioc .d{fill:currentColor;stroke:none}
+.pzb{fill:var(--bg);stroke:var(--ink);stroke-width:2.2}.tx.pzr{fill:var(--r);font-weight:700;font-size:15px}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}@media(min-width:1180px){.tri{width:calc(100% + 130px)}}.tri>div{border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;background:var(--card)}.tri b.no{display:block;font-size:17px;margin-bottom:2px}.tri p{margin:6px 0 0;font-size:15.5px;line-height:1.7}.tri svg{display:block;width:100%;max-width:264px;margin:auto}.tri .st .tx{stroke:var(--card)}.tri .pzb{fill:var(--card)}
