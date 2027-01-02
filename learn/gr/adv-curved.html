@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>費曼怎麼說：三隻蟲與彎曲的空間｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：費曼怎麼說：三隻蟲與彎曲的空間。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln1" data-unit="gr-adv-curved">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#k4">回到「失重」</a><p class="no">進階思考</p><h1>費曼怎麼說：三隻蟲與彎曲的空間</h1><p class="lead">牛頓說重力是一種力。愛因斯坦卻說，是時間和空間彎曲了。空間怎麼會彎？費曼請來三隻小蟲。這一頁是課外延伸，考試不會考，只需要會算圓周長。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#bugs">不離開自己的世界，能發現它是彎的嗎？</a></li><li><a href="#radius">彎曲的程度，怎麼用數字表示？</a></li><li><a href="#space">我們住的空間，也是彎的嗎？</a></li><li><a href="#time">所以蘋果是沿著彎曲的空間掉下來的嗎？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="bugs"><header class="h1"><h2>不離開自己的世界，能發現它是彎的嗎？</h2><p>拿尺去量就知道</p></header>
+<p>想像三隻蟲，牠們只能在一個面上爬，不知道有「上面」和「下面」。</p>
+<div class="scroll"><table><thead><tr><th>蟲</th><th>牠住的世界</th><th>牠自己知道嗎</th></tr></thead><tbody><tr><th scope="row">甲</th><td>一張平坦的紙</td><td>覺得自己的世界是平的</td></tr><tr><th scope="row">乙</th><td>一顆球的表面</td><td>不知道那是一顆球</td></tr><tr><th scope="row">丙</th><td>一塊熱鐵板，中間冷、外圍熱，尺到了熱的地方會變長</td><td>不知道尺變長了，因為所有東西都一起變長</td></tr></tbody></table></div>
+<p>牠們都不能跳出去看，但是可以量。先規定什麼是<strong>直線</strong>：兩點之間，用尺量起來最短的路。</p>
+<p>畫一個三角形，量三個角。在平坦的紙上，加起來一定是 180°。在球面上呢？</p>
+<figure id="fig-triG"><div class="sim" data-sim="triG"></div><figcaption><b>圖 1</b>　球面上的三角形，從北極沿著表面直直走到赤道，再沿著赤道走，最後直直走回北極。三條邊都是球面上最短的路。<span class="do"><b>動手做</b>改變頂角，看三個角加起來是多少。把頂角調到 90°，三個角各是幾度？</span></figcaption></figure>
+<p>乙不必離開球面，只要量三個角，發現加起來超過 180°，就知道自己的世界不是平的。</p>
+</section><section class="chap c2" id="radius"><header class="h1"><h2>彎曲的程度，怎麼用數字表示？</h2><p>半徑比想像中長</p></header>
+<p>再換一個方法：畫圓。用一條繩子當半徑，繞著中心走一圈，量圓周長。在平面上，圓周長一定是 <span class="nb"><math displaystyle="true"><mn>2</mn><mi>π</mi><mi>r</mi></math>。</span></p>
+<figure id="fig-cirG"><div class="sim" data-sim="cirG"></div><figcaption><b>圖 2</b>　球的半徑是 10 cm。紅線是從中心沿著球面量到的半徑 r，藍線是圓周。<span class="do"><b>動手做</b>把半徑慢慢加大，比較下方兩條長條。圓很小的時候，差別看得出來嗎？</span></figcaption></figure>
+<p>球面上的圓周長比 <math displaystyle="true"><mn>2</mn><mi>π</mi><mi>r</mi></math> 短。反過來說，由圓周長推算的半徑是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi>C</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac></math>，</span>而實際量到的半徑比它<strong>長</strong>。多出來的部分，就可以用來表示彎曲的程度：</p>
+<div class="eq" id="eq-r1"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi>r</mi><mo>=</mo><mi>r</mi><mo>−</mo><mfrac><mrow><mi>C</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p>圓很小的時候，<math displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>r</mi></math> 幾乎是零。這就是我們站在地球上，卻覺得地面是平的原因。</p>
+<div class="ex"><p class="tag">例題 1　<b>一直走到赤道</b></p><p>球的半徑是 10 cm。蟲從北極沿著表面走到赤道，以這段路當半徑，赤道就是圓周。求 <span class="nb"><math displaystyle="true"><mi>r</mi></math>、</span><math displaystyle="true"><mi>C</mi></math> 和 <span class="nb"><math displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>r</mi></math>。</span></p><p class="idea"><b>怎麼想</b>從北極到赤道是大圓的四分之一，赤道本身就是大圓。</p><details><summary>看解答</summary><p><math displaystyle="true"><mi>r</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>×</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>10</mn><mo>≈</mo><mn>15.7</mn></math> cm，<math displaystyle="true"><mi>C</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>10</mn><mo>≈</mo><mn>62.8</mn></math> cm。</p><p>由圓周推算的半徑是 <math displaystyle="true"><mfrac><mrow><mi>C</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>=</mo><mn>10</mn></math> cm，所以 <math displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>r</mi><mo>≈</mo><mn>5.7</mn></math> cm。</p></details></div>
+<p>住在熱鐵板上的丙，以最冷的中心畫圓，也會量到一樣的結果：外圍的尺變長，量圓周時需要的次數變少，圓周看起來比較短。<strong>乙和丙量到同樣的現象，所以只靠測量，分不出是面真的彎了，還是尺變長了。</strong> 物理學家說「空間彎曲」，意思就是「量出來的結果和平面的公式不合」。</p>
+<div class="warn"><b>容易弄錯的地方</b><p>看起來彎的，不一定算彎。把紙捲成圓筒，上面的三角形還是 180°，圓周還是 <span class="nb"><math displaystyle="true"><mn>2</mn><mi>π</mi><mi>r</mi></math>，</span>因為圓筒攤開就是一張平的紙。</p></div>
+</section><section class="chap c3" id="space"><header class="h1"><h2>我們住的空間，也是彎的嗎？</h2><p>地球讓半徑多了 1.5 毫米</p></header>
+<p>我們住在立體的空間，也沒辦法跳出去看，但是可以用同樣的方法：量一顆球的表面積，推算半徑，再和實際的半徑比較。</p>
+<p>愛因斯坦的<strong>廣義相對論</strong>（課外）說，球裡面有質量，半徑就會比推算的長一點點。質量 <math displaystyle="true"><mi>M</mi></math> 愈大，多出來愈多：</p>
+<div class="eq" id="eq-s1"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi>r</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><mn>3</mn><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div><span>(2)</span></div>
+<p>其中 <math displaystyle="true"><mi>c</mi></math> 是光速。代入數字，地球大約多出 1.5 毫米，太陽大約多出 490 公尺。和它們的半徑相比非常小，所以平常感覺不到。</p>
+</section><section class="chap c4" id="time"><header class="h1"><h2>所以蘋果是沿著彎曲的空間掉下來的嗎？</h2><p>更重要的是時間</p></header>
+<p>只說空間彎曲還不夠。1.5 毫米這麼小的差別，沒辦法說明蘋果為什麼會掉下來。<strong>在地球附近，重力主要來自「時間」的部分。</strong> 時間和空間合在一起，稱為<strong>時空</strong>。</p>
+<p>愛因斯坦推論：<strong>在重力場中，高處的鐘走得比低處快。</strong> 在地面附近，相差的比例是</p>
+<div class="eq" id="eq-t1"><div><math display="block"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><mrow><mi>t</mi></mrow></mfrac><mo>≈</mo><mfrac><mrow><mi class="ma">g</mi><mi>H</mi></mrow><mrow><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div><span>(3)</span></div>
+<p><math displaystyle="true"><mi>H</mi></math> 是兩個鐘的高度差，<math displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>t</mi></math> 是經過時間 <math displaystyle="true"><mi>t</mi></math> 以後，高處的鐘多走的時間。</p>
+<div class="scroll"><table><thead><tr><th>高度差</th><th>快了多少比例</th><th>一天多走多少</th></tr></thead><tbody><tr><th scope="row">20 m</th><td>大約 <math displaystyle="true"><mn>2</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>15</mn></mrow></msup></math></td><td>0.2 奈秒</td></tr><tr><th scope="row">400 m</th><td>大約 <math displaystyle="true"><mn>4</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>14</mn></mrow></msup></math></td><td>4 奈秒</td></tr></tbody></table></div>
+<p>1 奈秒是十億分之一秒。差別雖然小，1960 年的實驗就已經用 22.5 m 的高度差量到了。導航衛星的鐘也要修正：高度讓它變快，運動讓它變慢，兩個效應合起來，每天大約快 38 微秒。如果不修正，定位一天就會差到 10 公里左右。</p>
+<p>那麼蘋果為什麼會掉下來？在時空裡，自由運動的物體走的是「<strong>讓自己的錶走得最久</strong>」的路，這就是時空裡的直線。往上一點，時間走得快；但是動得太快，錶又會變慢。兩者取得平衡的走法，剛好就是拋體運動：往上丟，到最高點，再落下來。</p>
+<p>這和太空站裡的失重是同一件事。自由落下的人感覺不到重力，因為他只是沿著時空裡的直線前進，沒有別的東西推他。</p>
+<div class="warn"><b>容易弄錯的地方</b><p>球面只是<strong>比喻</strong>，用來說明「在裡面量，也能知道是彎的」。</p><p>真正彎曲的是<strong>時空</strong>，不是一張看得到的面，也沒有往哪個方向凹下去。常見的「重球壓在橡皮布上」也只是比喻，它沒有畫出時間的部分。</p></div>
+<div class="note"><b>牛頓錯了嗎？</b><p>在地球上、在太陽系裡，用牛頓的萬有引力定律計算，結果幾乎一樣準，也簡單得多，所以課本和太空任務都還在用它。只有重力很強，或者需要量得非常精密時，才一定要用愛因斯坦的理論。</p></div>
+<div class="note"><b>想讀更多</b><p>這一頁的想法出自《費曼物理學講義》第二冊第 42 章，文字、數字和圖由本站重新編寫。</p><p>想讀完整的內容，可以看<a href="https://ckboy7788.github.io/ckuphy/feynman/read.html?c=2-42" target="_blank" rel="noopener">長屹老師的導讀筆記</a>，或加州理工學院的<a href="https://www.feynmanlectures.caltech.edu/II_42.html" target="_blank" rel="noopener">英文原文</a>。</p></div></section>
+<p class="more"><a href="index.html#k4">讀完了，回到「失重」</a></p>
+<footer>章節範圍參照龍騰版講義，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-gr.js"></script><script src="../common/app.js"></script>
+</body></html>

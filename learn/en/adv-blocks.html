@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>費曼怎麼說：丹尼斯的積木｜CK師 高中物理教材</title>
+<meta name="claude:search" content="高中物理自學講義的進階補充頁：費曼怎麼說：丹尼斯的積木。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln1" data-unit="en-adv-blocks">
+<header class="top"><div class="wrap"><p><b>CK師｜高中物理教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c4">回到「有摩擦力的時候」</a><p class="no">進階思考</p><h1>費曼怎麼說：丹尼斯的積木</h1><p class="lead">能量看不到也摸不到，物理學家憑什麼說它守恆？費曼用一個小孩和 28 塊積木的故事回答。這一頁是課外延伸，讀過動能、重力位能和摩擦生熱就看得懂。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#story">看不到的東西，怎麼知道它沒有少？</a></li><li><a href="#energy">故事裡的積木，換成能量是什麼？</a></li><li><a href="#mgh">重力位能為什麼剛好是 mgh？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="story"><header class="h1"><h2>看不到的東西，怎麼知道它沒有少？</h2><p>媽媽數積木</p></header>
+<p>丹尼斯有 28 塊積木，打不破，也分不開。媽媽每天晚上數一次，每次都是 28 塊。</p>
+<p>有一天只數到 25 塊。房間裡有一個玩具箱，丹尼斯不准媽媽打開。媽媽沒有開箱，她只做了一件事：<strong>把箱子拿去秤</strong>。她知道空箱多重，也知道一塊積木多重，相減再相除，就算出箱子裡有幾塊。</p>
+<p>後來數目又不對了，這次是水槽的水變高。水很髒，看不到底，但是每多一塊積木，水面就升高一點。量出水面升高多少，又算出水裡有幾塊。</p>
+<figure id="fig-blkE"><div class="sim" data-sim="blkE"></div><figcaption><b>圖 1</b>　空箱 500 g，每塊積木 100 g。水槽原本水深 15.0 cm，每放進一塊，水面升高 0.5 cm。（數字改成公制，和費曼的原文不同）<span class="do"><b>動手做</b>把積木藏進箱子和水裡，看三項加起來有沒有變。再按「窗外有 2 塊」，總數變成多少？</span></figcaption></figure>
+<p>把三個地方加起來：</p>
+<div class="eq" id="eq-n1"><div><math display="block"><msub><mrow><mi>n</mi></mrow><mrow><mtext>看得到</mtext></mrow></msub><mo>+</mo><mfrac><mrow><msub><mrow><mi>m</mi></mrow><mrow><mtext>箱</mtext></mrow></msub><mo>−</mo><mn>500</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msub><mrow><mi>h</mi></mrow><mrow><mtext>水</mtext></mrow></msub><mo>−</mo><mn>15.0</mn></mrow><mrow><mn>0.5</mn></mrow></mfrac><mo>=</mo><mn>28</mn></math></div><span>(1)</span></div>
+<p>其中 <math displaystyle="true"><msub><mrow><mi>m</mi></mrow><mrow><mtext>箱</mtext></mrow></msub></math> 是秤到的質量（g），<math displaystyle="true"><msub><mrow><mi>h</mi></mrow><mrow><mtext>水</mtext></mrow></msub></math> 是量到的水深（cm）。後面兩項都沒有看到積木，只是<strong>量一個數字，再代公式</strong>。</p>
+<div class="ex"><p class="tag">例題 1　<b>今天少了幾塊？</b></p><p>媽媽看得到 19 塊積木，箱子秤起來 900 g，水深 16.5 cm。全部共有幾塊？和 28 塊不同的話，可能發生了什麼事？</p><p class="idea"><b>怎麼想</b>看不到的兩項分別代式 <a class="ref" href="#eq-n1">(1)</a> 的公式，再加起來。</p><details><summary>看解答</summary><p>箱子裡有 <math displaystyle="true"><mfrac><mrow><mn>900</mn><mo>−</mo><mn>500</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>=</mo><mn>4</mn></math> 塊，水裡有 <math displaystyle="true"><mfrac><mrow><mn>16.5</mn><mo>−</mo><mn>15.0</mn></mrow><mrow><mn>0.5</mn></mrow></mfrac><mo>=</mo><mn>3</mn></math> 塊，加起來是 <math displaystyle="true"><mn>19</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>26</mn></math> 塊。</p><p>少了 2 塊。可能是被丟到窗外，也可能還有一個沒想到的地方藏著積木。</p></details></div>
+</section><section class="chap c2" id="energy"><header class="h1"><h2>故事裡的積木，換成能量是什麼？</h2><p>每一種能量，都有自己的公式</p></header>
+<p>能量也是這樣算的。能量有很多種型態，每一種都要先量出某個數字，再用它自己的公式算。</p>
+<div class="scroll"><table><thead><tr><th>故事裡</th><th>換成能量</th><th>要量什麼</th></tr></thead><tbody><tr><th scope="row">秤箱子，算出箱裡有幾塊</th><td>重力位能 <math displaystyle="true"><mi>m</mi><mi class="ma">g</mi><mi>h</mi></math></td><td>高度</td></tr><tr><th scope="row">看水深，算出水裡有幾塊</th><td>摩擦產生的熱</td><td>溫度上升多少</td></tr><tr><th scope="row">再找到一個新的地方</th><td>動能 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup class="mv"><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup></math>、</span>電能、化學能……</td><td>速率、電壓、消耗的燃料……</td></tr><tr><th scope="row">三項加起來是 28</th><td>各種能量的總和不變</td><td></td></tr><tr><th scope="row">窗戶要關好</th><td>沒有能量進出這個系統</td><td></td></tr></tbody></table></div>
+<p>對照以後，可以看出兩個提醒：</p>
+<p><strong>第一，窗戶要關好。</strong>總和變了，先檢查有沒有能量從外面進來，或是跑到外面去。</p>
+<p><strong>第二，每個地方都要找。</strong>只算動能和位能，會以為有摩擦力的時候能量變少了。把熱也算進去，總和就沒有變。</p>
+<div class="ex"><p class="tag">例題 2　<b>球彈不回原來的高度</b></p><p>質量 0.50 kg 的球從 2.0 m 高的地方靜止落下，撞到地板後，彈到 1.2 m 高。<math displaystyle="true"><mi class="ma">g</mi><mo>=</mo><mn>10</mn></math> m/s²。力學能少了多少？它跑到哪裡去了？</p><p class="idea"><b>怎麼想</b>在兩個最高點，球的速率都是零，只需要比較重力位能。</p><details><summary>看解答</summary><p>力學能減少 <math displaystyle="true"><mi>m</mi><mi class="ma">g</mi><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><mn>0.50</mn><mo>×</mo><mn>10</mn><mo>×</mo><mo stretchy="false">(</mo><mn>2.0</mn><mo>−</mo><mn>1.2</mn><mo stretchy="false">)</mo></math><wbr><math displaystyle="true"><mo>=</mo><mn>4.0</mn></math> J。</p><p>這 4.0 J 沒有消失，大部分變成球、地板和空氣的熱，一小部分變成聲音。把它們都算進來，總和不變。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>故事和能量有一個地方<strong>不一樣</strong>：能量沒有「積木」。</p><p>把式 <a class="ref" href="#eq-n1">(1)</a> 的第一項拿掉，剩下的全是公式，這才是能量真正的樣子。能量不是一種藏在物體裡的東西，它是一個<strong>算出來的數</strong>，而這個數在所有的變化裡都不變。</p></div>
+</section><section class="chap c3" id="mgh"><header class="h1"><h2>重力位能為什麼剛好是 mgh？</h2><p>因為沒有永動機</p></header>
+<p>公式不是隨便選的。費曼只用「沒有永動機」這一件事，就推出重力位能和「重量乘以高度」有關。<strong>永動機</strong>是指不必給它能量，就能一直對外作功的機器。</p>
+<p>用一個沒有摩擦的動滑輪來想。重量 <math displaystyle="true"><mn>2</mn><mi class="mf">W</mi></math> 的物體掛在動滑輪上，繩子的另一端掛著重量 <math displaystyle="true"><mi class="mf">W</mi></math> 的物體。<math displaystyle="true"><mn>2</mn><mi class="mf">W</mi></math> 下降 1 m，兩側的繩子各要多出 1 m，所以 <math displaystyle="true"><mi class="mf">W</mi></math> 上升 2 m。反過來，讓 <math displaystyle="true"><mi class="mf">W</mi></math> 下降 2 m，也剛好能把 <math displaystyle="true"><mn>2</mn><mi class="mf">W</mi></math> 抬高 1 m。</p>
+<p>假設有人說，他的機器更厲害：<math displaystyle="true"><mn>2</mn><mi class="mf">W</mi></math> 下降 1 m，可以讓 <math displaystyle="true"><mi class="mf">W</mi></math> 上升 2.5 m。那就這樣做：</p>
+<div class="scroll"><table><thead><tr><th>步驟</th><th><math displaystyle="true"><mn>2</mn><mi class="mf">W</mi></math> 的高度</th><th><math displaystyle="true"><mi class="mf">W</mi></math> 的高度</th></tr></thead><tbody><tr><th scope="row">用他的機器</th><td>下降 1 m</td><td>上升 2.5 m</td></tr><tr><th scope="row">再用動滑輪倒著走</th><td>上升 1 m，回到原位</td><td>下降 2 m，還比原位高 0.5 m</td></tr></tbody></table></div>
+<p><math displaystyle="true"><mn>2</mn><mi class="mf">W</mi></math> 回到原位，<math displaystyle="true"><mi class="mf">W</mi></math> 卻平白高了 0.5 m。讓它落下來作功，再重複一次，就成了永動機。從來沒有人做得出這種機器，所以他的說法不可能成立。</p>
+<p><strong>不管用什麼機器，<math displaystyle="true"><mn>2</mn><mi class="mf">W</mi></math> 下降 1 m，最多只能讓 <math displaystyle="true"><mi class="mf">W</mi></math> 上升 2 m。</strong> 兩邊的「重量乘以高度」一樣大：</p>
+<div class="eq" id="eq-m1"><div><math display="block"><mn>2</mn><mi class="mf">W</mi><mo>×</mo><mn>1</mn><mo>=</mo><mi class="mf">W</mi><mo>×</mo><mn>2</mn></math></div><span>(2)</span></div>
+<p>所以在地面附近，「重量乘以高度」就是要找的那個數，也就是 <span class="nb"><math displaystyle="true"><msub class="mx"><mrow><mi>U</mi></mrow><mrow><mi>g</mi></mrow></msub><mo>=</mo><mi>m</mi><mi class="ma">g</mi><mi>h</mi></math>。</span></p>
+<div class="note"><b>想讀更多</b><p>這一頁的故事和想法，出自《費曼物理學講義》第一冊第 4 章，文字、數字和圖由本站重新編寫。</p><p>想讀完整的內容，可以看<a href="https://ckboy7788.github.io/ckuphy/feynman/read.html?c=1-04" target="_blank" rel="noopener">長屹老師的導讀筆記</a>，或加州理工學院的<a href="https://www.feynmanlectures.caltech.edu/I_04.html" target="_blank" rel="noopener">英文原文</a>。</p></div></section>
+<p class="more"><a href="index.html#c4">讀完了，回到「有摩擦力的時候」</a></p>
+<footer>章節範圍參照龍騰版講義，並融入 CK師的上課補充，文字、例題與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-en.js"></script><script src="../common/app.js"></script>
+</body></html>

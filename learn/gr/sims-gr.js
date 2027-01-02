@@ -13,6 +13,9 @@ const kep=(M,e)=>{let E=M;for(let i=0;i<12;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.
 const rows=(ys,l)=>ys.map((y,i)=>T(4,y,l[i],i?'':'bd','start')).join('');
 const man=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})" class="hum"><circle cx="0" cy="-47" r="6"/><path d="M0 -40V-20M0 -20L-7 0M0 -20L7 0M0 -36L-11 -26M0 -36L11 -26"/></g>`;
 const apple=(x,y,k=1,r=0)=>`<g transform="translate(${(+x).toFixed(1)} ${(+y).toFixed(1)}) rotate(${r.toFixed(1)}) scale(${k})"><path d="M0 -5C-3 -8 -9 -7 -9 0C-9 6 -4 10 0 8C4 10 9 6 9 0C9 -7 3 -8 0 -5z" class="apl"/><path d="M0 -5Q0 -9 2 -11" class="stm"/><path d="M1 -8Q5 -13 9 -10Q6 -6 1 -8z" class="land"/></g>`;
+const sph=(cx,cy,R,t)=>(la,lo)=>{const b=rad(t),x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);return[cx+R*x,cy-R*(y*Math.cos(b)-z*Math.sin(b)),y*Math.sin(b)+z*Math.cos(b)]};
+// 球面上的線：看得到的一側畫實線，背面畫淡虛線
+const lineG=(p,c,o=1)=>{let d=['',''],k=-1;p.forEach((q,i)=>{const h=q[2]<-.001?1:0,t=q[0].toFixed(1)+' '+q[1].toFixed(1);if(h!==k){if(i)d[h]+='M'+p[i-1][0].toFixed(1)+' '+p[i-1][1].toFixed(1)+'L'+t;else d[h]+='M'+t;k=h}else d[h]+='L'+t});return(d[1]?`<path d="${d[1]}" class="${c}" style="fill:none;stroke-dasharray:3 6;opacity:${o*.5}"/>`:'')+(d[0]?`<path d="${d[0]}" class="${c}" style="fill:none;opacity:${o}"/>`:'')};
 Object.assign(SIMS,{
 grav:{side:1,cmp:1,hue:HG,h:214,still:1,ctl:[{k:'m1',n:'甲的質量 m₁',u:'kg',min:100,max:300,step:50,v:200},{k:'m2',n:'乙的質量 m₂',u:'kg',min:100,max:300,step:50,v:200},{k:'r',n:'兩球心的距離 r',u:'m',min:1,max:3,step:.5,v:1}],
  draw(s){const F=6.67e-11*s.m1*s.m2/s.r**2,L0=150*s.m1*s.m2/s.r**2/9e4,L=Math.max(26,L0),x1=180-s.r*42,x2=180+s.r*42,y=94,R=m=>6+Math.cbrt(m/100)*6,p1=Math.max(66,x1+L/2-10),p2=Math.min(294,x2-L/2+10);
@@ -147,5 +150,20 @@ hoh:{h:348,bare:1,ctl:[],step(s,dt){s.t=((s.t||0)+dt)%19},
   if(t<2*T1){const q=2*PI*t/T1;p=[c[0]+r1*Math.cos(q),c[1]-r1*Math.sin(q)];n=0}else if(t<2*T1+T2/2){const E=kep((t-2*T1)*2*PI/T2,1-r1/a);p=[cx+a*Math.cos(E),c[1]-b*Math.sin(E)];n=1}else{const q=PI+2*PI*(t-2*T1-T2/2)/T3;p=[c[0]+r3*Math.cos(q),c[1]-r3*Math.sin(q)];n=2}
   let g=ell(...c,r1,r1,n===0?'pth':'orb')+ell(cx,c[1],a,b,n===1?'pth':'orb')+ell(...c,r3,r3,n===2?'pth':'orb')+earth(...c,15)+T(c[0]+r1+7,c[1]+18,'Q','bd','start')+T(c[0]-r3-8,c[1]+5,'P','bd','end')+T(c[0]+24,c[1]-32,'1','bd')+T(cx-6,c[1]-b-6,'2','bd')+T(c[0]+80,c[1]-82,'3','bd')+ball(...p,6,'sats');
   let o=night(262,g);[['軌道 1','圓','1'],['軌道 2','橢圓',(T2/T1).toFixed(1)],['軌道 3','圓',(T3/T1).toFixed(1)]].forEach((q,i)=>q.forEach((x,j)=>o+=T(150+82*i,286+26*j,x,j===1?'':'bd')));
-  o+=rows([286,312,338],['軌道','形狀','週期（比值）'])+[293,319].map(y=>seg2(2,y,358,y,'gl thin')).join('');return{svg:o,out:[]}}}
+  o+=rows([286,312,338],['軌道','形狀','週期（比值）'])+[293,319].map(y=>seg2(2,y,358,y,'gl thin')).join('');return{svg:o,out:[]}}},
+// 進階頁 adv-curved：球面上的三角形和圓。sph 把緯度、經度（弧度）投影到畫面，回傳 [x, y, 前後]
+triG:{side:1,cmp:1,still:1,hue:HG,h:236,seg:{k:'m',v:'s',o:[['s','球面'],['p','平面']]},ctl:[{k:'q',n:'頂角',u:'°',min:30,max:120,step:5,v:60,pm:1}],
+ draw(s){const q=rad(s.q),sp=s.m==='s',b=sp?90:(180-s.q)/2,sum=s.q+2*b;let g='';
+  if(sp){const P=sph(180,118,104,25),h=q/2,N=P(PI/2,0),A=P(0,-h),B=P(0,h),m=(f,a,z)=>[...Array(41)].map((_,i)=>f(a+(z-a)*i/40)),L=m(u=>P(u,-h),PI/2,0),E=m(u=>P(0,u),-h,h),Rr=m(u=>P(u,h),0,PI/2);
+   g+=ball(180,118,104,'sphG" style="fill:#9ccdea;fill-opacity:.5;stroke:var(--ink);stroke-width:1.5')+lineG(m(u=>P(0,u),-PI,PI),'gl thin');for(const l of[-120,-90,-60,-30,0,30,60,90,120,150,180])g+=lineG(m(u=>P(u,rad(l)),0,PI/2),'gl thin',.35);
+   g+=`<path d="M${[...L,...E,...Rr].map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}z" style="fill:#ffc83d;fill-opacity:.45;stroke:var(--a);stroke-width:3;stroke-linejoin:round"/>`;
+   for(const k of[-1,1]){const c=[P(.13,k*h),P(.13,k*(h-.13)),P(0,k*(h-.13))];g+=`<path d="M${c.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}" class="gl" style="stroke-width:1.6"/>`}
+   g+=T(N[0],N[1]-10,s.q+'°','bd')+T(A[0]-6,A[1]+19,'90°','bd','end')+T(B[0]+6,B[1]+19,'90°','bd','start')+T(342,20,'北極在上方','sm','end')}
+  else{const l=128,x=l*Math.sin(q/2),y=l*Math.cos(q/2),t=118-y/2,u=118+y/2;g+=`<rect x="14" y="14" width="332" height="208" rx="6" style="fill:#bfe3f7;fill-opacity:.35;stroke:var(--ink);stroke-width:1.2"/><path d="M180 ${t.toFixed(1)}L${(180-x).toFixed(1)} ${u.toFixed(1)}H${(180+x).toFixed(1)}z" style="fill:#ffc83d;fill-opacity:.45;stroke:var(--a);stroke-width:3;stroke-linejoin:round"/>`+T(180,t-10,s.q+'°','bd')+T(180-x,u+20,b+'°','bd')+T(180+x,u+20,b+'°','bd')}
+  return{svg:g,out:[['三個角加起來',sum+'°',sp?`${s.q}\\deg+90\\deg+90\\deg`:''],['比 180° 多',sum-180+'°']],say:!sp?'在平面上，不管頂角多大，三個角加起來都是 180°。':s.q===90?'三個角都是直角，加起來 270°。在平面上畫不出這種三角形。':'三角形愈大，三個角加起來就超過 180° 愈多。'}}},
+cirG:{side:1,cmp:1,still:1,hue:HG,h:272,ctl:[{k:'r',n:'沿球面量的半徑 r',u:'cm',min:2,max:24,step:1,v:12,pm:1}],
+ draw(s){const a=s.r/10,C=20*PI*Math.sin(a),F=2*PI*s.r,P=sph(180,98,88,52),m=(f,u,z)=>[...Array(81)].map((_,i)=>f(u+(z-u)*i/80)),la=PI/2-a,k=1.28,N=P(PI/2,0);
+  let g=ball(180,98,88,'sphG" style="fill:#9ccdea;fill-opacity:.5;stroke:var(--ink);stroke-width:1.5')+lineG(m(u=>P(0,u),-PI,PI),'gl thin',.5)+lineG(m(u=>P(la,u),-PI,PI),'ln v')+lineG(m(u=>P(PI/2-u,rad(70)),0,a),'ln a')+ball(N[0].toFixed(1),N[1].toFixed(1),5,'dkf')+T(N[0]-10,N[1]-8,'中心','sm','end')+T(12,20,'球的半徑 10 cm','sm','start');
+  [['平面 2πr',F,'#8a94a6',210],['球面 C',C,'var(--v)',240]].forEach(([t,v,c,y])=>g+=T(84,y+13,t,'sm','end')+`<rect x="92" y="${y}" width="${(v*k).toFixed(1)}" height="17" style="fill:${c}"/>`+T((98+v*k).toFixed(1),y+13,v.toFixed(1)+' cm','sm','start'));
+  return{svg:g,out:[['球面上的圓周長 C',C.toFixed(1)+' cm'],['由圓周推算的半徑',(C/2/PI).toFixed(1)+' cm','\\frac{C}{2\\pi}'],['多出來的半徑 Δr',(s.r-C/2/PI).toFixed(1)+' cm','r-\\frac{C}{2\\pi}']],say:s.r<=4?'圓很小的時候，和平面幾乎沒有差別。':s.r>=17?'超過赤道以後，半徑愈長，圓周反而愈短。':'半徑愈大，圓周長比平面的 2πr 短得愈多。'}}}
 });

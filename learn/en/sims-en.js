@@ -116,5 +116,14 @@ esc:{side:1,cmp:1,still:1,hue:HE,h:246,ctl:[{k:'v',n:'射出的初速',u:'km/s',
   g+=arr(x0,220,x0,18,'dkl')+arr(x0,78,356,78,'dkl')+T(x0+8,18,'能量','sm','start')+T(356,66,'距離 r','sm','end')+T(x0-6,82,'0','sm','end')+[2,4,6].map(t=>seg2(X(t),74,X(t),82,'gl thin')+T(X(t),Math.abs(e)<.2&&e>=0?68:68,t+'R','sm')).join('');
   if(rm<=8.1)g+=ball(X(rm),Y(e),7,'b1')+seg2(X(rm),Y(e),X(rm),214,'gl dash')+T(X(rm)+(X(rm)>290?-6:6),212,'最高點','sm',X(rm)>290?'end':'start');
   g+=T(X(1)+(e<-.6?60:12),e<-.6?236:236,'藍色的高度是動能','sm','start');
-  const h=(rm-1)*6370,out=e>=-.002;return{svg:g,out:[['力學能 E',sg(e,2)+' GMm/R'],['最高點的離地高度',out?'沒有最高點':h>99999?(h/1e4).toFixed(0)+' 萬 km':h.toFixed(0)+' km'],['到無窮遠時的速率',out?f1(Math.sqrt(Math.max(0,s.v*s.v-ve*ve)))+' km/s':'到不了']],say:Math.abs(s.v-ve)<.05?'剛好是脫離速度，力學能是零，到無窮遠時速率也剛好是零。':out?'力學能大於零，橘線和綠線不再相交，物體一去不回，而且到無窮遠時還有剩餘的速率。':rm>8.1?'已經可以飛得很遠，但是最後還是會掉回來。':'力學能小於零，橘線碰到綠線的地方動能是零，物體從這裡掉回來。'}}}
+  const h=(rm-1)*6370,out=e>=-.002;return{svg:g,out:[['力學能 E',sg(e,2)+' GMm/R'],['最高點的離地高度',out?'沒有最高點':h>99999?(h/1e4).toFixed(0)+' 萬 km':h.toFixed(0)+' km'],['到無窮遠時的速率',out?f1(Math.sqrt(Math.max(0,s.v*s.v-ve*ve)))+' km/s':'到不了']],say:Math.abs(s.v-ve)<.05?'剛好是脫離速度，力學能是零，到無窮遠時速率也剛好是零。':out?'力學能大於零，橘線和綠線不再相交，物體一去不回，而且到無窮遠時還有剩餘的速率。':rm>8.1?'已經可以飛得很遠，但是最後還是會掉回來。':'力學能小於零，橘線碰到綠線的地方動能是零，物體從這裡掉回來。'}}},
+// 進階頁 adv-blocks：丹尼斯的積木
+blkE:{side:1,cmp:1,still:1,hue:HE,h:250,seg:{k:'o',v:'0',o:[['0','窗戶關好'],['1','窗外有 2 塊']]},ctl:[{k:'b',n:'藏在箱子裡',u:'塊',min:0,max:8,step:1,v:4},{k:'w',n:'沉在水裡',u:'塊',min:0,max:8,step:1,v:3}],
+ draw(s){const o=s.o==='1'?2:0,n=28-o-s.b-s.w,bk=(x,y)=>`<rect x="${x}" y="${y}" width="13" height="13" rx="2" class="b1"/>`,m=500+100*s.b,h=15+.5*s.w,top=184-62-s.w*4;let g=seg2(0,184,360,184,'gl');
+  for(let i=0;i<n;i++)g+=bk(8+i%7*16,168-Math.floor(i/7)*16);
+  g+=`<rect x="10" y="12" width="92" height="58" rx="3" style="fill:#bfe3f7;stroke:#6b4a2b;stroke-width:4"/>`+(o?bk(36,50)+bk(58,50):seg2(56,12,56,70,'gl thin')+seg2(10,41,102,41,'gl thin'));
+  g+=`<rect x="146" y="100" width="76" height="54" rx="4" style="fill:#c98f4e;stroke:#6b4a2b;stroke-width:3"/><path d="M142 100H226" style="stroke:#6b4a2b;stroke-width:7;stroke-linecap:round"/>`+`<rect x="150" y="158" width="68" height="25" rx="4" class="dkf"/><text x="184" y="176" text-anchor="middle" style="fill:#ffe08a;font-size:15px;font-weight:700">${m} g</text>`+T(184,88,'不准打開','sm');
+  g+=`<rect x="262" y="${top}" width="82" height="${184-top}" style="fill:#7d6a4a"/><path d="M262 74V184H344V74" class="gl"/>`+T(303,top-8,'水深 '+h.toFixed(1)+' cm','sm');
+  [['看得到',n,56],['箱子裡',s.b,184],['水裡',s.w,303]].forEach(([t,k,x])=>g+=T(x,206,t,'sm')+T(x,232,k,'bd'));g+=T(120,232,'＋','bd')+T(244,232,'＋','bd');
+  return{svg:g,out:[['箱子裡的積木',s.b+' 塊','\\frac{m_{\\text{箱}}-500}{100}'],['水裡的積木',s.w+' 塊','\\frac{h_{\\text{水}}-15.0}{0.5}'],['三項的總和',28-o+' 塊']],say:o?'總和變成 26 塊。公式沒有錯，是有 2 塊離開了房間。':s.b+s.w?'看得到的變少了，但是把三項加起來，還是 28 塊。':'積木全部看得到，直接數就是 28 塊。'}}}
 });
